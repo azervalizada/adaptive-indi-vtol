@@ -42,3 +42,16 @@ increments of the excitation stay below today's RLS dead-zone (0.05 N) at every 
 today's RLS would discard them. NS-RLS therefore runs with threshold = 0 (no dead-zone); the
 dead-zone exists to avoid learning from noise when nothing is excited, which the excitation removes.
 Everything else equals today's RLS settings.
+
+## Outcome (3 Dec 2026): NO-GO by the criteria above
+results/ns_feasibility.txt. At V >= 8 m/s NS-RLS identifies the faulty rotor (error <= 0.1 at 2 s) in
+2/6 runs at 8 m/s and 0/6 at 12 m/s (criterion a: >= 80 %): fails. (b) no lock-in with eta_min = 0:
+passes (today's RLS: 1 locked run at 4, 8 and 12 m/s each). (c) peak tilt +24 % at 8 m/s and +75 % at
+12 m/s against today's RLS: fails; fault-free RMS tilt +0.02 / +0.04 deg: passes. (d) saturation not
+worse: passes.
+Cause (diagnosed afterwards, verdict unchanged): with continuous excitation, no dead-zone and no
+forgetting (today's tuned RLS has forget = 1), the covariance collapses before the fault (trace
+3.9e-5 against 4.0e-2 for today's RLS at t = 4.99 s, V = 12, rotor 1, eta 0.3), so after the fault the
+estimate moves slowly (0.60 after 4 s instead of 0.30). This is the textbook covariance wind-down; it
+would need forgetting or covariance resetting, i.e. a second change, which the plan does not allow.
+Part 1 stands on its own: no rotor identifiability in hover; Cramer-Rao std <= 0.11 from 4 m/s.
