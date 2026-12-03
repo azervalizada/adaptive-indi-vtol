@@ -1,0 +1,57 @@
+AFD Step 5: wind, no fault (docs/afd_step5_wind.md); thresholds {'rls_cd': 3.023293808364074, 'afd_b1': 8.454515421369901, 'sched_empirical': 8.462045411556115, 'rls_paper': inf, 'sched_noreset': inf}
+
+case / V: per controller  alarms | max |eta_hat - 1| | RMS tilt [deg] | peak tilt [deg]
+  calm           V    0:  rls_cd: 0 | 0.081 | 0.003 | 0.01   afd_b1: 0 | 0.500 | 0.003 | 0.01   sched_empirical: 0 | 0.081 | 0.003 | 0.01   rls_paper: 0 | 0.081 | 0.003 | 0.01   sched_noreset: 0 | 0.081 | 0.003 | 0.01
+  calm           V    4:  rls_cd: 0 | 0.081 | 0.003 | 0.01   afd_b1: 0 | 0.098 | 0.006 | 0.01   sched_empirical: 0 | 0.081 | 0.003 | 0.01   rls_paper: 0 | 0.081 | 0.003 | 0.01   sched_noreset: 0 | 0.081 | 0.003 | 0.01
+  calm           V    8:  rls_cd: 0 | 0.048 | 0.002 | 0.01   afd_b1: 0 | 0.015 | 0.024 | 0.04   sched_empirical: 0 | 0.048 | 0.015 | 0.03   rls_paper: 0 | 0.048 | 0.002 | 0.01   sched_noreset: 0 | 0.048 | 0.015 | 0.03
+  calm           V   12:  rls_cd: 0 | 0.000 | 0.003 | 0.01   afd_b1: 0 | 0.006 | 0.038 | 0.06   sched_empirical: 0 | 0.012 | 0.019 | 0.03   rls_paper: 0 | 0.000 | 0.003 | 0.01   sched_noreset: 0 | 0.012 | 0.019 | 0.03
+
+  steady_cross3  V    0:  rls_cd: 0 | 0.077 | 0.068 | 0.43   afd_b1: 0 | 0.236 | 0.073 | 0.43   sched_empirical: 0 | 0.077 | 0.068 | 0.43   rls_paper: 0 | 0.077 | 0.068 | 0.43   sched_noreset: 0 | 0.077 | 0.068 | 0.43
+  steady_cross3  V    4:  rls_cd: 1 | 0.208 | 0.094 | 0.62   afd_b1: 0 | 0.164 | 0.097 | 0.64   sched_empirical: 0 | 0.100 | 0.094 | 0.62   rls_paper: 0 | 0.100 | 0.094 | 0.62   sched_noreset: 0 | 0.100 | 0.094 | 0.62
+  steady_cross3  V    8:  rls_cd: 0 | 0.500 | 0.154 | 0.91   afd_b1: 1 | 0.449 | 0.228 | 0.84   sched_empirical: 1 | 0.469 | 0.229 | 0.85   rls_paper: 0 | 0.392 | 0.158 | 0.93   sched_noreset: 0 | 0.279 | 0.231 | 0.89
+  steady_cross3  V   12:  rls_cd: 0 | 0.420 | 0.138 | 0.51   afd_b1: 3 | 0.466 | 0.351 | 1.01   sched_empirical: 2 | 0.673 | 0.249 | 0.96   rls_paper: 0 | 0.395 | 0.138 | 0.52   sched_noreset: 0 | 0.203 | 0.239 | 0.90
+
+  steady_head3   V    0:  rls_cd: 0 | 0.082 | 0.003 | 0.01   afd_b1: 0 | 0.457 | 0.014 | 0.02   sched_empirical: 0 | 0.082 | 0.003 | 0.01   rls_paper: 0 | 0.082 | 0.003 | 0.01   sched_noreset: 0 | 0.082 | 0.003 | 0.01
+  steady_head3   V    4:  rls_cd: 0 | 0.130 | 0.003 | 0.01   afd_b1: 18 | 0.900 | 0.161 | 0.27   sched_empirical: 0 | 0.130 | 0.003 | 0.01   rls_paper: 0 | 0.130 | 0.003 | 0.01   sched_noreset: 0 | 0.130 | 0.003 | 0.01
+  steady_head3   V    8:  rls_cd: 0 | 0.000 | 0.004 | 0.01   afd_b1: 9 | 0.623 | 0.158 | 0.24   sched_empirical: 0 | 0.406 | 0.076 | 0.12   rls_paper: 0 | 0.000 | 0.004 | 0.01   sched_noreset: 0 | 0.389 | 0.072 | 0.12
+  steady_head3   V   12:  rls_cd: 0 | 0.000 | 0.006 | 0.02   afd_b1: 0 | 0.341 | 0.108 | 0.16   sched_empirical: 0 | 0.339 | 0.053 | 0.08   rls_paper: 0 | 0.000 | 0.006 | 0.02   sched_noreset: 0 | 0.302 | 0.049 | 0.08
+
+  gust_lat2      V    0:  rls_cd: 1 | 0.249 | 0.081 | 0.39   afd_b1: 0 | 0.500 | 0.086 | 0.43   sched_empirical: 0 | 0.134 | 0.081 | 0.39   rls_paper: 0 | 0.134 | 0.081 | 0.39   sched_noreset: 0 | 0.134 | 0.081 | 0.39
+  gust_lat2      V    4:  rls_cd: 3 | 0.285 | 0.310 | 1.26   afd_b1: 0 | 0.098 | 0.326 | 1.36   sched_empirical: 0 | 0.267 | 0.313 | 1.27   rls_paper: 0 | 0.267 | 0.313 | 1.27   sched_noreset: 0 | 0.267 | 0.313 | 1.27
+  gust_lat2      V    8:  rls_cd: 3 | 0.669 | 0.531 | 2.24   afd_b1: 2 | 0.333 | 0.554 | 2.40   sched_empirical: 2 | 0.334 | 0.543 | 2.34   rls_paper: 0 | 0.350 | 0.537 | 2.24   sched_noreset: 0 | 0.124 | 0.581 | 2.48
+  gust_lat2      V   12:  rls_cd: 3 | 0.633 | 0.743 | 3.10   afd_b1: 3 | 0.900 | 0.800 | 3.19   sched_empirical: 3 | 0.680 | 0.762 | 3.15   rls_paper: 0 | 0.446 | 0.760 | 3.10   sched_noreset: 0 | 0.139 | 0.836 | 3.38
+
+  gust_up2       V    0:  rls_cd: 7 | 0.900 | 0.031 | 0.18   afd_b1: 2 | 0.801 | 0.023 | 0.13   sched_empirical: 2 | 0.845 | 0.027 | 0.14   rls_paper: 0 | 0.758 | 0.026 | 0.14   sched_noreset: 0 | 0.758 | 0.026 | 0.14
+  gust_up2       V    4:  rls_cd: 6 | 0.900 | 0.106 | 0.50   afd_b1: 3 | 0.900 | 0.159 | 0.75   sched_empirical: 3 | 0.900 | 0.106 | 0.50   rls_paper: 0 | 0.900 | 0.122 | 0.51   sched_noreset: 0 | 0.900 | 0.122 | 0.51
+  gust_up2       V    8:  rls_cd: 3 | 0.900 | 0.383 | 1.98   afd_b1: 3 | 0.900 | 0.474 | 1.94   sched_empirical: 3 | 0.900 | 0.523 | 2.14   rls_paper: 0 | 0.900 | 0.372 | 1.98   sched_noreset: 0 | 0.900 | 0.478 | 2.23
+  gust_up2       V   12:  rls_cd: 3 | 0.900 | 0.435 | 1.69   afd_b1: 3 | 0.900 | 0.455 | 1.87   sched_empirical: 3 | 0.900 | 0.418 | 1.98   rls_paper: 0 | 0.900 | 0.425 | 1.69   sched_noreset: 0 | 0.900 | 0.430 | 1.77
+
+  gust_lat4      V    0:  rls_cd: 3 | 0.314 | 0.295 | 1.39   afd_b1: 1 | 0.500 | 0.304 | 1.43   sched_empirical: 0 | 0.200 | 0.297 | 1.40   rls_paper: 0 | 0.200 | 0.297 | 1.40   sched_noreset: 0 | 0.200 | 0.297 | 1.40
+  gust_lat4      V    4:  rls_cd: 7 | 0.622 | 0.608 | 2.53   afd_b1: 2 | 0.491 | 0.626 | 2.62   sched_empirical: 2 | 0.589 | 0.610 | 2.54   rls_paper: 0 | 0.456 | 0.608 | 2.54   sched_noreset: 0 | 0.456 | 0.608 | 2.54
+  gust_lat4      V    8:  rls_cd: 4 | 0.900 | 1.124 | 4.36   afd_b1: 3 | 0.900 | 1.191 | 4.84   sched_empirical: 3 | 0.900 | 1.181 | 4.79   rls_paper: 0 | 0.550 | 1.128 | 4.36   sched_noreset: 0 | 0.359 | 1.248 | 4.91
+  gust_lat4      V   12:  rls_cd: 3 | 0.900 | 1.707 | 7.76   afd_b1: 3 | 0.900 | 1.758 | 7.82   sched_empirical: 3 | 0.900 | 1.755 | 8.02   rls_paper: 0 | 0.748 | 1.684 | 7.61   sched_noreset: 0 | 0.317 | 1.845 | 8.28
+
+  turb_light_s1  V    0:  rls_cd: 2 | 0.168 | 0.054 | 0.16   afd_b1: 4 | 0.803 | 0.055 | 0.16   sched_empirical: 0 | 0.133 | 0.054 | 0.16   rls_paper: 0 | 0.133 | 0.054 | 0.16   sched_noreset: 0 | 0.133 | 0.054 | 0.16
+  turb_light_s1  V    4:  rls_cd: 17 | 0.900 | 0.316 | 0.90   afd_b1: 18 | 0.900 | 0.331 | 0.95   sched_empirical: 17 | 0.900 | 0.308 | 0.84   rls_paper: 0 | 0.587 | 0.302 | 0.88   sched_noreset: 0 | 0.587 | 0.302 | 0.88
+  turb_light_s1  V    8:  rls_cd: 17 | 0.900 | 0.533 | 1.46   afd_b1: 18 | 0.900 | 0.570 | 1.41   sched_empirical: 18 | 0.900 | 0.569 | 1.49   rls_paper: 0 | 0.601 | 0.540 | 1.50   sched_noreset: 0 | 0.578 | 0.566 | 1.44
+  turb_light_s1  V   12:  rls_cd: 18 | 0.900 | 0.728 | 1.97   afd_b1: 18 | 0.900 | 0.737 | 1.81   sched_empirical: 18 | 0.900 | 0.785 | 2.16   rls_paper: 0 | 0.602 | 0.761 | 2.04   sched_noreset: 0 | 0.504 | 0.759 | 1.98
+
+  turb_light_s2  V    0:  rls_cd: 1 | 0.138 | 0.046 | 0.16   afd_b1: 2 | 0.500 | 0.049 | 0.16   sched_empirical: 0 | 0.131 | 0.047 | 0.16   rls_paper: 0 | 0.131 | 0.047 | 0.16   sched_noreset: 0 | 0.131 | 0.047 | 0.16
+  turb_light_s2  V    4:  rls_cd: 18 | 0.900 | 0.353 | 0.79   afd_b1: 18 | 0.900 | 0.368 | 0.88   sched_empirical: 17 | 0.900 | 0.359 | 0.83   rls_paper: 0 | 0.518 | 0.351 | 0.82   sched_noreset: 0 | 0.518 | 0.351 | 0.82
+  turb_light_s2  V    8:  rls_cd: 18 | 0.900 | 0.639 | 1.33   afd_b1: 18 | 0.900 | 0.672 | 1.53   sched_empirical: 18 | 0.900 | 0.641 | 1.38   rls_paper: 0 | 0.552 | 0.636 | 1.39   sched_noreset: 0 | 0.495 | 0.635 | 1.43
+  turb_light_s2  V   12:  rls_cd: 18 | 0.900 | 0.864 | 1.80   afd_b1: 18 | 0.900 | 0.915 | 2.03   sched_empirical: 18 | 0.900 | 0.882 | 1.86   rls_paper: 0 | 0.900 | 0.878 | 1.77   sched_noreset: 0 | 0.444 | 0.874 | 1.84
+
+  turb_mod_s1    V    0:  rls_cd: 17 | 0.900 | 0.477 | 1.38   afd_b1: 16 | 0.900 | 0.472 | 1.42   sched_empirical: 15 | 0.900 | 0.464 | 1.42   rls_paper: 0 | 0.731 | 0.476 | 1.37   sched_noreset: 0 | 0.731 | 0.476 | 1.37
+  turb_mod_s1    V    4:  rls_cd: 18 | 0.900 | 1.140 | 3.19   afd_b1: 18 | 0.900 | 1.077 | 2.93   sched_empirical: 18 | 0.900 | 1.079 | 3.01   rls_paper: 0 | 0.706 | 1.074 | 3.14   sched_noreset: 0 | 0.706 | 1.073 | 3.15
+  turb_mod_s1    V    8:  rls_cd: 18 | 0.900 | 1.781 | 4.88   afd_b1: 18 | 0.900 | 1.750 | 4.59   sched_empirical: 18 | 0.900 | 1.798 | 4.93   rls_paper: 0 | 0.710 | 1.712 | 4.57   sched_noreset: 0 | 0.669 | 1.743 | 4.56
+  turb_mod_s1    V   12:  rls_cd: 18 | 0.900 | 2.170 | 5.01   afd_b1: 18 | 0.900 | 2.274 | 5.32   sched_empirical: 18 | 0.900 | 2.252 | 5.45   rls_paper: 0 | 0.584 | 2.285 | 5.11   sched_noreset: 0 | 0.707 | 2.303 | 5.31
+
+  turb_mod_s2    V    0:  rls_cd: 17 | 0.900 | 0.403 | 1.38   afd_b1: 16 | 0.900 | 0.380 | 1.16   sched_empirical: 15 | 0.900 | 0.397 | 1.28   rls_paper: 0 | 0.395 | 0.397 | 1.31   sched_noreset: 0 | 0.395 | 0.397 | 1.31
+  turb_mod_s2    V    4:  rls_cd: 18 | 0.900 | 1.128 | 2.32   afd_b1: 18 | 0.900 | 1.125 | 2.37   sched_empirical: 18 | 0.900 | 1.127 | 2.32   rls_paper: 0 | 0.535 | 1.101 | 2.36   sched_noreset: 0 | 0.535 | 1.101 | 2.36
+  turb_mod_s2    V    8:  rls_cd: 18 | 0.900 | 1.930 | 3.86   afd_b1: 18 | 0.900 | 1.967 | 4.04   sched_empirical: 18 | 0.900 | 1.968 | 3.82   rls_paper: 0 | 0.817 | 1.930 | 3.81   sched_noreset: 0 | 0.900 | 1.900 | 3.89
+  turb_mod_s2    V   12:  rls_cd: 17 | 0.900 | 2.742 | 6.32   afd_b1: 18 | 0.900 | 2.910 | 6.25   sched_empirical: 18 | 0.900 | 2.832 | 6.18   rls_paper: 0 | 0.885 | 2.782 | 5.73   sched_noreset: 0 | 0.661 | 2.821 | 5.97
+
+Criteria (sched_empirical):
+  (W1) alarms in calm/steady wind: [('steady_cross3', 8.0), ('steady_cross3', 12.0)] -> FAIL
+  (W2) estimate off by >= 0.2 in gusts/light turbulence: [('gust_lat2', 4.0), ('gust_lat2', 8.0), ('gust_lat2', 12.0), ('gust_up2', 0.0), ('gust_up2', 4.0), ('gust_up2', 8.0), ('gust_up2', 12.0), ('gust_lat4', 0.0), ('gust_lat4', 4.0), ('gust_lat4', 8.0), ('gust_lat4', 12.0), ('turb_light_s1', 4.0), ('turb_light_s1', 8.0), ('turb_light_s1', 12.0), ('turb_light_s2', 4.0), ('turb_light_s2', 8.0), ('turb_light_s2', 12.0)] -> FAIL
+  (W3) RMS tilt > 1.1 x rls_cd: [('calm', 8.0), ('calm', 12.0), ('steady_cross3', 8.0), ('steady_cross3', 12.0), ('steady_head3', 8.0), ('steady_head3', 12.0), ('gust_up2', 8.0)] -> FAIL
