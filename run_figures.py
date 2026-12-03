@@ -29,7 +29,7 @@ OUT = "results"
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e6e5e0"
 C = {"baseline": "#8a8a85", "oracle": "#eb6834", "rls": "#2a78d6", "mrac": "#1baf7a", "l1": "#e87ba4"}
 LS = {"baseline": "-", "oracle": (0, (5, 2)), "rls": (0, (1, 1.5)), "mrac": (0, (6, 2, 1, 2)), "l1": "-"}
-LABEL = {"baseline": "baseline INDI", "oracle": "oracle INDI", "rls": "RLS", "mrac": "MRAC", "l1": "L1"}
+LABEL = {"baseline": "baseline INDI", "oracle": "fault-informed INDI", "rls": "RLS", "mrac": "MRAC", "l1": "L1"}
 BLUES = ["#a9cdf3", "#6aa6e8", "#2a78d6", "#1a4f93"]
 plt.rcParams.update({
     "font.size": 9.5, "axes.edgecolor": "#c9c8c1", "axes.labelcolor": INK2, "xtick.color": INK2,
@@ -308,11 +308,11 @@ def fig5(qrows, trows):
     if xs:
         ax[0].plot(xs, ys, "D", mfc="white", mec=INK, mew=1.5, ms=7, label="RLS, estimate bound 0 (sensitivity)")
     ax[0].axhline(100, color=C["oracle"], lw=1, ls=(0, (5, 2)))
-    ax[0].text(2.45, 103, "oracle = 100 %", ha="right", fontsize=8, color=INK2)
+    ax[0].text(2.45, 103, "fault-informed = 100 %", ha="right", fontsize=8, color=INK2)
     ax[0].axhline(0, color=INK2, lw=0.8)
     ax[0].set_xticks(x, groups)
     ax[0].set_ylabel("gap closed [%] (95 % CI)")
-    ax[0].set_title("A. Gap closed between baseline and oracle INDI")
+    ax[0].set_title("A. Gap closed between baseline and fault-informed INDI")
     ax[0].legend(fontsize=8, loc="upper right", ncol=2)
     hatches = [None, "////", "...."]
     vlabels = ["quadrotor", "quadplane hover", "quadplane 8 m/s"]
@@ -395,6 +395,52 @@ def fig6(trans, runs, qrows, Vf):
     save(fig, "fig6_transition_outrun")
 
 
+# ---------------------------------------------------------------- figure 7 (3 Dec 2026)
+def fig7(qrows):
+    """Rotor-fault identifiability vs recovery against airspeed. Theory: Cramer-Rao lower bound of the
+    worst rotor after 2 s of null-space excitation (results/ns_capacity.csv, three budgets). Practice:
+    mean |eta_hat - eta| of the faulty rotor 2 s after the fault (results/ns_feasibility.csv).
+    Recovery: lowest airspeed from which baseline INDI recovers, over rotors 1-4 (speed sweep)."""
+    cap = list(csv.DictReader(open(f"{OUT}/ns_capacity.csv")))
+    feas = [r for r in csv.DictReader(open(f"{OUT}/ns_feasibility.csv")) if r.get("rotor")]
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+    fig.suptitle("Best-case fault identifiability is reached below the recovery speed; online RLS does not reach it",
+                 x=0.01, ha="left", fontsize=11, fontweight="bold", color=INK)
+    for b, col, lab in (("0.5", "#a9cdf3", "half budget"), ("1.0", "#2a78d6", "budget ±2°, ±1.5 N"),
+                        ("2.0", "#1a4f93", "double budget")):
+        rr = [r for r in cap if r["budget"] == b and float(r["V"]) > 0]
+        V = [float(r["V"]) for r in rr]
+        y = [max(float(r[f"crlb2s_r{i}"]) for i in range(1, 5)) for r in rr]
+        ax.plot(V, y, color=col, label=f"best case (Cramér–Rao), {lab}")
+    for name, col, mk, lab in (("rls", C["baseline"], "o", "simulated: RLS (no excitation)"),
+                               ("nsrls", C["rls"], "s", "simulated: RLS + null-space excitation")):
+        for V in sorted({float(r["V"]) for r in feas}):
+            e = [float(r["err_faulty_2s"]) for r in feas if r["controller"] == name and float(r["V"]) == V
+                 and r.get("err_faulty_2s") not in (None, "")]
+            if e and V > 0:
+                ax.plot(V + (0.12 if name == "nsrls" else -0.12), np.mean(e), marker=mk, color=col, ms=7, lw=0,
+                        label=lab if V == 4.0 else None, zorder=4)
+                ax.vlines(V + (0.12 if name == "nsrls" else -0.12), min(e), max(e), color=col, lw=1)
+    ax.axhline(0.1, color=INK2, lw=0.8, ls=(0, (4, 2)))
+    ax.text(12.3, 0.11, "target error 0.1", ha="right", fontsize=8, color=INK2)
+    for e, yv, lab in ((0.3, 3e-3, "η = 0.3"), (0.0, 1.6e-3, "rotor lost")):
+        v = [sweep_min(qrows, "baseline", e, r) for r in (1, 2, 3, 4)]
+        v = [x for x in v if x is not None and not np.isnan(x)]
+        if v:
+            ax.plot([min(v), 12.6], [yv, yv], color=C["oracle"], lw=5, solid_capstyle="butt", alpha=0.85)
+            ax.text(min(v) - 0.15, yv, f"recovery, {lab}: from {min(v):g}–{max(v):g} m/s", ha="right",
+                    va="center", fontsize=8, color=INK2)
+    ax.set_yscale("log")
+    ax.set_xlim(-0.3, 12.8)
+    ax.set_ylim(1e-3, 3)
+    ax.set_xlabel("airspeed [m/s]   (hover: no rotor excitation possible, bound infinite)")
+    ax.set_ylabel("error / std of rotor effectiveness η")
+    ax.legend(fontsize=7.5, loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.2))
+    fig.text(0.01, -0.02, "Simulated: mean over 6 faults (rotors 1, 2; η 0.6, 0.3, 0), bars: range; error of the faulty rotor 2 s after the fault.", fontsize=7.5, color=INK2)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    save(fig, "fig7_identifiability")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     qrows = load_csv()
@@ -419,6 +465,7 @@ def main():
     fig4()
     fig5(qrows, trows)
     fig6(trans, runs, qrows, Vf)
+    fig7(qrows)
     print("fig6 fault speed", Vf, "outcomes:", [(k[1], v["lost"], v["completed"]) for k, v in trans.items()],
           f" constant {Vf:g} m/s:", outcome_word(runs[("baseline", Vf, 0, 0.0)]))
 
