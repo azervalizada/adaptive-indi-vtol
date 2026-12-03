@@ -1,0 +1,25 @@
+AFD Step 7: faults during the transition, accel 2.0 m/s2 (docs/afd_step7_transition.md)
+
+nominal transition (no fault): alarms after 3 s | max |eta_hat - 1|
+  rls_paper        0 | 0.088
+  rls_cd           0 | 0.088
+  afd_b1           0 | 0.432
+  sched_empirical  0 | 0.120
+
+per fault speed V_f (8 faults each: rotor 1/2 x eta 0.3/0 x abrupt/ramp 4 s):
+  controller        V_f: completed / lost / detected / isolated
+  rls_paper        0: 5/1/0/1  2: 6/1/0/3  4: 8/0/0/4  6: 8/0/0/3  8: 8/0/0/2  10: 8/0/0/2  12: 8/0/0/2
+  rls_cd           0: 5/1/7/3  2: 6/1/4/3  4: 8/0/5/4  6: 8/0/4/4  8: 8/0/4/2  10: 8/0/4/2  12: 8/0/4/2
+  afd_b1           0: 5/1/7/5  2: 6/1/7/7  4: 8/0/8/8  6: 8/0/8/8  8: 8/0/8/8  10: 8/0/8/8  12: 8/0/8/8
+  sched_empirical  0: 5/1/4/5  2: 6/1/6/7  4: 8/0/7/8  6: 8/0/8/8  8: 8/0/8/8  10: 8/0/8/8  12: 8/0/8/8
+
+totals (completed, lost, isolated, of):
+  rls_paper        (51, 2, 17, 56)
+  rls_cd           (51, 2, 20, 56)
+  afd_b1           (51, 2, 52, 56)
+  sched_empirical  (51, 2, 52, 56)
+
+Criteria (sched_empirical):
+  (T1) nominal transition without alarm, estimates within 0.2: pass
+  (T2) completed >= rls_paper (51 vs 51): pass
+  (T3) isolated > rls_paper (52 vs 17): pass

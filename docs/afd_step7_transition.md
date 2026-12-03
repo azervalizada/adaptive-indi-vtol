@@ -18,3 +18,14 @@ within 1 m/s of 16 m/s at the end) plus detection and isolation 2 s after the fa
 (T3) isolated faults > rls_paper's.
 Step 6 (ramp + wind) was moved after this step because Step 5's smoke test already showed the
 detector reacting to wind; Step 6 then needs Step 5's diagnosis first.
+
+## Outcome (4 Dec 2026, 00:45): all three criteria pass. results/afd_step7.txt, results/afd_step7.csv
+(T1) nominal transition: no alarm; largest estimate deviation 0.12 (afd_b1 without schedule: 0.43): pass.
+(T2) completed transitions: 51 of 56 for every controller (2 lost, at fault speeds 0 and 2 m/s): pass.
+(T3) isolated 2 s after the fault is fully developed: sched_empirical 52 of 56, afd_b1 52, rls_cd 20,
+     the paper's RLS 17: pass.
+Why it works even for faults at 0-4 m/s: at 2 m/s^2 the aircraft passes 8 m/s within 2-4 s of the fault,
+so the schedule switches the excitation on while the fault is still being learned; together with the
+reset this turns the paper's "outrun the fault" into "outrun it and identify it". Limits: calm air only
+(Step 5 shows that gusts and turbulence bias the estimate), one acceleration, rotors 1 and 2.
+Step 6 (ramp + wind) was not run, see Step 5.
