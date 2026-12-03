@@ -93,6 +93,9 @@ class QPINDIController:
     def augment(self, nu, meas):
         return nu
 
+    def post_alloc(self, u, G):
+        return u
+
     # ---- outer loop ----
     def attitude_reference(self, meas, ref):
         k, p = self.k, self.p
@@ -153,6 +156,7 @@ class QPINDIController:
         du = wls_alloc(G, v, self.u_min - u_f, self.u_max - u_f, self._pref * (u_pref - u_f),
                        k.W_v, self.W_u, k.gamma)
         u = np.clip(u_f + du, self.u_min, self.u_max)
+        u = self.post_alloc(u, G)                    # hook (A+ feasibility); identity by default
 
         T_push = float(np.clip(Tp_f[0] + p.mass * (f_b[0] - acc_f[0]), 0.0, p.T_push_max))
         self.delta_hat = self.delta_hat + self._servo * (u[4:6] - self.delta_hat)

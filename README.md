@@ -20,7 +20,7 @@ src/                  models and controllers
   indi.py             baseline INDI: position -> attitude -> INDI angular-acceleration loop
   rls.py, mrac.py     INDI + RLS / predictor-based MRAC estimate of each rotor's effectiveness
   l1.py               INDI + L1 augmentation (lumped uncertainty, piecewise-constant law)
-  oracle.py           INDI that knows the true fault
+  oracle.py           INDI that knows the true fault ("fault-informed INDI", FI-INDI, in the paper)
   sim.py, scenarios.py, controllers.py   quadrotor simulation loop, fixed scenarios and metrics, registry
   qp_params.py        quadplane: PX4 standard_vtol + Beard & McLain aerodynamics (sources and deviations listed)
   quadplane.py        "true" quadplane plant: lift rotors, pusher, wing, servos, airspeed sensor
@@ -30,10 +30,12 @@ src/                  models and controllers
   qp_sim.py, qp_scenarios.py, qp_controllers.py   quadplane simulation, scenarios, registry
   tr_scenarios.py     faults during the forward transition
 tests/                automatic checks (pytest)
-analysis/             delay-margin model, model sensitivity, aerodynamic mismatch, noise seeds
+analysis/             delay-margin model, model sensitivity, aerodynamic mismatch, noise seeds,
+                      rotor-fault identifiability (ns_capacity.py) and the null-space RLS test (ns_feasibility.py)
 run_*.py              experiments (one per result set) -> results/
 tune.py, tune_qp.py   tuning on separate tuning sets, never on the benchmark scenarios
 scripts/pipeline.sh   resumable pipeline: quadplane tuning and every quadplane result
+docs/                 review response; protocol of the null-space test (criteria fixed before running)
 results/              result tables (.txt), per-run data (.csv), tuning logs, figures
 paper/                manuscript
 ```
@@ -59,6 +61,8 @@ python tune.py rls                 # re-tune a quadrotor method (rls | mrac | l1
 python run_robustness.py           # quadrotor: unmodelled motor-command delay
 bash scripts/pipeline.sh tune      # quadplane tuning, ~1.5-2 h on 2 cores
 bash scripts/pipeline.sh rerun     # every quadplane and transition result, ~6-8 h on 2 cores (resumable)
+python analysis/ns_capacity.py     # identifiability bound vs airspeed (seconds)
+python analysis/ns_feasibility.py  # RLS vs null-space RLS, 112 runs, ~4 min on 2 cores
 python run_figures.py              # paper figures from the result files
 ```
 
