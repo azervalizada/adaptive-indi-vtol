@@ -1,6 +1,6 @@
 % Manuscript for Aerospace Science and Technology (Elsevier), elsarticle template, 25 Nov 2026.
 % Build: cd paper && xelatex main && xelatex main
-% Figures come from ../results (python run_figures.py). Bibliography checked 25 Nov 2026 against publisher/repository pages.
+% Figures come from ../results (python run_figures.py). Bibliography checked 3 Dec 2026 against publisher/repository pages.
 \documentclass[preprint,12pt,a4paper]{elsarticle}
 \usepackage{fontspec}
 \setmainfont{Latin Modern Roman}
@@ -280,7 +280,9 @@ measurement model above, an unbounded pitching moment at large angles, and a per
 survivors. The second found no critical problem; its major findings were a wing force that changed sign in pure sideways flow (lift,
 drag and pitch moment now use the dynamic pressure of the flow in the body $x$--$z$ plane), a post-stall moment that did not match the
 post-stall force, the frozen RLS estimate (Section~\ref{sec:lockin}) and the tuning asymmetries above. After each review every quadplane and
-transition result was re-tuned and rerun; the reviews, the fixes and their effect on each number are in the repository.
+transition result was re-tuned and rerun; the reviews, the fixes and their effect on each number are in the repository. These
+reviews are a check of the software, not an independent scientific validation: they found errors in code and model, but share our
+model assumptions; a replication in a different simulator would be the stronger test.
 
 \paragraph{Use of AI tools} The simulation code, the analysis scripts and the first drafts of the text were developed with the AI
 assistant Claude (Anthropic; Claude Opus models) under the author's direction; the scenarios, metrics and tuning rules were decided or
@@ -428,7 +430,7 @@ predictor uses $\vect o$ in absolute terms. The drift is not a start-up effect o
 \begin{table}[t]
 \centering\small
 \caption{Sensitivity analyses on the quadplane: gap closed (losses beyond the baseline's in brackets). Mismatch: true aerodynamic coefficients
-$\pm30$\,\% and unknown wind up to 3\,m/s (Monte Carlo). Each variant is tuned with the same rule and procedure. MRAC without the aerodynamic
+$\pm30$\,\% and unknown wind up to 3\,m/s (Monte Carlo). Each variant is tuned with the same rule and procedure; gap closed over the scenarios survived by baseline, FI-INDI and the variant. MRAC without the aerodynamic
 model has no admissible setting.}
 \label{tab:sens}
 \resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
@@ -477,7 +479,7 @@ filtered signals are in fact correlated, so the bound is a best case. Table~\ref
 \caption{Best-case identifiability of the rotor effectiveness by null-space excitation. Rotor share: fraction of the (range-normalised)
 null space that lies in the rotors. Bound: Cram\'er--Rao standard deviation of the worst-identified rotor.}
 \label{tab:ident}
-\begin{tabular}{rccccc}
+\resizebox{\linewidth}{!}{\begin{tabular}{rccccc}
 \toprule
 $V_a$ [m/s] & Rotor share & Max.\ rotor excitation & Bound, 1\,s & Bound, 2\,s & Bound, 2\,s, budget $\times0.5$ / $\times2$\\
 \midrule
@@ -488,7 +490,7 @@ $V_a$ [m/s] & Rotor share & Max.\ rotor excitation & Bound, 1\,s & Bound, 2\,s &
 8 & 0.69 & 1.10\,N & 0.026 & 0.018 & 0.037 / 0.009\\
 12 & 0.91 & 2.37\,N & 0.012 & 0.008 & 0.017 / 0.004\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 In hover the surfaces produce no moment, the null space consists of surface directions only, and no rotor can be excited without
@@ -504,7 +506,7 @@ rotor loss becomes identifiable at a lower airspeed than it becomes recoverable 
 estimate to fly, for example whether to continue the transition (Section~\ref{sec:transition}) or to switch to a recovery mode that
 gives up heading. Both limits come from the same model (Section~\ref{sec:minspeed}); on a real aircraft both would move.
 
-\paragraph{Does online RLS reach the bound?} We tested this with a prototype whose settings and pass criteria were fixed before any
+\paragraph{Online RLS against the bound} We tested this with a prototype whose settings and pass criteria were fixed before any
 simulation. NS-RLS is our RLS with the excitation above added after the allocation, along the null space of the \emph{estimated} $G$;
 a rotor whose estimate sits at zero then lies in the null space and keeps being excited. It is a generic implementation of the idea
 of \cite{li2023,park2026}, not a reproduction of either. The protocol allowed one documented change, which the bound analysis made
@@ -519,7 +521,7 @@ saturation.
 \caption{Online identification 2\,s after the fault: RLS against RLS with null-space excitation (NS-RLS), $\eta_{\min} = 0.1$, six faults
 per airspeed. Identified: faulty-rotor error $\le 0.1$. Locked: runs with a healthy-rotor estimate $\le 0.5$ when $\eta_{\min} = 0$.}
 \label{tab:nsrls}
-\begin{tabular}{lcccccc}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
 \toprule
  & \multicolumn{3}{c}{RLS} & \multicolumn{3}{c}{NS-RLS}\\
 $V_a$ & identified & mean error & peak tilt & identified & mean error & peak tilt\\
@@ -531,7 +533,7 @@ $V_a$ & identified & mean error & peak tilt & identified & mean error & peak til
 locked ($\eta_{\min} = 0$), 4/8/12\,m/s & \multicolumn{3}{c}{1 / 1 / 1} & \multicolumn{3}{c}{0 / 0 / 0}\\
 fault-free RMS tilt, 4/8/12\,m/s & \multicolumn{3}{c}{0.002$^\circ$ each} & \multicolumn{3}{c}{0.006 / 0.023 / 0.038$^\circ$}\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 NS-RLS fails criteria (a) and (c) and passes (b) and (d) (Table~\ref{tab:nsrls}): the excitation removes the lock-in, but it does not
@@ -618,22 +620,32 @@ losses at $V_f \le 2$\,m/s MRAC survives without completing where the baseline i
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig5_summary.pdf}
-\caption{Both vehicles at a glance. (A) Gap closed with 95\,\% intervals; open diamonds: RLS with $\eta_{\min} = 0$ (sensitivity). (B) Delay margin
+\caption{Both vehicles at a glance. (A) Gap closed with 95\,\% intervals over the scenarios every controller survives (quadplane grid: $\mathcal{L}_1$ is lost in 6 of 72 faults, the others in 2); open diamonds: RLS with $\eta_{\min} = 0$ (sensitivity, own set). (B) Delay margin
 (quadrotor; quadplane in hover; quadplane at 8\,m/s).}
 \label{fig:summary}
 \end{figure}
-\paragraph{Which method?} Figure~\ref{fig:summary} summarises both vehicles. $\mathcal{L}_1$ recovers fastest on both vehicles, handles gusts correctly and is insensitive to noise and motor
-mismatch, but its gain in bandwidth costs delay margin; on a real aircraft the predictor pole should be chosen from the expected delay,
+\paragraph{Which method? (Q1)} Figure~\ref{fig:summary} summarises both vehicles. $\mathcal{L}_1$, which compensates rather than
+estimates, recovers fastest on both vehicles, handles gusts correctly and is insensitive to noise and motor mismatch. It is also the
+method that is lost most often on the quadplane (6 of 72 grid faults against 2; the extra four are complete losses of a front rotor in
+hover and of a rear rotor at 4\,m/s), and its gain in bandwidth costs delay margin; on a real aircraft the predictor pole should be chosen from the expected delay,
 not from a delay-free simulation. RLS reaches FI-INDI on both vehicles when its measurement model is complete and its estimate is bounded
 away from zero, but it does not identify the fault and it reacts to gusts as if they were faults. MRAC is never the fastest but loses the
 fewest runs in the transition; on the quadplane it rests on
 the aerodynamic model and on air data, and an unknown wind is enough to corrupt its estimates.
 
+\paragraph{Estimation and identification (Q2, Q3)} The estimators need the known part of the dynamics and an estimate that
+cannot switch an actuator off; with both, RLS controls as well as FI-INDI without knowing the fault. That good control does not
+require identification is an advantage for control and a limitation for anything that needs to know the fault, such as a decision to
+continue a transition or to land. Section~\ref{sec:ident} shows where identification is possible in principle: not in hover, and
+in the best case from about 4\,m/s, below the 6--8\,m/s from which a complete loss is recoverable. Closing the gap between that bound
+and online estimation is an estimator design problem (forgetting, resetting, excitation scheduled on demand) that we leave open.
+
 \paragraph{Fair comparison} Several of our own first readings did not survive checking: that RLS is weak on the quadplane because of
 its inertia (it was an incomplete measurement model and the lock-in), that RLS identifies the fault (it controls well with a wrong
 estimate), that $\mathcal{L}_1$ gains most at low airspeed (an artefact of the first wing model), and that the minimum airspeed is physical
 without qualification (it is, under pitch and heading hold). Some were caught by questions the benchmark could not answer itself, a trace of
-the worst case and a controller-independent trim analysis; the others by two independent reviews of the code. The outcome of a complete
+the worst case and a controller-independent trim analysis; the others by the two code reviews. The same applies to an idea we expected
+to work: null-space excitation did not make our RLS identify the fault, and we report it with the criteria it failed. The outcome of a complete
 rotor loss in hover changed twice with corrections of the aerodynamic model at large angles; we therefore report only that no controller
 recovers it. The reviews also showed that the RLS bound is a design decision with a large effect, and we report both values.
 
@@ -642,18 +654,24 @@ interaction and no rotor drag (hence no yaw damping in hover); rotor thrust inde
 simple flat-plate model, and the surface and damping derivatives are not reduced beyond stall. Position, velocity and attitude are measured
 without noise; only the gyroscope, accelerometer and pitot are noisy. The RLS bound on the quadplane was changed after seeing results. MRAC
 and RLS use the nominal aerodynamics and treat ground velocity as air velocity. The tuning gives every method the same procedure and
-budget, but not the same resolution per parameter. Bibliographic and literature checks rely partly on abstracts.
+budget, but not the same resolution per parameter. The identifiability bound assumes white increment noise and the nominal model, and is therefore optimistic; the null-space test
+covers one implementation and one excitation budget. For the null-space-excitation studies \cite{li2023,park2026} only the
+abstracts were available to us.
 
 % =====================================================================================================
 \section{Conclusion}
-Under one protocol on two vehicles, $\mathcal{L}_1$ augmentation of INDI recovers fastest from rotor faults and gusts and keeps doing so
-with doubled noise and a slower motor, at the cost of the smallest delay margin, which a one-axis linear model explains through the raised
-inner-loop crossover. Estimation-based adaptation by RLS reaches FI-INDI when its measurement model includes the wing and its estimate
-cannot reach zero, where it would lock itself out of an over-actuated allocation, although its estimate then freezes at a wrong value and
-does not identify the fault; MRAC needs the aerodynamic model and correct air data. On a
-quadplane, a lift-rotor loss is recoverable from 6--8\,m/s at constant speed, a physical limit under pitch and heading hold, and continuing the
-transition lets the aircraft outrun a loss at 4\,m/s (rear rotor at 1\,m/s$^2$: 2\,m/s). Next steps are a recovery mode that uses sideslip and pitch, delay-aware
-tuning of $\mathcal{L}_1$, and validation in PX4 software-in-the-loop simulation.
+Under one protocol on two vehicles, compensation and estimation behave differently (Q1). $\mathcal{L}_1$ augmentation of INDI
+recovers fastest from rotor faults and gusts and keeps doing so with doubled noise and a slower motor, but on the quadplane it is
+lost more often than the others and it has the smallest delay margin, which a one-axis linear model explains through the raised
+inner-loop crossover. RLS reaches FI-INDI when its measurement model includes the wing and its estimate cannot reach zero, where it
+would lock itself out of an over-actuated allocation; even then the estimate freezes at a wrong value once the allocation has
+redistributed the load, and MRAC needs the aerodynamic model and correct air data (Q2). On the quadplane, a lift-rotor fault cannot
+be identified by null-space excitation in hover; in the best case it becomes identifiable from about 4\,m/s, below the 6--8\,m/s from
+which a complete loss is recoverable at constant speed, a limit set by the vehicle under pitch and heading hold. Our online RLS with
+null-space excitation does not reach the bound, because of covariance wind-down, and it costs tracking (Q3). Continuing the
+transition lets the aircraft outrun a loss at 4\,m/s (rear rotor at 1\,m/s$^2$: 2\,m/s). Next steps are an estimator that reaches the
+identification bound without the tracking cost, a recovery mode that uses sideslip and pitch, delay-aware tuning of
+$\mathcal{L}_1$, and validation in PX4 software-in-the-loop simulation and in a second simulator.
 
 % =====================================================================================================
 \section*{CRediT authorship contribution statement}
@@ -692,6 +710,7 @@ full responsibility for the content of the published article.
 \bibitem{chang2022} J.~Chang, Z.~Guo, R.~De Breuker, X.~Wang, ``Predictor-based adaptive incremental nonlinear dynamic inversion for fault-tolerant flight control,'' \emph{IFAC-PapersOnLine}, vol.~55, no.~6, pp.~730--736, 2022, doi:10.1016/j.ifacol.2022.07.214.
 \bibitem{falconi2021} G.~P.~Falcon\'{\i} Salazar, \emph{Adaptive Fault Tolerant Control for VTOL Aircraft with Actuator Redundancy}, thesis, Technical University of Munich, TUM.University Press, 2022, ISBN 978-3-95884-074-4, doi:10.14459/2021md1595568.
 \bibitem{franceschini2026} G.~Franceschini, G.~Raos, G.~Gozzini, D.~Invernizzi, ``Adaptive control allocation for incremental nonlinear dynamic inversion under actuator degradation,'' in \emph{34th Mediterranean Conference on Control and Automation (MED)}, pp.~704--709, 2026, doi:10.1109/MED70602.2026.11598288.
+\bibitem{li2025} H.~Li, S.~Hafner, S.~Myschik, H.~Hong, F.~Holzapfel, ``Rank-one-update-based efficient recursive least-square filter for adaptive control allocation,'' \emph{Journal of Guidance, Control, and Dynamics}, vol.~48, no.~9, pp.~2118--2127, 2025.
 \bibitem{hovakimyan2010} N.~Hovakimyan, C.~Cao, \emph{$\mathcal{L}_1$ Adaptive Control Theory: Guaranteed Robustness with Fast Adaptation}, SIAM, 2010.
 \bibitem{raos2026} G.~Raos, G.~Gozzini, D.~Invernizzi, ``Performance and robustness analysis of INDI flight control laws with $\mathcal{L}_1$ adaptive augmentation,'' in \emph{Proceedings of the CEAS EuroGNC Conference}, Madrid, paper CEAS-GNC-2026-072, 2026, doi:10.82124/CEAS-GNC-2026-072.
 \bibitem{mao2023} J.~Mao, J.~Yeom, S.~Nair, G.~Loianno, ``From propeller damage estimation and adaptation to fault tolerant control: enhancing quadrotor resilience,'' \emph{IEEE Robotics and Automation Letters}, 2024, doi:10.1109/LRA.2024.3380923 (arXiv:2310.13091).
@@ -699,6 +718,9 @@ full responsibility for the content of the published article.
 \bibitem{cai2025} J.~Cai, M.~Lovera, ``An active fault-tolerant online control allocation scheme for a dual-system UAV in transition flight,'' arXiv:2510.04853, 2025.
 \bibitem{fu2025} Y.~Fu, B.~Wang, H.~Zhao, M.~Zhou, N.~Li, Z.~Gao, ``Adaptive safety attitude control of a hybrid VTOL UAV under transition flight subject to multiple faults and uncertainties,'' \emph{Aerospace Science and Technology}, vol.~163, 110284, 2025, doi:10.1016/j.ast.2025.110284.
 \bibitem{wangban2023} B.~Wang, D.~Zhu, L.~Han, H.~Gao, Z.~Gao, Y.~Zhang, ``Adaptive fault-tolerant control of a hybrid canard rotor/wing UAV under transition flight subject to actuator faults and model uncertainties,'' \emph{IEEE Transactions on Aerospace and Electronic Systems}, vol.~59, no.~4, pp.~4559--4574, 2023.
+\bibitem{li2023} H.~Li, S.~Myschik, F.~Holzapfel, ``Null-space-excitation-based adaptive control for an overactuated hexacopter model,'' \emph{Journal of Guidance, Control, and Dynamics}, vol.~46, no.~3, pp.~483--498, 2023.
+\bibitem{park2026} H.~Park, J.~Lim, S.~Kim, J.~Suk, ``Control effectiveness estimation via null-space excitation in tiltrotor transition maneuvers,'' \emph{Aerospace Science and Technology}, vol.~168, 111151, 2026.
+\bibitem{lian2024} J.~Lian, N.~Gandhi, Y.~Wang, L.~T.~X.~Phan, ``Online rotor fault detection and isolation for vertical takeoff and landing vehicles,'' in \emph{IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, 2024.
 \bibitem{px4models} PX4 Gazebo models, \texttt{standard\_vtol}, \texttt{github.com/PX4/PX4-gazebo-models}, accessed 27 Oct 2026.
 \bibitem{beard2012} R.~W.~Beard, T.~W.~McLain, \emph{Small Unmanned Aircraft: Theory and Practice}, Princeton University Press, 2012; coefficients from \texttt{github.com/byu-magicc/mavsim\_public}.
 \bibitem{harkegard2002} O.~H\"{a}rkeg\aa{}rd, ``Efficient active set algorithms for solving constrained least squares problems in aircraft control allocation,'' in \emph{41st IEEE Conference on Decision and Control}, vol.~2, pp.~1295ff., 2002, doi:10.1109/CDC.2002.1184694.

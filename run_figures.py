@@ -264,8 +264,9 @@ def fig5(qrows, trows):
     gap, ci = {}, {}
     for c in ("rls", "mrac", "l1"):
         s2 = stage2_gap(c)
-        g3 = qp_gap(grid, c)
-        g4 = qp_gap(tgrid, c)
+        allc = ("baseline", "oracle", "rls", "mrac", "l1")      # common set of all controllers (3 Dec 2026)
+        g3 = qp_gap(grid, c, among=allc)
+        g4 = qp_gap(tgrid, c, among=allc)
         gap[c] = [s2[0], g3[0], g4[0]]
         ci[c] = [(s2[1], s2[2]), (g3[1], g3[2]), (g4[1], g4[2])]
     rls0 = [None, None, None]
