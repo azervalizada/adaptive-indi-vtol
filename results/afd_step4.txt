@@ -1,0 +1,84 @@
+AFD Step 4: ramp faults, no wind (docs/afd_step4_ramp.md); thresholds {'rls_cd': 3.023293808364074, 'afd_b1': 8.454515421369901, 'sched_empirical': 8.462045411556115}
+
+rls_cd
+           0.0 V    0: lost 1/4, recovered 0, detected 3/3 (median latency from eta=0.8: +0.022 s), isolated 2/3, eta=0 at floor 1/1, raw err (eta 0.3) 0.098, peak tilt 8.49 deg
+           0.0 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: +0.022 s), isolated 4/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.026, peak tilt 12.75 deg
+           0.0 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +0.025 s), isolated 3/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.086, peak tilt 0.95 deg
+           0.0 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +0.028 s), isolated 2/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.155, peak tilt 0.55 deg
+           0.5 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: -0.046 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.138, peak tilt 8.54 deg
+           0.5 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: -0.026 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.179, peak tilt 12.68 deg
+           0.5 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +0.143 s), isolated 1/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.100, peak tilt 0.73 deg
+           0.5 V   12: lost 0/4, recovered 4, detected 3/4 (median latency from eta=0.8: +0.188 s), isolated 2/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.363, peak tilt 0.55 deg
+           1.0 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: +0.056 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.060, peak tilt 7.13 deg
+           1.0 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: +0.116 s), isolated 0/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.151, peak tilt 12.61 deg
+           1.0 V    8: lost 0/4, recovered 4, detected 3/4 (median latency from eta=0.8: +0.438 s), isolated 3/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.207, peak tilt 0.56 deg
+           1.0 V   12: lost 0/4, recovered 4, detected 1/4 (median latency from eta=0.8: +0.654 s), isolated 1/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.484, peak tilt 0.44 deg
+           2.0 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: +0.448 s), isolated 2/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.024, peak tilt 3.12 deg
+           2.0 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: +0.642 s), isolated 1/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.108, peak tilt 12.56 deg
+           2.0 V    8: lost 0/4, recovered 4, detected 3/4 (median latency from eta=0.8: +0.836 s), isolated 1/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.209, peak tilt 0.33 deg
+           2.0 V   12: lost 0/4, recovered 4, detected 1/4 (median latency from eta=0.8: +1.230 s), isolated 1/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.700, peak tilt 0.22 deg
+           4.0 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: +0.413 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.536, peak tilt 2.10 deg
+           4.0 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: +0.497 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.456, peak tilt 12.72 deg
+           4.0 V    8: lost 0/4, recovered 4, detected 1/4 (median latency from eta=0.8: +2.580 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.592, peak tilt 0.31 deg
+           4.0 V   12: lost 0/4, recovered 4, detected 1/4 (median latency from eta=0.8: +3.116 s), isolated 1/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.700, peak tilt 0.20 deg
+          10.0 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: +4.854 s), isolated 4/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.010, peak tilt 2.98 deg
+          10.0 V    4: lost 0/4, recovered 1, detected 2/4 (median latency from eta=0.8: +2.281 s), isolated 1/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.512, peak tilt 12.93 deg
+          10.0 V    8: lost 0/4, recovered 4, detected 1/4 (median latency from eta=0.8: +6.502 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.536, peak tilt 0.19 deg
+          10.0 V   12: lost 0/4, recovered 4, detected 0/4 (median latency from eta=0.8: +nan s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.693, peak tilt 0.09 deg
+
+afd_b1
+           0.0 V    0: lost 1/4, recovered 0, detected 3/3 (median latency from eta=0.8: +0.002 s), isolated 1/3, eta=0 at floor 0/1, raw err (eta 0.3) 0.159, peak tilt 7.38 deg
+           0.0 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: +0.002 s), isolated 3/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.086, peak tilt 13.23 deg
+           0.0 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +0.003 s), isolated 4/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.010, peak tilt 0.85 deg
+           0.0 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +0.004 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.006, peak tilt 0.70 deg
+           0.5 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: -0.087 s), isolated 2/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.104, peak tilt 8.66 deg
+           0.5 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: -0.086 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.010, peak tilt 13.02 deg
+           0.5 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.082 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.005, peak tilt 0.70 deg
+           0.5 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.062 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.005, peak tilt 0.44 deg
+           1.0 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: -0.187 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.159, peak tilt 4.43 deg
+           1.0 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: -0.179 s), isolated 2/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.133, peak tilt 12.95 deg
+           1.0 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.150 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.010, peak tilt 0.48 deg
+           1.0 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.124 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.005, peak tilt 0.31 deg
+           2.0 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: -0.362 s), isolated 2/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.083, peak tilt 3.79 deg
+           2.0 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: -0.164 s), isolated 3/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.057, peak tilt 12.91 deg
+           2.0 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.112 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.025, peak tilt 0.38 deg
+           2.0 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.081 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.013, peak tilt 0.19 deg
+           4.0 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: +5.516 s), isolated 3/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.014, peak tilt 1.58 deg
+           4.0 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: +0.636 s), isolated 4/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.020, peak tilt 12.84 deg
+           4.0 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +0.205 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.005, peak tilt 0.32 deg
+           4.0 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.062 s), isolated 4/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.005, peak tilt 0.13 deg
+          10.0 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: +7.922 s), isolated 4/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.009, peak tilt 2.50 deg
+          10.0 V    4: lost 0/4, recovered 1, detected 3/4 (median latency from eta=0.8: +2.716 s), isolated 1/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.213, peak tilt 13.15 deg
+          10.0 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +1.079 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.024, peak tilt 0.25 deg
+          10.0 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.359 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.041, peak tilt 0.09 deg
+
+sched_empirical
+           0.0 V    0: lost 1/4, recovered 0, detected 3/3 (median latency from eta=0.8: +0.022 s), isolated 2/3, eta=0 at floor 1/1, raw err (eta 0.3) 0.098, peak tilt 8.49 deg
+           0.0 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: +0.022 s), isolated 4/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.026, peak tilt 12.75 deg
+           0.0 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +0.004 s), isolated 4/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.028, peak tilt 0.82 deg
+           0.0 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +0.004 s), isolated 4/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.033, peak tilt 0.57 deg
+           0.5 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: +0.046 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.117, peak tilt 8.51 deg
+           0.5 V    4: lost 0/4, recovered 1, detected 4/4 (median latency from eta=0.8: +0.085 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.174, peak tilt 12.68 deg
+           0.5 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.054 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.008, peak tilt 0.65 deg
+           0.5 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.067 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.009, peak tilt 0.42 deg
+           1.0 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: +0.350 s), isolated 1/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.137, peak tilt 9.22 deg
+           1.0 V    4: lost 0/4, recovered 1, detected 3/4 (median latency from eta=0.8: +0.286 s), isolated 0/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.162, peak tilt 12.59 deg
+           1.0 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.130 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.009, peak tilt 0.44 deg
+           1.0 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.123 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.022, peak tilt 0.29 deg
+           2.0 V    0: lost 0/4, recovered 0, detected 1/4 (median latency from eta=0.8: +3.140 s), isolated 2/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.023, peak tilt 3.19 deg
+           2.0 V    4: lost 0/4, recovered 1, detected 3/4 (median latency from eta=0.8: +0.790 s), isolated 1/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.080, peak tilt 12.55 deg
+           2.0 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: -0.073 s), isolated 3/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.043, peak tilt 0.35 deg
+           2.0 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +0.050 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.023, peak tilt 0.17 deg
+           4.0 V    0: lost 0/4, recovered 0, detected 2/4 (median latency from eta=0.8: +5.519 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.485, peak tilt 1.75 deg
+           4.0 V    4: lost 0/4, recovered 1, detected 1/4 (median latency from eta=0.8: +5.852 s), isolated 0/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.532, peak tilt 12.71 deg
+           4.0 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +1.109 s), isolated 4/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.017, peak tilt 0.28 deg
+           4.0 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +0.291 s), isolated 4/4, eta=0 at floor 2/2, raw err (eta 0.3) 0.050, peak tilt 0.11 deg
+          10.0 V    0: lost 0/4, recovered 0, detected 4/4 (median latency from eta=0.8: +7.928 s), isolated 4/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.006, peak tilt 3.00 deg
+          10.0 V    4: lost 0/4, recovered 1, detected 1/4 (median latency from eta=0.8: +9.794 s), isolated 1/4, eta=0 at floor 0/2, raw err (eta 0.3) 0.569, peak tilt 12.93 deg
+          10.0 V    8: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +3.993 s), isolated 3/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.025, peak tilt 0.22 deg
+          10.0 V   12: lost 0/4, recovered 4, detected 4/4 (median latency from eta=0.8: +1.077 s), isolated 4/4, eta=0 at floor 1/2, raw err (eta 0.3) 0.012, peak tilt 0.06 deg
+
+Criteria (sched_empirical):
+  (R1) detected per T: T 0.5: 16/16, T 1: 15/16, T 2: 12/16, T 4: 11/16, T 10: 13/16  -> FAIL
+  (R2) isolated at V >= 8 per T: T 0: 8, T 0.5: 8, T 1: 8, T 2: 7, T 4: 8, T 10: 7  -> pass
+  (R3) lost: {'rls_cd': 1, 'afd_b1': 1, 'sched_empirical': 1}  -> pass

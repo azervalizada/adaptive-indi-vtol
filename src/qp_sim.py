@@ -22,9 +22,11 @@ def steady_reference(V, z=-20.0):
 
 
 def simulate_qp(plant, controller, V, t_end=9.0, dt_plant=0.001, ctrl_every=2, fault=None,
-                gust=None, delay_s=0.0, reference=None):
+                gust=None, delay_s=0.0, reference=None, wind_fn=None):
     """reference=None: steady flight at V (Stage 3). Otherwise a function t -> {pos, vel, yaw[, acc]};
-    the flight then starts trimmed at V (Stage 4: V = 0, hover) and follows it."""
+    the flight then starts trimmed at V (Stage 4: V = 0, hover) and follows it.
+    wind_fn: optional function t -> wind vector (NED, m/s) for the plant only (AFD Step 5, 4 Dec 2026);
+    None keeps the plant's constant wind."""
     n = int(round(t_end / dt_plant))
     x, u = plant.trim(V)
     if reference is None:
@@ -39,6 +41,8 @@ def simulate_qp(plant, controller, V, t_end=9.0, dt_plant=0.001, ctrl_every=2, f
         t = i * dt_plant
         if fault is not None and fault.t0 - 0.5 * dt_plant <= t <= fault_end:
             plant.set_fault(fault.eta_at(max(t, fault.t0)))
+        if wind_fn is not None:
+            plant.wind_ned = np.asarray(wind_fn(t), float)
         if gust is not None:
             on = gust.t0 - 0.5 * dt_plant <= t < gust.t0 + gust.duration - 0.5 * dt_plant
             plant.disturbance_moment = np.array(gust.moment) if on else np.zeros(3)
