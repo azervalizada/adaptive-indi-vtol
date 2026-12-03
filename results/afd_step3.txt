@@ -1,0 +1,38 @@
+AFD Step 3 held-out test (docs/afd_step3_schedule.md); fault-free rows are seed 2
+schedule theory {0: (1.0, 1.5), 1: (1.0, 1.5), 2: (1.0, 1.5), 3: (1.0, 1.5), 4: (2.0, 0.0), 5: (1.0, 0.0), 6: (1.0, 0.0), 7: (0.5, 0.0), 8: (0.5, 0.0), 9: (0.5, 0.0), 10: (0.25, 0.0), 11: (0.25, 0.0), 12: (0.25, 0.0)}
+schedule empirical {0: (0.0, 0.0), 2: (0.0, 0.0), 4: (0.0, 0.0), 6: (0.0, 0.0), 8: (1.0, 0.0), 10: (0.5, 0.0), 12: (0.5, 0.0)}
+thresholds {'afd_b1': 8.454515421369901, 'afd_yaw': 8.452488850646308, 'sched_theory': 8.4830943509093, 'sched_empirical': 8.462045411556115}
+
+afd_b1
+  V    3: lost 0/6, recovered 2, identified 3/6 (isolated 3), median t_ident 0.31 s, peak tilt 10.40 deg | fault-free: RMS tilt 0.004 deg, peak heading 0.01 deg, false alarms 0
+  V    5: lost 0/6, recovered 4, identified 5/6 (isolated 5), median t_ident 0.08 s, peak tilt 2.22 deg | fault-free: RMS tilt 0.011 deg, peak heading 0.01 deg, false alarms 0
+  V    7: lost 0/6, recovered 5, identified 6/6 (isolated 6), median t_ident 0.43 s, peak tilt 1.11 deg | fault-free: RMS tilt 0.019 deg, peak heading 0.01 deg, false alarms 0
+  V    9: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.09 s, peak tilt 0.81 deg | fault-free: RMS tilt 0.029 deg, peak heading 0.01 deg, false alarms 0
+  V   11: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.12 s, peak tilt 0.68 deg | fault-free: RMS tilt 0.039 deg, peak heading 0.01 deg, false alarms 0
+
+afd_yaw
+  V    3: lost 0/6, recovered 2, identified 3/6 (isolated 3), median t_ident 0.66 s, peak tilt 10.60 deg | fault-free: RMS tilt 0.005 deg, peak heading 0.06 deg, false alarms 0
+  V    5: lost 0/6, recovered 4, identified 4/6 (isolated 4), median t_ident 0.08 s, peak tilt 2.22 deg | fault-free: RMS tilt 0.011 deg, peak heading 0.05 deg, false alarms 0
+  V    7: lost 0/6, recovered 5, identified 6/6 (isolated 6), median t_ident 0.50 s, peak tilt 1.01 deg | fault-free: RMS tilt 0.020 deg, peak heading 0.05 deg, false alarms 0
+  V    9: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.51 s, peak tilt 0.77 deg | fault-free: RMS tilt 0.031 deg, peak heading 0.05 deg, false alarms 0
+  V   11: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.34 s, peak tilt 0.66 deg | fault-free: RMS tilt 0.040 deg, peak heading 0.05 deg, false alarms 0
+
+sched_theory
+  V    3: lost 0/6, recovered 2, identified 3/6 (isolated 3), median t_ident 0.66 s, peak tilt 10.60 deg | fault-free: RMS tilt 0.005 deg, peak heading 0.06 deg, false alarms 0
+  V    5: lost 0/6, recovered 4, identified 5/6 (isolated 5), median t_ident 0.08 s, peak tilt 2.36 deg | fault-free: RMS tilt 0.014 deg, peak heading 0.01 deg, false alarms 0
+  V    7: lost 0/6, recovered 5, identified 5/6 (isolated 5), median t_ident 0.18 s, peak tilt 1.09 deg | fault-free: RMS tilt 0.013 deg, peak heading 0.01 deg, false alarms 0
+  V    9: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.09 s, peak tilt 0.79 deg | fault-free: RMS tilt 0.015 deg, peak heading 0.01 deg, false alarms 0
+  V   11: lost 0/6, recovered 6, identified 4/6 (isolated 4), median t_ident 0.09 s, peak tilt 0.60 deg | fault-free: RMS tilt 0.010 deg, peak heading 0.01 deg, false alarms 0
+
+sched_empirical
+  V    3: lost 0/6, recovered 2, identified 3/6 (isolated 3), median t_ident 0.36 s, peak tilt 10.21 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.01 deg, false alarms 0
+  V    5: lost 0/6, recovered 4, identified 5/6 (isolated 5), median t_ident 0.08 s, peak tilt 1.89 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.01 deg, false alarms 0
+  V    7: lost 0/6, recovered 5, identified 6/6 (isolated 4), median t_ident 0.11 s, peak tilt 0.91 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.01 deg, false alarms 0
+  V    9: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.09 s, peak tilt 0.81 deg | fault-free: RMS tilt 0.029 deg, peak heading 0.01 deg, false alarms 0
+  V   11: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.09 s, peak tilt 0.65 deg | fault-free: RMS tilt 0.019 deg, peak heading 0.01 deg, false alarms 0
+
+Criteria against afd_b1:
+  afd_b1           identified 26/30 (isolated 26, lost 0), fault-free RMS tilt 0.0205 deg, peak tilt 3.043 deg
+  afd_yaw          identified 25/30 (isolated 25, lost 0), fault-free RMS tilt 0.0216 deg, peak tilt 3.052 deg  -> (i) FAIL, (ii) FAIL, (iii) pass
+  sched_theory     identified 23/30 (isolated 23, lost 0), fault-free RMS tilt 0.0114 deg, peak tilt 3.088 deg  -> (i) FAIL, (ii) pass, (iii) pass
+  sched_empirical  identified 26/30 (isolated 24, lost 0), fault-free RMS tilt 0.0117 deg, peak tilt 2.894 deg  -> (i) pass, (ii) pass, (iii) pass

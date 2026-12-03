@@ -29,13 +29,16 @@ src/                  models and controllers
   qp_variants.py      sensitivity variants (not the main results)
   qp_sim.py, qp_scenarios.py, qp_controllers.py   quadplane simulation, scenarios, registry
   tr_scenarios.py     faults during the forward transition
+  qp_nsrls.py, qp_cdrls.py, qp_afd.py   follow-up (not in the paper): null-space excitation, change
+                      detection with covariance reset, airspeed-scheduled excitation
 tests/                automatic checks (pytest)
 analysis/             delay-margin model, model sensitivity, aerodynamic mismatch, noise seeds,
                       rotor-fault identifiability (ns_capacity.py) and the null-space RLS test (ns_feasibility.py)
 run_*.py              experiments (one per result set) -> results/
 tune.py, tune_qp.py   tuning on separate tuning sets, never on the benchmark scenarios
 scripts/pipeline.sh   resumable pipeline: quadplane tuning and every quadplane result
-docs/                 review response; protocol of the null-space test (criteria fixed before running)
+docs/                 review response; protocols of the null-space test and of the follow-up AFD steps 1-3
+                      (criteria fixed before running, outcomes appended)
 results/              result tables (.txt), per-run data (.csv), tuning logs, figures
 paper/                manuscript
 ```
@@ -63,6 +66,11 @@ bash scripts/pipeline.sh tune      # quadplane tuning, ~1.5-2 h on 2 cores
 bash scripts/pipeline.sh rerun     # every quadplane and transition result, ~6-8 h on 2 cores (resumable)
 python analysis/ns_capacity.py     # identifiability bound vs airspeed (seconds)
 python analysis/ns_feasibility.py  # RLS vs null-space RLS, 112 runs, ~4 min on 2 cores
+python analysis/afd_step1.py       # follow-up: change detection + covariance reset, ~3 min
+python analysis/afd_envelope_crlb.py  # best-case map incl. heading pattern (seconds)
+python analysis/afd_step2.py       # diagnostic-recovery map, 280 runs, ~11 min
+python analysis/afd_step3.py       # scheduled excitation, held-out test, 168 runs, ~7 min
+python analysis/afd_figures.py     # fig8_afd_envelope.png
 python run_figures.py              # paper figures from the result files
 ```
 

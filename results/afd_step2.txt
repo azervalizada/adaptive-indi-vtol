@@ -1,0 +1,47 @@
+AFD Step 2b (docs/afd_step2_envelope.md); thresholds {'rls_cd': 3.023293808364074, 'afd_b0.5': 8.462045411556115, 'afd_b1': 8.454515421369901, 'afd_b2': 8.456047619136806, 'afd_yaw': 8.452488850646308}
+
+rls_cd
+  V    0: lost 1/6, recovered 2, identified 4/5 (isolated 4), median t_ident 1.18 s, peak tilt 5.23 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.00 deg, false alarms 1
+  V    2: lost 0/6, recovered 2, identified 5/6 (isolated 5), median t_ident 0.64 s, peak tilt 7.43 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.00 deg, false alarms 0
+  V    4: lost 0/6, recovered 3, identified 5/6 (isolated 5), median t_ident 0.08 s, peak tilt 8.59 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.00 deg, false alarms 0
+  V    6: lost 0/6, recovered 5, identified 6/6 (isolated 6), median t_ident 0.63 s, peak tilt 0.86 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.00 deg, false alarms 0
+  V    8: lost 0/6, recovered 6, identified 4/6 (isolated 4), median t_ident 0.09 s, peak tilt 0.74 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.00 deg, false alarms 0
+  V   10: lost 0/6, recovered 6, identified 4/6 (isolated 4), median t_ident 0.67 s, peak tilt 0.58 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.00 deg, false alarms 0
+  V   12: lost 0/6, recovered 6, identified 2/6 (isolated 2), median t_ident 0.03 s, peak tilt 0.45 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.00 deg, false alarms 0
+
+afd_b0.5
+  V    0: lost 1/6, recovered 2, identified 1/5 (isolated 1), median t_ident 3.22 s, peak tilt 4.53 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.00 deg, false alarms 0
+  V    2: lost 0/6, recovered 2, identified 4/6 (isolated 4), median t_ident 0.08 s, peak tilt 7.35 deg | fault-free: RMS tilt 0.004 deg, peak heading 0.00 deg, false alarms 0
+  V    4: lost 0/6, recovered 3, identified 3/6 (isolated 3), median t_ident 0.08 s, peak tilt 8.71 deg | fault-free: RMS tilt 0.004 deg, peak heading 0.00 deg, false alarms 0
+  V    6: lost 0/6, recovered 4, identified 5/6 (isolated 5), median t_ident 0.06 s, peak tilt 0.74 deg | fault-free: RMS tilt 0.007 deg, peak heading 0.00 deg, false alarms 0
+  V    8: lost 0/6, recovered 6, identified 5/6 (isolated 5), median t_ident 0.10 s, peak tilt 0.66 deg | fault-free: RMS tilt 0.011 deg, peak heading 0.00 deg, false alarms 0
+  V   10: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.11 s, peak tilt 0.53 deg | fault-free: RMS tilt 0.017 deg, peak heading 0.01 deg, false alarms 0
+  V   12: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.15 s, peak tilt 0.44 deg | fault-free: RMS tilt 0.019 deg, peak heading 0.01 deg, false alarms 0
+
+afd_b1
+  V    0: lost 1/6, recovered 2, identified 1/5 (isolated 1), median t_ident 3.22 s, peak tilt 4.53 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.00 deg, false alarms 0
+  V    2: lost 0/6, recovered 2, identified 4/6 (isolated 4), median t_ident 0.08 s, peak tilt 7.40 deg | fault-free: RMS tilt 0.004 deg, peak heading 0.00 deg, false alarms 0
+  V    4: lost 0/6, recovered 3, identified 3/6 (isolated 3), median t_ident 0.08 s, peak tilt 8.89 deg | fault-free: RMS tilt 0.007 deg, peak heading 0.00 deg, false alarms 0
+  V    6: lost 0/6, recovered 4, identified 5/6 (isolated 5), median t_ident 0.23 s, peak tilt 0.76 deg | fault-free: RMS tilt 0.015 deg, peak heading 0.01 deg, false alarms 0
+  V    8: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.08 s, peak tilt 0.68 deg | fault-free: RMS tilt 0.024 deg, peak heading 0.01 deg, false alarms 0
+  V   10: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.09 s, peak tilt 0.63 deg | fault-free: RMS tilt 0.034 deg, peak heading 0.01 deg, false alarms 0
+  V   12: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.13 s, peak tilt 0.53 deg | fault-free: RMS tilt 0.039 deg, peak heading 0.01 deg, false alarms 0
+
+afd_b2
+  V    0: lost 1/6, recovered 2, identified 1/5 (isolated 1), median t_ident 3.22 s, peak tilt 4.54 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.00 deg, false alarms 0
+  V    2: lost 0/6, recovered 2, identified 4/6 (isolated 4), median t_ident 0.08 s, peak tilt 7.49 deg | fault-free: RMS tilt 0.004 deg, peak heading 0.00 deg, false alarms 0
+  V    4: lost 0/6, recovered 2, identified 4/6 (isolated 4), median t_ident 0.08 s, peak tilt 9.09 deg | fault-free: RMS tilt 0.015 deg, peak heading 0.01 deg, false alarms 0
+  V    6: lost 0/6, recovered 4, identified 5/6 (isolated 5), median t_ident 0.20 s, peak tilt 0.87 deg | fault-free: RMS tilt 0.030 deg, peak heading 0.01 deg, false alarms 0
+  V    8: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.07 s, peak tilt 0.77 deg | fault-free: RMS tilt 0.049 deg, peak heading 0.01 deg, false alarms 0
+  V   10: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.09 s, peak tilt 0.62 deg | fault-free: RMS tilt 0.068 deg, peak heading 0.01 deg, false alarms 0
+  V   12: lost 0/6, recovered 6, identified 6/6 (isolated 5), median t_ident 0.11 s, peak tilt 0.39 deg | fault-free: RMS tilt 0.077 deg, peak heading 0.01 deg, false alarms 0
+
+afd_yaw
+  V    0: lost 1/6, recovered 2, identified 3/5 (isolated 2), median t_ident 2.53 s, peak tilt 4.00 deg | fault-free: RMS tilt 0.003 deg, peak heading 0.06 deg, false alarms 0
+  V    2: lost 0/6, recovered 2, identified 2/6 (isolated 2), median t_ident 1.56 s, peak tilt 7.43 deg | fault-free: RMS tilt 0.005 deg, peak heading 0.05 deg, false alarms 0
+  V    4: lost 0/6, recovered 3, identified 4/6 (isolated 4), median t_ident 0.05 s, peak tilt 9.03 deg | fault-free: RMS tilt 0.007 deg, peak heading 0.05 deg, false alarms 0
+  V    6: lost 0/6, recovered 4, identified 5/6 (isolated 5), median t_ident 0.08 s, peak tilt 0.89 deg | fault-free: RMS tilt 0.015 deg, peak heading 0.05 deg, false alarms 0
+  V    8: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.13 s, peak tilt 0.81 deg | fault-free: RMS tilt 0.025 deg, peak heading 0.05 deg, false alarms 0
+  V   10: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.22 s, peak tilt 0.69 deg | fault-free: RMS tilt 0.035 deg, peak heading 0.05 deg, false alarms 0
+  V   12: lost 0/6, recovered 6, identified 6/6 (isolated 6), median t_ident 0.15 s, peak tilt 0.52 deg | fault-free: RMS tilt 0.039 deg, peak heading 0.05 deg, false alarms 0
+
