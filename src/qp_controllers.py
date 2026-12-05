@@ -32,6 +32,7 @@ def make_qp_plant(sc):
     plant = Quadplane(true, seed=sc.seed, gyro_noise_std=0.002 * k, acc_noise_std=0.05 * k,
                       airspeed_noise_std=0.2 * k)
     plant.wind_ned = np.array(getattr(sc, "wind", (0.0, 0.0, 0.0)), dtype=float)
+    plant.k_rotor = float(getattr(sc, "rotor_scale", 1.0))
     return plant
 
 

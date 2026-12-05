@@ -40,6 +40,7 @@ class QPScenario:
     # keys from AERO_KEYS; constant wind (NED, m/s) that no controller knows
     aero_scale: tuple = ()             # ((name, factor), ...)
     wind: tuple = (0.0, 0.0, 0.0)
+    rotor_scale: float = 1.0           # step 9 (5 Dec 2026): true thrust of every lift rotor vs the nominal model
 
     @property
     def t0(self):

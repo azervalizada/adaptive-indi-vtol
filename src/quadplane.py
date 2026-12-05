@@ -39,6 +39,7 @@ class Quadplane:
         self.p = params
         self.B = params.B_rotor_moments()
         self.eta = np.ones(4)
+        self.k_rotor = 1.0       # true/nominal thrust of every lift rotor (step 9 calibration-error test)
         ss = np.random.SeedSequence(0 if seed is None else seed).spawn(3)
         self.rng_gyro, self.rng_acc, self.rng_air = (np.random.default_rng(s) for s in ss)
         self.gyro_noise_std = gyro_noise_std
@@ -116,7 +117,7 @@ class Quadplane:
         """Non-gravity body force and total body moment at state x."""
         p = self.p
         q, w = x[6:10], x[10:13]
-        T_real = self.eta * x[13:17]
+        T_real = self.k_rotor * self.eta * x[13:17]
         Tp, da, de = x[17], x[18], x[19]
         R = self.rot(q)
         v_rel = R.T @ (x[3:6] - self.wind_ned)
@@ -187,7 +188,7 @@ class Quadplane:
         v_body = np.array([Va * np.cos(theta), 0.0, Va * np.sin(theta)])
         Fa, _, _, _, _ = self.aero(v_body, np.zeros(3), 0.0, de)
         Tp = p.mass * p.g * np.sin(theta) - Fa[0]
-        T = (Fa[2] + p.mass * p.g * np.cos(theta)) / 4.0
+        T = (Fa[2] + p.mass * p.g * np.cos(theta)) / 4.0 / self.k_rotor
         x = np.zeros(20)
         x[0:3] = (0.0, 0.0, z)
         x[3:6] = (Va, 0.0, 0.0)
