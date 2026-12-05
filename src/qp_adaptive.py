@@ -37,10 +37,21 @@ WARMUP_S = 0.5
 
 class KnownPart:
     """Nominal non-rotor part o (4,) of [angular acceleration; rotor thrust], filtered with the
-    controller's synchronisation filter (same wn, zeta). Shared by RLS and MRAC."""
-    def __init__(self, ctrl, aero_model=True):
+    controller's synchronisation filter (same wn, zeta). Shared by RLS and MRAC.
+
+    wind_mode (wind-bias diagnosis, 5 Dec 2026; the paper uses 'ground'):
+      'ground' : aerodynamics from the ground velocity (no wind knowledge);
+      'pitot'  : the body-x component replaced so that the speed equals the measured airspeed
+                 (low-passed, 0.1 s), lateral and vertical components from the ground velocity:
+                 what a pitot tube alone can correct;
+      'oracle' : the true air-relative velocity (reads the plant's wind; an upper bound, not a design)."""
+    PITOT_TAU = 0.1
+
+    def __init__(self, ctrl, aero_model=True, wind_mode="ground"):
         self.c = ctrl
         self.aero_model = aero_model
+        self.wind_mode = wind_mode
+        self._va_f = None
         self._model = Quadplane(ctrl.p)                          # nominal aerodynamics only
         self.f = None
         self.o = np.zeros(4)
@@ -51,7 +62,16 @@ class KnownPart:
         w = meas["gyro"]
         if self.aero_model:
             R = c._rot(meas["q"])
-            v_b = R.T @ meas["vel"]                              # no wind knowledge
+            if self.wind_mode == "oracle":
+                v_b = R.T @ (meas["vel"] - meas["wind_true"])
+            else:
+                v_b = R.T @ meas["vel"]                          # no wind knowledge
+                if self.wind_mode == "pitot":
+                    a = min(1.0, c.dt / self.PITOT_TAU)
+                    va = meas["airspeed"]
+                    self._va_f = va if self._va_f is None else (1 - a) * self._va_f + a * va
+                    u = np.sqrt(max(self._va_f ** 2 - v_b[1] ** 2 - v_b[2] ** 2, 0.0))
+                    v_b = np.array([u, v_b[1], v_b[2]])
             Fa, Ma, *_ = self._model.aero(v_b, w, c.delta_hat[0], c.delta_hat[1])
             Fz = Fa[2]
         else:

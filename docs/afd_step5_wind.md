@@ -48,7 +48,13 @@ The diagnostic variants show that the detector is not the root cause:
   (0.12-0.36 against 0.35-0.75), not in updrafts.
 Mechanism (diagnostic analysis/afd_wind_rows_diag.py, paper RLS with single rows switched off): the drift
 comes through the moment rows and the thrust row alike (updraft in hover: all rows 0.76, roll+pitch+yaw
-0.25, thrust only 0.81; turbulence at 8 m/s: 0.6-0.9 for every subset). This is the closed-loop
+0.25, thrust only 0.81; turbulence at 8 m/s: 0.6-0.9 for every subset).
+CORRECTION 5 Dec 2026: the next paragraph was written as a finding but is only a hypothesis. The row test
+cannot tell it apart from a second cause, pointed out in review: KnownPart computes the nominal
+aerodynamics from the GROUND velocity while the plant uses the air-relative velocity, so in wind the
+known part itself is wrong. The steady-headwind case already points that way (no drift without
+excitation, 0.39 with it: a steady wind cannot create feedback correlation). Separated in
+docs/wb_m1_protocol.md (branch wind-bias-diagnosis). Hypothesis as first written: closed-loop
 identification bias: INDI moves the rotors in response to the gust, so the regressor (rotor increments)
 is correlated with the unmodelled aerodynamic disturbance, and least squares attributes the disturbance to
 rotor effectiveness. Excitation that is independent of the disturbance helps, which is consistent with

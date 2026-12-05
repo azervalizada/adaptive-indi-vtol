@@ -16,11 +16,14 @@ ETA_MIN = QPRLSSettings().eta_min
 
 
 def make(spec, thr):
-    cd = CDSettings(threshold=thr)
+    cd = CDSettings(threshold=thr, reset=spec.get("reset", True))
     if spec["kind"] == "rls_cd":
-        return QPRLSCDINDI(QPParams(), QPGains(), DT_CTRL, cd=cd)
-    return QPAFDINDI(QPParams(), QPGains(), DT_CTRL, b=spec.get("b", 1.0), a_yaw=spec.get("a_yaw", 0.0),
-                     schedule=spec.get("schedule"), cd=cd)
+        c = QPRLSCDINDI(QPParams(), QPGains(), DT_CTRL, cd=cd)
+    else:
+        c = QPAFDINDI(QPParams(), QPGains(), DT_CTRL, b=spec.get("b", 1.0), a_yaw=spec.get("a_yaw", 0.0),
+                      schedule=spec.get("schedule"), cd=cd)
+    c._known.wind_mode = spec.get("wind_mode", "ground")
+    return c
 
 
 def job(args):

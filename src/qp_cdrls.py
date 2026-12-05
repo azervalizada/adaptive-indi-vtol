@@ -17,6 +17,7 @@ class CDSettings:
     tau: float = 0.05          # time constant of the NIS mean [s]
     threshold: float = np.inf  # set from calibration (docs/afd_step1_estimator.md)
     hold: float = 0.5          # no new alarm for this long after one [s]
+    reset: bool = True         # False: monitor only (alarms recorded, covariance untouched)
 
 
 class _ChangeDetect:
@@ -44,9 +45,10 @@ class _ChangeDetect:
             self.z_max = max(self.z_max, self.z)
             if self.z > self.cd.threshold:
                 self.alarms.append(self._t_cd)
-                self.P = self.s.p0 * np.eye(4)
-                P = self.P
-                S = Phi @ P @ Phi.T + np.eye(4)
+                if self.cd.reset:
+                    self.P = self.s.p0 * np.eye(4)
+                    P = self.P
+                    S = Phi @ P @ Phi.T + np.eye(4)
                 self.z = 0.0
                 self._hold_until = self._t_cd + self.cd.hold
         K = P @ Phi.T @ np.linalg.inv(S)

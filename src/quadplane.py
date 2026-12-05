@@ -165,6 +165,9 @@ class Quadplane:
             "acc": F / self.p.mass + self.acc_noise_std * self.rng_acc.standard_normal(3),
             "T_motor": x[13:17].copy(), "T_push": float(x[17]),
             "airspeed": max(0.0, Va + self.airspeed_noise_std * self.rng_air.standard_normal()),
+            # the true wind: NOT a sensor. Only the 'oracle' diagnostic of KnownPart reads it
+            # (wind-bias diagnosis, 5 Dec 2026); every controller in the paper ignores it.
+            "wind_true": self.wind_ned.copy(),
         }
 
     # ------------------------------------------------------------------ trim
