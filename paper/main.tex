@@ -43,7 +43,7 @@ test with criteria fixed beforehand, because the covariance winds down before th
 covariance, the 12 faults tested at 8--12\,m/s are identified. Without excitation, abrupt faults are identified at low airspeed
 from their own transient, slowly developing ones are not; from 8\,m/s excitation is needed. Switching it on by airspeed keeps
 identification at a lower tracking cost, and during the transition 51 of 56 faults are isolated against 17; both results hold for
-other noise seeds, the mirrored rotors, other accelerations and model errors of 10--20\,\%. In gusts and
+other noise seeds, the mirrored rotors, other accelerations and model errors of 10--20\,\% applied one at a time. In gusts and
 turbulence, however, every RLS variant tested drifts by up to 0.9 without any fault, while tracking is unaffected by the wrong
 estimate: the aerodynamics the estimator does not model, mainly because it uses ground instead of air velocity, are absorbed into
 the rotor estimates, and simulated models of realistic air-data sensors do not remove the error.
@@ -503,7 +503,7 @@ predictor uses $\vect o$ in absolute terms. The drift is not a start-up effect o
 20\,s fault-free flights at 8\,m/s MRAC's estimates are still off by 1.0 in a crosswind and 0.28 in a headwind after 18\,s (RLS about 0).
 
 Sensitivity to the RLS bound, the aerodynamic model, sensor noise, motor speed and model mismatch is summarised in
-Appendix~\ref{app:sens} (Table~\ref{tab:sens}).
+\ref{app:sens} (Table~\ref{tab:sens}).
 
 % =====================================================================================================
 \section{Delay robustness}\label{sec:delay}
@@ -516,7 +516,7 @@ the healthy aircraft oscillates; a line ends at a loss.}
 \end{figure}
 An unmodelled transport delay on every actuator command (Fig.~\ref{fig:delay}) leaves baseline, FI-INDI, RLS and MRAC free of oscillation up to
 25\,ms on the quadrotor, 45\,ms in hover on the quadplane and at least 60\,ms at 8\,m/s, where the wing adds damping. The tuned $\mathcal{L}_1$
-oscillates from 20 and 25\,ms on both vehicles. These are oscillation-threshold margins on a grid of 5\,ms steps (with 18 and 22\,ms added on the quadrotor). A one-axis linear model, given in Appendix~\ref{app:delay}, reproduces these margins (18\,ms for the tuned
+oscillates from 20 and 25\,ms on both vehicles. These are oscillation-threshold margins on a grid of 5\,ms steps (with 18 and 22\,ms added on the quadrotor). A one-axis linear model, given in \ref{app:delay}, reproduces these margins (18\,ms for the tuned
 $\mathcal{L}_1$ on the quadrotor; 44 and 22\,ms for baseline and $\mathcal{L}_1$ in hover on the quadplane) and explains them:
 $\mathcal{L}_1$ doubles the inner-loop crossover frequency, and the delay margin is roughly the phase margin divided by it.
 
@@ -1105,7 +1105,7 @@ All code, scenario definitions, tuning logs and result data are openly available
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 During the preparation of this work the author used Claude (Anthropic) to write and debug the simulation code, to run and summarise
-the analyses, and to draft and edit the text. After using this tool, the author reviewed and edited the content as needed and takes
+the analyses, and to draft and edit the text, and ChatGPT (OpenAI) to critique drafts. After using these tools, the author reviewed and edited the content as needed and takes
 full responsibility for the content of the published article.
 
 \begin{thebibliography}{99}\small
