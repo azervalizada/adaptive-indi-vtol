@@ -24,6 +24,7 @@ def make(spec, thr):
                       schedule=spec.get("schedule"), cd=cd)
     c._known.wind_mode = spec.get("wind_mode", "ground")
     c._known.vane_sigma_deg = spec.get("vane_sigma_deg", 1.0)
+    c._known.vane_seed = spec.get("vane_seed", 77)
     return c
 
 

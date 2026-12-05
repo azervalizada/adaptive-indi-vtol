@@ -55,7 +55,8 @@ class KnownPart:
         self.wind_mode = wind_mode
         self._va_f = None
         self.vane_sigma_deg = 1.0
-        self._vane_rng = np.random.default_rng(77)
+        self.vane_seed = 77                     # set per run by the caller (review 3, M5)
+        self._vane_rng = None
         self._ab_f = None
         self._model = Quadplane(ctrl.p)                          # nominal aerodynamics only
         self.f = None
@@ -76,6 +77,8 @@ class KnownPart:
                 vr = R.T @ (meas["vel"] - meas["wind_true"])          # truth, seen through noisy vanes
                 ab = np.array([np.arctan2(vr[2], max(vr[0], 1e-6)),
                                np.arcsin(np.clip(vr[1] / max(np.linalg.norm(vr), 1e-6), -1, 1))])
+                if self._vane_rng is None:
+                    self._vane_rng = np.random.default_rng(self.vane_seed)
                 ab = ab + np.radians(self.vane_sigma_deg) * self._vane_rng.standard_normal(2)
                 k = min(1.0, c.dt / self.VANE_TAU)
                 self._ab_f = ab if self._ab_f is None else (1 - k) * self._ab_f + k * ab

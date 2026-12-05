@@ -100,6 +100,7 @@ def main():
     pool = Pool()
     thr, rows_cal = calibrate(pool, sp, CAL_SPEEDS)
     print("thresholds", thr, flush=True)
+    json.dump(thr, open("results/afd_step4_thresholds.json", "w"))
     scs = [QPScenario("ramp", V, Fault(r, e, 5.0, ramp=T)) for T in RAMPS for V in SPEEDS for r in ROTORS for e in ETAS]
     rows = run_set(pool, sp, scs, thr)
     keys = sorted({k for r in rows for k in r})

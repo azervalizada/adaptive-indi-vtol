@@ -1,4 +1,5 @@
-numpy>=1.24
-scipy>=1.10
-matplotlib>=3.7
-pytest>=7
+# Exact versions used for every result in results/ (pinned after review 3, 5 Dec 2026; Python 3.13.18).
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.1.1

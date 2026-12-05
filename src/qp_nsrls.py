@@ -10,6 +10,7 @@ knows; a rotor whose estimate is wrong produces a mismatch that INDI corrects an
 A rotor whose estimate sits at 0 has a zero column and therefore lies entirely in the null space,
 so it keeps being excited.
 """
+import copy
 from dataclasses import dataclass, field
 import numpy as np
 from .qp_adaptive import QPRLSINDI, QPRLSSettings
@@ -23,9 +24,27 @@ class NSExcitation:
     f2: float = 3.3
 
 
+def canonical_null(G, D):
+    """Orthonormal basis (6 x 2, physical units) of the null space of G, independent of how the SVD
+    happens to rotate it (review 3, C3b, 5 Dec 2026): the basis is rotated to the principal directions
+    of its rotor block (first column = most rotor content); where the rotor block vanishes (hover),
+    of its surface block. Signs: the first clearly non-zero entry of each column positive (the aircraft
+    is symmetric, so the largest entries come in equal pairs and cannot fix the sign)."""
+    _, _, Vt = np.linalg.svd(G @ D)
+    Q, _ = np.linalg.qr(D @ Vt[4:].T)
+    M = Q[0:4, :] if np.linalg.norm(Q[0:4, :]) > 1e-9 else Q[4:6, :]
+    _, _, Wt = np.linalg.svd(M)
+    Q = Q @ Wt.T
+    for j in range(Q.shape[1]):
+        k = np.flatnonzero(np.abs(Q[:, j]) > 1e-3 * np.max(np.abs(Q[:, j])))[0]
+        if Q[k, j] < 0:
+            Q[:, j] = -Q[:, j]
+    return Q
+
+
 class QPNSRLSINDI(QPRLSINDI):
     def __init__(self, params_nominal, gains, dt, settings=None, exc=None):
-        s = settings or QPRLSSettings()
+        s = copy.deepcopy(settings) if settings is not None else QPRLSSettings()   # never mutate the caller's
         s.threshold = 0.0                       # the one documented change (no dead-zone)
         super().__init__(params_nominal, gains, dt, s)
         self.exc = exc or NSExcitation()
@@ -34,11 +53,9 @@ class QPNSRLSINDI(QPRLSINDI):
         self._t = 0.0
 
     def _null(self, G):
-        _, _, Vt = np.linalg.svd(G @ self._D)
-        N = self._D @ Vt[4:].T                  # 6 x 2, physical units
-        N /= np.linalg.norm(N, axis=0, keepdims=True)
-        if self._N_prev is not None:            # keep the basis continuous (SVD signs/rotations jump)
-            U, _, Wt = np.linalg.svd(N.T @ self._N_prev)
+        N = canonical_null(G, self._D)          # orthonormal, physical units (6 x 2)
+        if self._N_prev is not None:            # keep the basis continuous: closest rotation to the previous
+            U, _, Wt = np.linalg.svd(N.T @ self._N_prev)   # basis (invariant to how N is rotated)
             N = N @ (U @ Wt)
         self._N_prev = N
         return N

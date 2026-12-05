@@ -33,8 +33,9 @@ BUDGETS = (0.5, 1.0, 2.0)
 
 
 def null_basis(G, D):
-    _, s, Vt = np.linalg.svd(G @ D)
-    return D @ Vt[4:].T
+    """Canonical (basis-invariant) null-space basis, see src/qp_nsrls.canonical_null (review 3, C3b)."""
+    from src.qp_nsrls import canonical_null
+    return canonical_null(G, D)
 
 
 def scaled(n, b):

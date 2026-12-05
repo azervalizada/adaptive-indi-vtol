@@ -32,6 +32,8 @@ class QPAFDINDI(QPNSRLSCDINDI):
         n = Vt[-1] / np.max(np.abs(Vt[-1]))
         if self._ny_prev is not None and n @ self._ny_prev < 0:
             n = -n
+        elif self._ny_prev is None and n[np.flatnonzero(np.abs(n) > 1e-3 * np.max(np.abs(n)))[0]] < 0:
+            n = -n                                                     # canonical sign (review 3, C3b)
         self._ny_prev = n
         return n
 
