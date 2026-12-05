@@ -42,7 +42,8 @@ m/s, below the 6--8\,m/s from which a lost rotor is recoverable with pitch and h
 test with criteria fixed beforehand, because the covariance winds down before the fault; with a change detector that resets the
 covariance, the 12 faults tested at 8--12\,m/s are identified. Without excitation, abrupt faults are identified at low airspeed
 from their own transient, slowly developing ones are not; from 8\,m/s excitation is needed. Switching it on by airspeed keeps
-identification at a lower tracking cost, and during the transition 51 of 56 faults are isolated against 17. In gusts and
+identification at a lower tracking cost, and during the transition 51 of 56 faults are isolated against 17; both results hold for
+other noise seeds, the mirrored rotors, other accelerations and model errors of 10--20\,\%. In gusts and
 turbulence, however, every RLS variant tested drifts by up to 0.9 without any fault, while tracking is unaffected by the wrong
 estimate: the aerodynamics the estimator does not model, mainly because it uses ground instead of air velocity, are absorbed into
 the rotor estimates, and simulated models of realistic air-data sensors do not remove the error.
@@ -134,15 +135,16 @@ information comes from the fault itself or from added excitation, and whether th
 \item An airspeed map of identification: a Cram\'er--Rao bound for null-space excitation against the airspeed from which a fault is
   recoverable, and closed-loop tests of where the fault transient suffices, where excitation is needed, how slowly developing
   faults differ, and an excitation switched on by airspeed, tested on held-out conditions. During the transition, the aircraft
-  can outrun a fault and identify it.
+  can outrun a fault and identify it. The main results hold for other noise seeds, the mirrored rotors, other accelerations and
+  model errors of $\pm10$--20\,\%.
 \item A diagnosis of the wind problem: tracking is unaffected by the wrong estimates while every RLS variant tested drifts; whatever
   aerodynamics the estimator does not model are absorbed into the rotor estimates. With exact air data and an exact model the
   drift disappears; with simulated pitot and flow-angle sensors of realistic accuracy, or with coefficient errors, it does not.
 \end{enumerate}
 The building blocks (covariance reset, null-space excitation, scheduling by flight condition) are known; the contribution is the
 analysis, not a new algorithm, and all of it is in simulation of one airframe model. Every test after the comparison has a written
-protocol with its settings and pass criteria in the repository. For the null-space prototype, the transition test and the wind
-tests the protocol was committed before the results; for the others protocol and results were committed together, so their order
+protocol with its settings and pass criteria in the repository. For the null-space prototype, the transition test, the wind
+tests and the robustness checks the protocol was committed before the results; for the others protocol and results were committed together, so their order
 rests on our own log. Failed verdicts are reported as such. The simulation, tests, protocols and every script that produces a number in this
 paper are open at \url{https://github.com/azervalizada/adaptive-indi-vtol}.
 
@@ -740,8 +742,10 @@ losses at $V_f \le 2$\,m/s MRAC survives without completing where the baseline i
 switches. Criteria fixed beforehand: no alarm and every estimate within 0.2 of one in the fault-free transition; no fewer completed
 transitions than the tuned RLS; more isolated faults. All three hold (Table~\ref{tab:trid}). RLS with excitation by airspeed and
 reset isolates 51 of 56 faults 2\,s after they have fully developed (52 in the first run), against 17 for the tuned RLS, and
-completes the same 51 transitions. This is one acceleration, rotors 1 and 2 and one noise seed; a ramp that starts at
-$V_f = 0$ is judged at about 12\,m/s, where excitation is on. Faults at 0--4\,m/s are identified too, because at 2\,m/s$^2$ the aircraft passes 8\,m/s within 2--4\,s and the
+completes the same 51 transitions. Of the 54 faults it survives, three are not isolated: two abrupt faults to $\eta = 0.3$ in
+hover, with errors of 0.107 and 0.115, just above the threshold, and a 4\,s ramp at 4\,m/s that is not detected (0.15). A ramp
+that starts at $V_f = 0$ is judged at about 12\,m/s, where excitation is on. Section~\ref{sec:robust} repeats the test with other
+noise seeds, rotors 3 and 4, and 1 and 3\,m/s$^2$. Faults at 0--4\,m/s are identified too, because at 2\,m/s$^2$ the aircraft passes 8\,m/s within 2--4\,s and the
 excitation switches on while the estimator, reset by the fault, is still learning. The aircraft outruns the fault and, in doing
 so, identifies it. Identification does not improve the flight: the same transitions are completed and lost with every estimator. With
 nonlinear dynamic inversion, which uses the full effectiveness, Park et al.\ found that the tiltrotor's forward transition failed
@@ -797,7 +801,8 @@ flow-angle vanes with 0.5, 1 and 2$^\circ$ of white noise per 2\,ms sample, low-
 unusable, the ground velocity is kept), give 10, 9 and 7 of 28. In the first test a follow-up isolated why: 0.5$^\circ$ of vane noise,
 or 20\,ms of vane lag without noise, moved the estimates by up to 0.4--0.5. RLS regresses on 2\,ms increments, so any error in the
 increment of the modelled aerodynamics enters $\vect y$ directly. For this formulation the air data would have to be far better
-than simulated here.
+than simulated here. With the vanes and the coefficient errors together the result is the same, 10 of 28 and none of the 8
+(Table~\ref{tab:wind}): with sensors of this quality, a better model would not help.
 
 With excitation by airspeed and the true air velocity the estimates change by at most 0.05 at 8\,m/s; excitation reduces the share
 of the regression that the disturbance can explain. Adding the detector and resets keeps all 28 light cases healthy without a single
@@ -808,26 +813,88 @@ drift by 0.29--0.41.
 \centering\small
 \caption{Largest change of any rotor estimate after the wind starts (estimator converged), fault-free flight at 8\,m/s, for the tuned
 RLS with different versions of the known aerodynamic part and for RLS with excitation by airspeed (without and with resets).
-* the estimate reaches the bound 0.1. Last rows: cases with a change below 0.2 and no estimate at the bound, out of 28 (seven
+* the estimate reaches the bound 0.1. The two ``model $\pm30$\,\%'' columns use the same coefficient draws. Last rows: cases with a change below 0.2 and no estimate at the bound, out of 28 (seven
 winds at 0, 4, 8, 12\,m/s) and out of 8 (moderate turbulence).}
 \label{tab:wind}
-\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccc}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccccccc}
 \toprule
- & \multicolumn{5}{c}{RLS (tuned)} & \multicolumn{3}{c}{RLS, excitation by airspeed}\\
-Wind & ground vel. & pitot & vanes 0.5$^\circ$ & true air vel. & true air vel., model $\pm30$\,\% & ground vel. & true air vel. & true air vel., resets\\
+ & \multicolumn{6}{c}{RLS (tuned)} & \multicolumn{3}{c}{RLS, excitation by airspeed}\\
+Wind & ground vel. & pitot & vanes 0.5$^\circ$ & vanes 0.5$^\circ$, model $\pm30$\,\% & true air vel. & true air vel., model $\pm30$\,\% & ground vel. & true air vel. & true air vel., resets\\
 \midrule
-steady crosswind 3\,m/s & 0.38 & 0.39 & 0.32 & 0.18 & 0.09 & 0.24 & 0.03 & 0.03\\
-steady headwind 3\,m/s & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.41 & 0.04 & 0.04\\
-lateral gust 2\,m/s & 0.28 & 0.32 & 0.27 & 0.12 & 0.17 & 0.15 & 0.03 & 0.03\\
-lateral gust 4\,m/s & 0.56 & 0.62 & 0.69 & 0.10 & 0.12 & 0.40 & 0.03 & 0.03\\
-updraft 2\,m/s & 0.90* & 0.90* & 0.66 & 0.12 & 0.50 & 0.94* & 0.04 & 0.04\\
-light turbulence (two seeds) & 0.63, 0.82 & 0.70, 0.86 & 0.53, 0.50 & 0.15, 0.13 & 0.13, 0.17 & 0.44, 0.47 & 0.03, 0.04 & 0.03, 0.04\\
-moderate turbulence (two seeds) & 0.90*, 0.90* & 0.90*, 0.90* & 0.73, 0.82 & 0.08, 0.08 & 0.57, 0.27 & 0.89, 0.66 & 0.04, 0.05 & 0.29, 0.30\\
+steady crosswind 3\,m/s & 0.38 & 0.39 & 0.32 & 0.50 & 0.18 & 0.09 & 0.24 & 0.03 & 0.03\\
+steady headwind 3\,m/s & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.41 & 0.04 & 0.04\\
+lateral gust 2\,m/s & 0.28 & 0.32 & 0.27 & 0.42 & 0.12 & 0.17 & 0.15 & 0.03 & 0.03\\
+lateral gust 4\,m/s & 0.56 & 0.62 & 0.69 & 0.73 & 0.10 & 0.12 & 0.40 & 0.03 & 0.03\\
+updraft 2\,m/s & 0.90* & 0.90* & 0.66 & 0.66 & 0.12 & 0.50 & 0.94* & 0.04 & 0.04\\
+light turbulence (two seeds) & 0.63, 0.82 & 0.70, 0.86 & 0.53, 0.50 & 0.51, 0.50 & 0.15, 0.13 & 0.13, 0.17 & 0.44, 0.47 & 0.03, 0.04 & 0.03, 0.04\\
+moderate turbulence (two seeds) & 0.90*, 0.90* & 0.90*, 0.90* & 0.73, 0.82 & 0.78, 0.50 & 0.08, 0.08 & 0.57, 0.27 & 0.89, 0.66 & 0.04, 0.05 & 0.29, 0.30\\
 \midrule
-healthy, of 28 & 9 & 7 & 10 & 28 & 25 & 10 & 28 & 28\\
-healthy, of 8 (moderate) & 0 & 0 & 0 & 8 & 3 & 0 & 8 & 4\\
+healthy, of 28 & 9 & 7 & 10 & 10 & 28 & 25 & 10 & 28 & 28\\
+healthy, of 8 (moderate) & 0 & 0 & 0 & 0 & 8 & 3 & 0 & 8 & 4\\
 \bottomrule
 \end{tabular}}
+\end{table}
+
+% =====================================================================================================
+\section{Robustness of the identification results}\label{sec:robust}
+The tests so far use one noise seed, mostly rotors 1 and 2, one acceleration in the transition and the nominal aircraft. One
+further protocol, committed before its runs, varies these one at a time; every criterion it fixed passed (Table~\ref{tab:robust}).
+
+\paragraph{Transition} The test of Section~\ref{sec:transition} was repeated in five sets of 56 faults: two other noise seeds,
+rotors 3 and 4, and 1 and 3\,m/s$^2$. In each, the excitation by airspeed with reset isolates at least 80\,\% of the faults it
+survives and at least 14 more than the tuned RLS, the two complete the same transitions, and the fault-free transition raises no
+alarm. Outside the slowest transition eight faults are not isolated, all to $\eta = 0.3$ with errors of 0.10--0.14, just above
+the threshold, seven of them at 0--2\,m/s. At 1\,m/s$^2$ the 4\,s ramps that start at 0--2\,m/s end before the aircraft reaches
+8\,m/s, where the excitation switches on; five of the six faults missed there are of this kind, the low-speed ramp mechanism of
+Section~\ref{sec:info}.
+
+\paragraph{Model and calibration errors} The true aircraft was changed one parameter at a time while the controller kept the nominal
+model: inertia $\pm15$\,\%, every aerodynamic coefficient $\pm20$\,\% (calm air), aileron and elevator effectiveness $\pm20$\,\%, and
+the thrust of every lift rotor $\pm10$\,\%. With rotors 1, 2 and $\eta \in \{0.6, 0.3, 0\}$ at 8 and 12\,m/s (12 faults), RLS with
+reset and fixed excitation identifies 12 of 12 under every error except the surface errors (11), the excitation by airspeed isolates
+11--12, the tuned RLS without reset 4--7 (5 nominal), and the schedule's fault-free tilt cost at 12\,m/s stays about half that of
+the fixed excitation. The estimates are relative to the controller's model: with every rotor 10\,\% weaker than modelled, the lowest
+healthy estimate 2\,s after a fault is 0.88 on average instead of 0.97, and with 20\,\% more surface effectiveness 0.83. A uniform
+calibration error is indistinguishable from a uniform loss, so any absolute reading of $\hat\eta$ inherits the calibration of the
+model; which rotor has failed does not (localised 12 of 12 under every error, i.e.\ every healthy estimate above 0.5 and above the
+faulty one). We expected the surface errors to be the hardest case, because the excitation moves the surfaces to cancel the rotors
+and a surface error leaves a residual moment correlated with it; they do give the largest shifts, but one fault per sign just over
+the threshold (0.11).
+
+\paragraph{Rotor symmetry} The airframe is mirror-symmetric: rotor 4 mirrors rotor 1 and rotor 3 mirrors rotor 2, with opposite spin,
+and only the pusher's roll torque ($\le 0.2$\,Nm) and the noise differ. Rotors 3 and 4 give identification counts within one of
+rotors 1 and 2 at every speed for every estimator; the faulty-rotor error of mirror pairs differs by 0.015 and 0.007 on average at
+8 and 12\,m/s. At 4\,m/s, where a lost rotor is not recovered and the aircraft tilts to about 50$^\circ$, the pairs differ by up to 0.49.
+The schedule's held-out check (Section~\ref{sec:info}) also used rotors 3 and 4.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Robustness checks (protocol \texttt{afd\_step9}). (a) Transition: isolated faults of 56, and completed transitions, which
+are the same for both estimators. (b) Twelve faults at 8 and 12\,m/s on a true aircraft that differs from the controller's model
+(minus / plus). Isol.: isolated; ident.: identified; by airspeed: RLS with reset and excitation by airspeed. The fault-free tilt cost of the excitation by airspeed stays about half that of the fixed excitation in every case.}
+\label{tab:robust}
+\begin{tabular}{lcccccc}
+\toprule
+(a) Transition & Sect.~\ref{sec:transition} & seed 1 & seed 2 & rotors & 1\,m/s$^2$ & 3\,m/s$^2$\\
+ & & & & 3, 4 & & \\
+\midrule
+RLS (tuned), isol. & 17 & 18 & 18 & 22 & 16 & 18\\
+by airspeed, isol. & 51 & 52 & 52 & 54 & 45 & 52\\
+completed & 51 & 51 & 51 & 51 & 50 & 49\\
+\bottomrule
+\end{tabular}
+
+\vspace{2ex}
+\begin{tabular}{lccccc}
+\toprule
+(b) True aircraft & nominal & inertia & aero & surfaces & rotors\\
+ & & $\mp15$\,\% & $\mp20$\,\% & $\mp20$\,\% & $\mp10$\,\%\\
+\midrule
+RLS (tuned), isol. & 5 & 5 / 4 & 4 / 5 & 7 / 7 & 5 / 6\\
+reset + fixed exc., ident. & 12 & 12 / 12 & 12 / 12 & 11 / 11 & 12 / 12\\
+by airspeed, isol. & 12 & 11 / 12 & 12 / 11 & 12 / 11 & 11 / 12\\
+\bottomrule
+\end{tabular}
 \end{table}
 
 % =====================================================================================================
@@ -847,7 +914,26 @@ chosen from the expected delay, not from a delay-free simulation. RLS reaches FI
 complete and its estimate is bounded away from zero. MRAC is never the fastest but loses the fewest runs in the transition; on the
 quadplane it rests on the aerodynamic model and on air data.
 
-\paragraph{Identification (Q2, Q3)} Good tracking does not need identification: RLS controls as well as FI-INDI with a frozen,
+\begin{table}[t]
+\centering\footnotesize
+\caption{Why identification fails, by mechanism.}
+\label{tab:mech}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
+\toprule
+Observed & Cause & Sect. & Remedy (tested)\\
+\midrule
+good tracking, frozen wrong estimate & after reallocation the faulty rotor hardly moves: no new information & \ref{sec:lockin}, \ref{sec:ident} & reset + excitation (from 8\,m/s)\\
+continuous excitation does not help a later fault & covariance wind-down before the fault & \ref{sec:ident} & change-triggered reset\\
+excitation makes identification worse at 4\,m/s & rotors at their limits; the clipped excitation adds noise & \ref{sec:ident} & no excitation below 8\,m/s\\
+slow faults missed at low airspeed & no transient, no excitation, no alarm & \ref{sec:info}, \ref{sec:robust} & none\\
+healthy rotors read as degraded in wind & unmodelled aerodynamics absorbed by the closed-loop regression & \ref{sec:wind} & only exact air data and model\\
+resets restart learning in moderate turbulence & the detector shares the estimator's residual & \ref{sec:wind} & none\\
+absolute estimate shifted by calibration errors & the estimates are relative to the model & \ref{sec:robust} & not needed to find the rotor\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Identification (Q2, Q3)} Table~\ref{tab:mech} collects the mechanisms. Good tracking does not need identification: RLS controls as well as FI-INDI with a frozen,
 wrong estimate, because INDI needs only an effectiveness that explains what the rotors did not deliver. Anything that needs the
 fault itself, a decision to continue a transition, to land or to change the control mode, cannot read it from a well-tracking
 estimator. The information exists from low airspeed on: an abrupt fault supplies it through its own transient, and from about
@@ -889,8 +975,9 @@ simple flat-plate model, and the surface and damping derivatives are not reduced
 without noise; only the gyroscope, accelerometer and pitot are noisy. The RLS bound on the quadplane was changed after seeing results.
 The tuning gives every method the same procedure and budget, but not the same resolution per parameter. The identifiability bound
 assumes white increment noise (the measured spectrum makes it smaller), the nominal model and no actuator limits (which make it
-optimistic). The identification tests use rotors 1 and 2, six faults per condition and one noise seed, so counts are coarse; the
-check of the schedule differs in airspeed and noise but mirrors the same rotors; the detector is calibrated on the fault runs' own
+optimistic). Most identification tests use rotors 1 and 2, six faults per condition and one noise seed, so counts are coarse; rotors 3
+and 4, other seeds and accelerations, and model errors of $\pm10$--20\,\% were checked for the main results only
+(Section~\ref{sec:robust}), one at a time and in calm air; the detector is calibrated on the fault runs' own
 noise seed and validated on a few short flights, in calm air; the wind model is a simple Gauss--Markov stand-in with two seeds per
 level, and the fault and wind tests were not combined, because fault-free wind already fails. Neither an instrumental-variable nor a
 lock-in estimator was tested.
@@ -904,7 +991,9 @@ freezes once the allocation has redistributed the load, and with continuous exci
 (Q2). Excitation and a change-triggered covariance reset together let it use the information that is there: the 12 faults tested at
 8--12\,m/s are identified, the partial ones within 0.43\,s. That information comes from the fault's own transient at low airspeed,
 for abrupt faults only, and from null-space excitation from 8\,m/s; switching the excitation on by airspeed keeps identification at
-a lower tracking cost, and in the transition 51 of 56 faults are isolated while the aircraft outruns them. With pitch and heading
+a lower tracking cost, and in the transition 51 of 56 faults are isolated while the aircraft outruns them. These results hold
+for other noise seeds, the mirrored rotors, other accelerations and model errors of 10--20\,\%; the estimates are relative to the
+model, but the failed rotor is found under every error tested. With pitch and heading
 held, a fault becomes identifiable at a lower airspeed than it becomes recoverable (Q3). In wind the estimates are not trustworthy:
 tracking stays intact while the estimates absorb whatever aerodynamics are not modelled, above all through the use of ground
 velocity, and simulated air-data sensors of realistic accuracy do not repair it (Q4). Next steps are an estimator that learns only from the excitation (lock-in or
@@ -968,6 +1057,34 @@ $\mathcal{L}_1$, $a = 300$, $\omega_c = 1280$ & 6.07\,Hz & 66.6$^\circ$ & 30\,ms
 $\mathcal{L}_1$, $a = 10$, $\omega_c = 320$ (first tuning) & 7.57\,Hz & 50.1$^\circ$ & 18\,ms (18)\\
 \bottomrule
 \end{tabular}
+\end{table}
+
+\section{Identification and wind tests at a glance}\label{app:tests}
+Table~\ref{tab:tests} lists every identification and wind test, with its protocol file in \texttt{docs/} of the repository. Seeds are
+those of the sensor noise; ``order verifiable'' means the protocol was committed before its results, so that git shows it was fixed
+in advance. Identification is always judged 2\,s after the fault has fully developed, with the floor-aware criterion of
+Section~\ref{sec:addons}; isolation adds that every healthy estimate stays above 0.5.
+
+\begin{table}[h]
+\centering\small
+\caption{Identification and wind tests. Rotors: 1 front-right, 2 rear-right, 3 rear-left, 4 front-left.}
+\label{tab:tests}
+\resizebox{\linewidth}{!}{\begin{tabular}{llllll}
+\toprule
+Test (protocol) & Section & Conditions & Criteria fixed beforehand & Seeds & Order verifiable\\
+\midrule
+Null-space excitation alone (\texttt{feasibility\_A\_plus}) & \ref{sec:ident} & rotors 1, 2; $\eta$ 0.6/0.3/0; 0/4/8/12\,m/s & identification gain over RLS & 0 & yes\\
+Reset (\texttt{afd\_step1}) & \ref{sec:ident} & 24 faults, 0/4/8/12\,m/s; 4 fault-free & identified, detection, tilt cost & 0; 1 & no\\
+Information map (\texttt{afd\_step2}) & \ref{sec:info} & 42 faults $\times$ 5 variants, 0--12\,m/s & none (map) & 0; 1 & no\\
+Schedule (\texttt{afd\_step3}) & \ref{sec:info} & 30 faults, rotors 3, 4, 3--11\,m/s & identified, cost, peak tilt vs fixed & 2 & no\\
+Ramps (\texttt{afd\_step4}) & \ref{sec:info} & 16 per ramp time, 0.5--10\,s & detection, isolation, losses & 0 & no\\
+Wind before convergence (\texttt{afd\_step5}) & \ref{sec:wind} & 10 winds $\times$ 4 speeds, no fault & alarms, drift, tilt cost & 0 & yes\\
+Transition (\texttt{afd\_step7}) & \ref{sec:transition} & 56 faults, 2\,m/s$^2$ & alarms, completed, isolated & 0 & yes\\
+Wind diagnosis (\texttt{wb\_m1}) & \ref{sec:wind} & 10 winds $\times$ 4 speeds, 6 variants & cause: model or feedback & 0 & yes\\
+Wind after convergence (\texttt{wb\_m2}) & \ref{sec:wind} & 10 winds $\times$ 4 speeds, 10 variants & healthy counts & 0 & yes\\
+Robustness (\texttt{afd\_step9}) & \ref{sec:robust} & 280 transition faults; 8 model errors; rotors 3, 4 & B1--B4, (a)--(e), (S) & 0, 1, 2 & yes\\
+\bottomrule
+\end{tabular}}
 \end{table}
 
 % =====================================================================================================

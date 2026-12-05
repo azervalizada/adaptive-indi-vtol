@@ -91,3 +91,11 @@ parameters, no faults; Park: NDI not INDI, coefficient errors up to 50 %, no exc
 yaw relaxed to create the null space, lock-in on rotor speed, current and power; Strack: real ejected-propeller flights,
 30-130 ms; Zyadat: linearised longitudinal model, elevator faults, unknown-input observer). Sections 8-10 link to them where
 relevant. The "only abstracts" limitation sentence was removed. None of the five already does what the paper claims as new.
+
+## Follow-up (5 Dec): robustness checks (external critique, protocol docs/afd_step9_robustness.md)
+Pre-registered (commit d17d78f before any run) and all criteria passed: transition result with two more noise seeds,
+rotors 3-4 and 1 / 3 m/s^2 (isolated 45-54 of 56 vs 16-22 for tuned RLS, same completed transitions); identification
+at 8-12 m/s with inertia ±15 %, aerodynamic coefficients ±20 %, surface effectiveness ±20 %, rotor thrust ±10 %
+(localised 12/12 throughout; estimates shift with calibration errors, as predicted); rotor 3-4 symmetry; wind cell E
+(vanes + coefficient errors: 10/28, as vanes alone). Paper: new Section 12 and Table 9, mechanism table (Table 10),
+wind table with cell E, appendix table of all tests, limitations updated.
