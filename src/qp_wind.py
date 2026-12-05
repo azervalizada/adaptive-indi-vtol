@@ -18,6 +18,7 @@ class WindField:
     sigma: float = 0.0                # horizontal turbulence std [m/s]
     tau: float = 1.0                  # correlation time [s]
     seed: int = 0
+    onset: float = 1.0                # the steady part and the turbulence fade in over [onset, onset + 2] s
     t_end: float = 30.0
     dt: float = 0.001
     _turb: np.ndarray = field(default=None, repr=False)
@@ -36,13 +37,12 @@ class WindField:
             # fade in with the steady part so the trimmed start is calm
             self._turb = w
 
-    @staticmethod
-    def _onset(t):
-        if t <= 1.0:
+    def _onset(self, t):
+        if t <= self.onset:
             return 0.0
-        if t >= 3.0:
+        if t >= self.onset + 2.0:
             return 1.0
-        x = (t - 1.0) / 2.0
+        x = (t - self.onset) / 2.0
         return 0.5 * (1 - np.cos(np.pi * x))
 
     def __call__(self, t):
