@@ -1,10 +1,18 @@
-# Adaptive INDI under Rotor Faults: Quadrotor and Quadplane VTOL
+# Rotor-Fault Identification in Adaptive INDI for a Quadplane
 
-Simulation code and paper for comparing three adaptive augmentations of Incremental Nonlinear
-Dynamic Inversion (INDI), namely online RLS estimation, predictor-based MRAC and L1 adaptive
-augmentation, under rotor faults. The vehicles are a quadrotor and a quadplane VTOL, flown in
-hover, slow forward flight and during the forward transition. Every method is compared against
-a baseline INDI and an "oracle" INDI that knows the true fault.
+Simulation code, data and paper for *Rotor-Fault Identification in Adaptive INDI for a Quadplane:
+Airspeed, Excitation, and the Limits Set by Wind*.
+
+The paper asks when an adaptive Incremental Nonlinear Dynamic Inversion (INDI) controller learns
+which rotor failed and by how much, and when that estimate can be trusted. It compares three
+adaptive augmentations (online RLS estimation, predictor-based MRAC and L1 adaptive augmentation)
+under one protocol on a quadrotor and a 5 kg quadplane, against a baseline INDI and an INDI that
+knows the fault. It then studies identification itself: why a well-tracking RLS does not identify
+the fault (lock-in, covariance wind-down), a Cramer-Rao bound for null-space excitation versus
+airspeed, a change-triggered covariance reset, excitation switched on by airspeed, slowly developing
+faults, faults during the forward transition, the bias that wind causes in the estimates, and
+robustness to noise seeds, rotor position, acceleration and model errors. Everything is in
+simulation.
 
 Author: Azer Valizada (Technical University of Munich).
 
@@ -37,8 +45,8 @@ analysis/             delay-margin model, model sensitivity, aerodynamic mismatc
 run_*.py              experiments (one per result set) -> results/
 tune.py, tune_qp.py   tuning on separate tuning sets, never on the benchmark scenarios
 scripts/pipeline.sh   resumable pipeline: quadplane tuning and every quadplane result
-docs/                 review response; protocols of the null-space test and of the follow-up AFD steps 1-3
-                      (criteria fixed before running, outcomes appended)
+docs/                 review responses; protocols of the null-space test, AFD steps 1-9 and wind tests M1-M2
+                      (criteria fixed before running, outcomes appended; paper Appendix, Table of tests)
 results/              result tables (.txt), per-run data (.csv), tuning logs, figures
 paper/                manuscript
 ```
@@ -71,9 +79,15 @@ python analysis/afd_envelope_crlb.py  # best-case map incl. heading pattern (sec
 python analysis/afd_step2.py       # diagnostic-recovery map, 280 runs, ~11 min
 python analysis/afd_step3.py       # scheduled excitation, held-out test, 168 runs, ~7 min
 python analysis/afd_figures.py     # fig8_afd_envelope.png
+python analysis/afd_ramp.py        # slowly developing faults (ramps), detector thresholds
+python analysis/afd_wind.py        # wind before convergence (step 5)
+python analysis/afd_transition.py  # faults during the transition (step 7)
 python analysis/wb_m1.py           # wind-bias diagnosis M1 (ground / pitot / oracle), ~11 min
 python analysis/wb_m1b.py          # simulated flow-angle vanes, ~5 min
 python analysis/wb_m2.py           # wind after convergence, coefficient errors, resets (paper Table 8), ~26 min
+python analysis/wb_m2e.py          # wind cell E: vanes + coefficient errors, ~3 min
+python analysis/afd_step9_transition.py  # transition robustness: seeds, rotors 3-4, accelerations, ~30 min
+python analysis/afd_step9_params.py      # model/calibration errors and rotor symmetry, ~22 min
 python analysis/crlb_spectrum.py   # Cramer-Rao bound with the measured noise spectrum, ~3 min
 python analysis/model_facts.py     # model facts quoted in Section 2
 python analysis/paper_numbers.py   # every number of Sections 8-10 recomputed from results/
@@ -88,4 +102,4 @@ the registry (`src/controllers.py` or `src/qp_controllers.py`). The tests and be
 
 ## License
 
-Code: MIT (see `LICENSE`). The manuscript in `paper/` is under review and is not covered by the MIT license.
+Code: MIT (see `LICENSE`). The manuscript in `paper/` is not covered by the MIT license.
