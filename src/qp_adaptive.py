@@ -46,12 +46,17 @@ class KnownPart:
                  what a pitot tube alone can correct;
       'oracle' : the true air-relative velocity (reads the plant's wind; an upper bound, not a design)."""
     PITOT_TAU = 0.1
+    VANE_TAU = 0.02
+    VANE_MIN_VA = 3.0
 
     def __init__(self, ctrl, aero_model=True, wind_mode="ground"):
         self.c = ctrl
         self.aero_model = aero_model
         self.wind_mode = wind_mode
         self._va_f = None
+        self.vane_sigma_deg = 1.0
+        self._vane_rng = np.random.default_rng(77)
+        self._ab_f = None
         self._model = Quadplane(ctrl.p)                          # nominal aerodynamics only
         self.f = None
         self.o = np.zeros(4)
@@ -64,6 +69,21 @@ class KnownPart:
             R = c._rot(meas["q"])
             if self.wind_mode == "oracle":
                 v_b = R.T @ (meas["vel"] - meas["wind_true"])
+            elif self.wind_mode == "airdata":
+                a = min(1.0, c.dt / self.PITOT_TAU)
+                va = meas["airspeed"]
+                self._va_f = va if self._va_f is None else (1 - a) * self._va_f + a * va
+                vr = R.T @ (meas["vel"] - meas["wind_true"])          # truth, seen through noisy vanes
+                ab = np.array([np.arctan2(vr[2], max(vr[0], 1e-6)),
+                               np.arcsin(np.clip(vr[1] / max(np.linalg.norm(vr), 1e-6), -1, 1))])
+                ab = ab + np.radians(self.vane_sigma_deg) * self._vane_rng.standard_normal(2)
+                k = min(1.0, c.dt / self.VANE_TAU)
+                self._ab_f = ab if self._ab_f is None else (1 - k) * self._ab_f + k * ab
+                if self._va_f < self.VANE_MIN_VA:
+                    v_b = R.T @ meas["vel"]
+                else:
+                    al, be = self._ab_f
+                    v_b = self._va_f * np.array([np.cos(al) * np.cos(be), np.sin(be), np.sin(al) * np.cos(be)])
             else:
                 v_b = R.T @ meas["vel"]                          # no wind knowledge
                 if self.wind_mode == "pitot":
