@@ -83,3 +83,11 @@ traced to results/stage1b_sweep.csv, the untraceable 13.5 Hz removed.
 ## Not done
 - No new estimator (instrumental variables, lock-in): outside this revision.
 - The comparison simulations (Sections 5-7) were not re-run: they do not use the null-space excitation.
+
+## Follow-up (5 Dec): literature read in full
+The five works previously known only from abstracts (Li 2023, Park 2026, Lovas 2026, Strack van Schijndel 2023, Zyadat 2023)
+were read in full. The Introduction now states their methods and results precisely (Li: Fisher-information trace, allocation
+parameters, no faults; Park: NDI not INDI, coefficient errors up to 50 %, no excitation -> forward transition failed; Lovas:
+yaw relaxed to create the null space, lock-in on rotor speed, current and power; Strack: real ejected-propeller flights,
+30-130 ms; Zyadat: linearised longitudinal model, elevator faults, unknown-input observer). Sections 8-10 link to them where
+relevant. The "only abstracts" limitation sentence was removed. None of the five already does what the paper claims as new.

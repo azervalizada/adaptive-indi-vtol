@@ -45,7 +45,7 @@ from their own transient, slowly developing ones are not; from 8\,m/s excitation
 identification at a lower tracking cost, and during the transition 51 of 56 faults are isolated against 17. In gusts and
 turbulence, however, every RLS variant tested drifts by up to 0.9 without any fault, while tracking is unaffected by the wrong
 estimate: the aerodynamics the estimator does not model, mainly because it uses ground instead of air velocity, are absorbed into
-the rotor estimates, and realistic air-data sensors do not remove the error.
+the rotor estimates, and simulated models of realistic air-data sensors do not remove the error.
 \end{abstract}
 \begin{highlights}
 \item Good tracking after a rotor fault does not mean the fault has been identified
@@ -94,17 +94,23 @@ and a covariance without forgetting winds down \cite{fortescue1981,salgado1988};
 innovations or cumulative sums \cite{page1954,basseville1993}; inputs designed for diagnosis are the subject of active fault
 diagnosis \cite{niemann2006}; feedback correlates the regressor with unmodelled disturbances \cite{forssell1999,tischler2012};
 and aerodynamic regressors need the air-relative velocity \cite{klein2006}. On an over-actuated vehicle the allocation can supply it without disturbing the commanded moments, by
-moving the actuators along the null space of $G$: Li et al.~\cite{li2023} showed this for a hexacopter, and Park et
-al.~\cite{park2026} combine nonlinear dynamic inversion, null-space excitation and RLS to estimate the control effectiveness of a
-tiltrotor during the transition. Lovas~\cite{lovas2026} excites a hovering quadrotor with small sines in the control null space and detects rotor degradation,
-in simulation, by lock-in demodulation of rotor speed, current and power; Strack van Schijndel et al.~\cite{strack2023} detect a
-loss of effectiveness with a Kalman estimate and a hypothesis test that use rotor speed. The same
-redundancy also hides a fault: on a quadplane in cruise the ailerons mask a faulty lift rotor, while in vertical flight the masking
-fails \cite{lian2024}. Wind and actuator faults on a quadplane have been treated together by observer-based rejection
-\cite{zyadat2023}, without identifying the fault.
+moving the actuators along the null space of $G$. Li et al.~\cite{li2023} showed this for a hexacopter with an extended INDI rate
+controller and RLS (forgetting factor 0.999), and measured the gain in information by the trace of the Fisher information matrix;
+the parameters estimated were those of the allocation matrix, not a fault. Park et al.~\cite{park2026} combine nonlinear dynamic
+inversion (deliberately not incremental, because of actuator lag), null-space excitation by multistep inputs and RLS to correct
+errors of up to 50\,\% in the control-effectiveness coefficients of a tiltrotor during the transition; in their simulations the
+transition itself excited the thrust coefficients enough, while the torque coefficients needed the excitation, and without it the
+forward transition failed. Lovas~\cite{lovas2026} relaxes yaw control on a hovering quadrotor to obtain a one-dimensional null
+space, excites it with a sine and detects and localises thrust-coefficient and friction degradation, in simulation, by lock-in
+demodulation of rotor speed, motor current and electrical power. Strack van Schijndel et al.~\cite{strack2023} detect a loss of effectiveness in real flights with ejected
+propellers within 30--130\,ms, by a Kalman estimate from rotor speed, gyroscope and accelerometer followed by a hypothesis test.
+The same redundancy also hides a fault: on a quadplane in cruise the ailerons mask a faulty lift rotor, while in vertical flight the
+masking fails \cite{lian2024}. Wind gusts and intermittent elevator faults on a linearised quadplane have been treated together by an
+unknown-input observer that rejects both \cite{zyadat2023}, without identifying the fault.
 
-These works design estimators or detectors, mostly for one flight condition. Good tracking is often taken as evidence that an
-adaptive controller has learned the fault; we found no study that separates the two for a quadplane, and none that asks at which
+These works design estimators or detectors, for one vehicle class and mostly one flight condition, and none of them combines rotor
+faults, the airspeed dependence of the information and wind. Good tracking is often taken as evidence that an adaptive controller
+has learned the fault; we found no study that separates the two for a quadplane, and none that asks at which
 airspeeds INDI's own data can identify a lift-rotor fault, what keeps an online estimator from using that information, whether the
 information comes from the fault itself or from added excitation, and whether the estimate survives wind. This paper asks:
 \begin{enumerate}
@@ -131,7 +137,7 @@ information comes from the fault itself or from added excitation, and whether th
   can outrun a fault and identify it.
 \item A diagnosis of the wind problem: tracking is unaffected by the wrong estimates while every RLS variant tested drifts; whatever
   aerodynamics the estimator does not model are absorbed into the rotor estimates. With exact air data and an exact model the
-  drift disappears; with realistic pitot and flow-angle measurements, or with coefficient errors, it does not.
+  drift disappears; with simulated pitot and flow-angle sensors of realistic accuracy, or with coefficient errors, it does not.
 \end{enumerate}
 The building blocks (covariance reset, null-space excitation, scheduling by flight condition) are known; the contribution is the
 analysis, not a new algorithm, and all of it is in simulation of one airframe model. Every test after the comparison has a written
@@ -519,8 +525,8 @@ $\mathcal{L}_1$ doubles the inner-loop crossover frequency, and the delay margin
 Section~\ref{sec:lockin} showed that RLS stops learning because the allocation, having redistributed the load, no longer moves the
 rotors. On an over-actuated vehicle this need not be so: the allocation could move the actuators along the null space of $G$, which
 changes nothing the model can see, and an error in the estimate would then show up as a measurable mismatch
-\cite{li2023,park2026}. This section asks how much information such excitation can provide on the quadplane, at which airspeeds, and
-whether an online RLS obtains it.
+\cite{li2023,park2026}. Li et al.~\cite{li2023} quantified the gain by the trace of the Fisher information; this section uses the
+same information as a lower bound on the error, asks how it depends on airspeed on the quadplane, and whether an online RLS obtains it.
 
 \paragraph{Null-space excitation and its information} For $V_a > 0$ the $4\times6$ matrix $G(V_a)$ has a two-dimensional null space.
 A perturbation $\Delta\vect u_N$ with $G\,\Delta\vect u_N = 0$ moves the rotors only as far as the surfaces cancel them,
@@ -639,11 +645,13 @@ controllers).}
 
 % =====================================================================================================
 \section{Where the information comes from}\label{sec:info}
-\paragraph{Hover} Relaxing heading changes the bound of Section~\ref{sec:ident}. With the heading pattern of
+\paragraph{Hover} Relaxing heading changes the bound of Section~\ref{sec:ident}, as relaxing yaw control creates the null space that
+Lovas~\cite{lovas2026} excites on a quadrotor. With the heading pattern of
 Section~\ref{sec:addons} at 1.5\,N the worst-rotor bound in hover is 0.081 after 2\,s, for an open-loop heading swing of only about
 0.04$^\circ$, because the rotors' yaw authority is small. In closed loop this does not help: with the pattern 3 of 6 hover faults are
 identified (2 isolated), without any excitation 4 of 5 (Table~\ref{tab:info}). The information exists in hover, but the fault
-transient already supplies as much.
+transient already supplies as much. For degradation in hover that has no transient (see the ramps below), a lock-in on rotor speed,
+current and power as in \cite{lovas2026} is an alternative to our regression, which we did not test.
 
 \paragraph{Fault transient against excitation} Figure~\ref{fig:afd} and Table~\ref{tab:info} map identification over airspeed for
 five variants of RLS with reset, from no excitation to twice the budget and the heading pattern (rotors 1 and 2, $\eta \in \{0.6,
@@ -735,7 +743,11 @@ reset isolates 51 of 56 faults 2\,s after they have fully developed (52 in the f
 completes the same 51 transitions. This is one acceleration, rotors 1 and 2 and one noise seed; a ramp that starts at
 $V_f = 0$ is judged at about 12\,m/s, where excitation is on. Faults at 0--4\,m/s are identified too, because at 2\,m/s$^2$ the aircraft passes 8\,m/s within 2--4\,s and the
 excitation switches on while the estimator, reset by the fault, is still learning. The aircraft outruns the fault and, in doing
-so, identifies it. Identification does not improve the flight: the same transitions are completed and lost with every estimator.
+so, identifies it. Identification does not improve the flight: the same transitions are completed and lost with every estimator. With
+nonlinear dynamic inversion, which uses the full effectiveness, Park et al.\ found that the tiltrotor's forward transition failed
+without null-space excitation \cite{park2026}. Here INDI, which uses the effectiveness only to map increments, completes the same
+transitions whether or not the fault is identified; the vehicles, the uncertainty (coefficient errors there, a rotor fault here) and
+the control laws differ, so this is a contrast, not a comparison.
 
 \begin{table}[t]
 \centering\small
@@ -851,7 +863,7 @@ Under pitch and heading hold identifiability precedes recoverability: by the bou
 turbulence it is not, and every RLS variant tested drifts while tracking is unaffected by the wrong estimate: a well-flying aircraft
 can report a rotor as failed. Whatever part of the aerodynamics is not modelled, in wind mainly through the use of ground velocity,
 is absorbed by the closed-loop regression into the rotor estimates; with exact air data and an exact model the drift disappears,
-with realistic air data or a $\pm30$\,\% coefficient error it does not. Excitation reduces the share the disturbance can explain,
+with simulated air-data sensors of realistic accuracy or a $\pm30$\,\% coefficient error it does not. Excitation reduces the share the disturbance can explain,
 and the measured noise spectrum (Section~\ref{sec:ident}) suggests more information at the excitation frequencies than the white
 bound shows. Three directions follow, none tested here: an estimator that learns only at the excitation frequencies, where both the
 noise and the error of the aerodynamic model are small (a lock-in principle \cite{lovas2026}, or the excitation as an instrumental
@@ -881,7 +893,7 @@ optimistic). The identification tests use rotors 1 and 2, six faults per conditi
 check of the schedule differs in airspeed and noise but mirrors the same rotors; the detector is calibrated on the fault runs' own
 noise seed and validated on a few short flights, in calm air; the wind model is a simple Gauss--Markov stand-in with two seeds per
 level, and the fault and wind tests were not combined, because fault-free wind already fails. Neither an instrumental-variable nor a
-lock-in estimator was tested. For \cite{li2023,park2026,lovas2026,strack2023,zyadat2023} only the abstracts were available to us.
+lock-in estimator was tested.
 
 % =====================================================================================================
 \section{Conclusion}
@@ -895,7 +907,7 @@ for abrupt faults only, and from null-space excitation from 8\,m/s; switching th
 a lower tracking cost, and in the transition 51 of 56 faults are isolated while the aircraft outruns them. With pitch and heading
 held, a fault becomes identifiable at a lower airspeed than it becomes recoverable (Q3). In wind the estimates are not trustworthy:
 tracking stays intact while the estimates absorb whatever aerodynamics are not modelled, above all through the use of ground
-velocity, and realistic air data do not repair it (Q4). Next steps are an estimator that learns only from the excitation (lock-in or
+velocity, and simulated air-data sensors of realistic accuracy do not repair it (Q4). Next steps are an estimator that learns only from the excitation (lock-in or
 instrumental variables), a detector for slowly developing faults at low airspeed, a recovery mode that uses sideslip and pitch,
 delay-aware tuning of $\mathcal{L}_1$, and validation in PX4 software-in-the-loop simulation, in a second simulator and in flight.
 
