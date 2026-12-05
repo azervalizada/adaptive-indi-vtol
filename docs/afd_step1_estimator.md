@@ -47,7 +47,7 @@ results/afd_step1.txt, results/afd_step1.csv. Thresholds: rls_cd 3.01, nsrls_cd 
     below 0.1. This is a flaw of the criterion, written by me and not noticed beforehand; it is reported,
     not repaired after the fact. All eight eta > 0 faults at V >= 8 are within 0.1 by 0.53 s (median 0.13 s).
     Mean error at 2 s: 0.049 / 0.039 at 8 / 12 m/s, against 0.090 / 0.275 for NS-RLS without reset.
-(b) alarm within 0.2 s in 24/24 fault runs (median 3 ms); no alarm in the seed-1 fault-free runs: passes.
+(b) alarm within 0.2 s in 24/24 fault runs (median 4 ms; corrected 5 Dec, first written as 3 ms); no alarm in the seed-1 fault-free runs: passes.
 (c) peak tilt 0.68 vs 0.74 deg at 8 m/s (-8 %), 0.53 vs 0.45 deg at 12 m/s (+18 %): fails at 12 m/s;
     fault-free RMS tilt +0.02 / +0.04 deg: passes.
 (d) saturation not up: passes.

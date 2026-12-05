@@ -1,6 +1,6 @@
-% Manuscript for Aerospace Science and Technology (Elsevier), elsarticle template, 25 Nov 2026.
+% Manuscript (restructured 5 Dec 2026 around rotor-fault identification), elsarticle template; target journal to be chosen.
 % Build: cd paper && xelatex main && xelatex main
-% Figures come from ../results (python run_figures.py). Bibliography checked 3 Dec 2026 against publisher/repository pages.
+% Figures come from ../results (python run_figures.py). Bibliography checked 3 Dec 2026 (new entries 5 Dec, against publisher/repository pages).
 \documentclass[preprint,12pt,a4paper]{elsarticle}
 \usepackage{fontspec}
 \setmainfont{Latin Modern Roman}
@@ -16,12 +16,11 @@
 \newcommand{\vect}[1]{\bm{#1}}
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 \biboptions{sort&compress}
-\journal{}  % target journal to be chosen (AST rejected 27 Nov 2026)
+\journal{}  % target journal to be chosen (first version rejected by AST, 27 Nov 2026)
 
 \begin{document}
 \begin{frontmatter}
-\title{Adaptive INDI under Rotor Faults: Estimation versus Disturbance Compensation, and the
-Airspeed Limits of Fault Identification and Recovery on a Quadplane}
+\title{Rotor-Fault Identification in Adaptive INDI for a Quadplane: Airspeed, Excitation, and the Limits Set by Wind}
 \author{Azer Valizada}
 \ead{azer.valizada@tum.de}
 \affiliation{organization={Technical University of Munich, TUM School of Engineering and Design, Department of Mechanical Engineering},
@@ -30,31 +29,31 @@ Airspeed Limits of Fault Identification and Recovery on a Quadplane}
             city={Garching bei M\"unchen},
             country={Germany}}
 \begin{abstract}
-Incremental nonlinear dynamic inversion (INDI) needs one model term, the control-effectiveness matrix, and a rotor fault
-corrupts exactly this term. Two kinds of adaptive augmentation correct it: estimating each rotor's effectiveness, here by recursive
-least squares (RLS) or predictor-based model-reference adaptive control (MRAC), or compensating the lumped uncertainty, here by
-$\mathcal{L}_1$ adaptive augmentation. We compare them on a quadrotor and on a 5\,kg quadplane with weighted least-squares allocation
-over rotors and control surfaces, with scenarios, metrics and one tuning rule fixed before any adaptive method was run. On the
-quadplane, over the faults every controller survives, $\mathcal{L}_1$ closes 145\,\% of the gap between baseline INDI and an INDI
-informed of the fault, RLS 112\,\% and MRAC 81\,\%; but $\mathcal{L}_1$ is lost in 6 of 72 faults against 2 for the others, and its
-delay margin is the smallest (20 against 45\,ms in hover). The estimators need the wing's known contribution and, for RLS, a lower
-bound on the estimate; even then the RLS estimate freezes at a wrong value. To ask why, we compute the Fisher information that
-excitation in the null space of the allocation could provide: none in hover, and a best-case standard deviation below 0.1 within
-2\,s from 4\,m/s. A complete rotor loss is recoverable only from 6--8\,m/s, so in the best case the fault becomes identifiable before
-it becomes recoverable. Online RLS does not reach this bound: a null-space-excitation prototype, tested against criteria fixed
-beforehand, identified the fault in 2 of 12 runs at 8--12\,m/s, no better than without excitation, limited by covariance wind-down,
-and raised the peak tilt by up to 75\,\%. During the transition, continuing to accelerate lets the aircraft complete it after a
-rotor loss at 4\,m/s in most cases.
+Incremental nonlinear dynamic inversion (INDI) needs the control-effectiveness matrix, and a rotor fault corrupts exactly this
+term. Adaptive augmentation corrects it either by estimating each rotor's effectiveness, here by recursive least squares (RLS) or
+model-reference adaptive control (MRAC), or by compensating the lumped uncertainty, here by $\mathcal{L}_1$ adaptive augmentation.
+Good tracking does not show that the fault has been identified. On a 5\,kg quadplane with allocation over rotors and control
+surfaces, and on a quadrotor for reference, we ask when an adaptive INDI learns which rotor failed and by how much, and when that
+estimate can be trusted. Under one protocol fixed in advance, $\mathcal{L}_1$ tracks best (it closes 145\,\% of the gap to an INDI
+informed of the fault, RLS 112\,\%, MRAC 81\,\%) but is lost in 6 of 72 faults against 2 and has the smallest delay margin; RLS
+tracks like the fault-informed INDI while its estimate freezes at a wrong value. A Cram\'er--Rao analysis shows that excitation in
+the null space of the allocation carries no rotor information in hover and enough from about 4\,m/s, below the 6--8\,m/s from
+which a rotor loss is recoverable. Adding this excitation to RLS failed a test with criteria fixed beforehand, because the
+covariance winds down before the fault; a change detector that resets the covariance then identifies all faults tested at 8--12\,m/s. Without excitation, an abrupt fault carries its own information at low airspeed; a slowly developing one does not,
+and from 8\,m/s excitation is needed. Switching it on by airspeed cuts its tracking cost by 43\,\%, and during the transition 52 of 56
+faults are identified against 17. In gusts and turbulence, however, every estimator drifts by up to 0.9 without any fault while
+tracking is unaffected: the nominal aerodynamic model uses ground instead of air velocity, and realistic air-data sensors do not
+remove the error.
 \end{abstract}
 \begin{highlights}
-\item Estimation and disturbance compensation compared in incremental dynamic inversion
-\item $\mathcal{L}_1$ adaptive control recovers fastest but loses more aircraft and delay margin
-\item Lift-rotor faults cannot be identified by null-space excitation in hover
-\item Best case: faults become identifiable at lower airspeed than recoverable
-\item Online least squares with null-space excitation does not reach that bound
+\item Good tracking after a rotor fault does not mean the fault has been identified
+\item Rotor faults on a quadplane become identifiable before they become recoverable
+\item Covariance wind-down, not missing excitation, stops online identification
+\item Abrupt faults inform themselves at low speed; from 8 m/s excitation is needed
+\item In gusts the aerodynamic model, not the feedback, corrupts the estimates
 \end{highlights}
 \begin{keyword}
-Incremental nonlinear dynamic inversion \sep Adaptive control \sep $\mathcal{L}_1$ adaptive control \sep Fault-tolerant control \sep Identifiability \sep Quadplane \sep VTOL
+Incremental nonlinear dynamic inversion \sep Adaptive control \sep Fault identification \sep Identifiability \sep Null-space excitation \sep Quadplane \sep VTOL
 \end{keyword}
 \end{frontmatter}
 
@@ -88,35 +87,45 @@ with allocation over rotors and surfaces in the transition, the latter without f
 Estimation needs excitation. On an over-actuated vehicle the allocation can supply it without disturbing the commanded moments, by
 moving the actuators along the null space of $G$: Li et al.~\cite{li2023} showed this for a hexacopter, and Park et
 al.~\cite{park2026} combine nonlinear dynamic inversion, null-space excitation and RLS to estimate the control effectiveness of a
-tiltrotor during the transition. The same redundancy also hides a fault: on a quadplane in cruise the ailerons mask a faulty lift
-rotor, which makes it hard to detect, while in vertical flight the masking fails \cite{lian2024}. These works design estimators or
-detectors. We found none that asks at which airspeeds a lift-rotor fault on a quadplane is identifiable at all, how that compares
-with the airspeed from which it is recoverable, and whether an online estimator reaches the identification bound; and none that
-compares estimation and compensation on INDI for rotor faults under one protocol, from a quadrotor to an over-actuated quadplane.
-This paper asks three questions:
+tiltrotor during the transition. Lovas~\cite{lovas2026} excites a hovering quadrotor with small sines in the control null space and detects rotor degradation,
+in simulation, by lock-in demodulation of rotor speed, current and power; Strack van Schijndel et al.~\cite{strack2023} detect a
+loss of effectiveness with a Kalman estimate and a hypothesis test that use rotor speed. The same
+redundancy also hides a fault: on a quadplane in cruise the ailerons mask a faulty lift rotor, while in vertical flight the masking
+fails \cite{lian2024}. Wind and actuator faults on a quadplane have been treated together by observer-based rejection
+\cite{zyadat2023}, without identifying the fault.
+
+These works design estimators or detectors, mostly for one flight condition. Good tracking is often taken as evidence that an
+adaptive controller has learned the fault; we found no study that separates the two for a quadplane, and none that asks at which
+airspeeds INDI's own data can identify a lift-rotor fault, what keeps an online estimator from using that information, whether the
+information comes from the fault itself or from added excitation, and whether the estimate survives wind. This paper asks:
 \begin{enumerate}
-\item[Q1] How do RLS, MRAC and $\mathcal{L}_1$ compare, in performance, losses and robustness, under one protocol fixed in advance?
-\item[Q2] What do the estimators need in over-actuated INDI, and why do they not identify the fault even when control is good?
-\item[Q3] At which airspeeds is a lift-rotor fault identifiable, from which is it recoverable, and does online RLS reach the bound?
+\item[Q1] How do estimation (RLS, MRAC) and compensation ($\mathcal{L}_1$) compare in tracking, losses and robustness, under one
+  protocol fixed in advance?
+\item[Q2] Why does an estimator that tracks well not identify the fault, and what makes it do so?
+\item[Q3] Where does the information come from, the fault or added excitation, as a function of airspeed, fault speed and flight
+  phase, and how does identifiability compare with recoverability?
+\item[Q4] Do the estimates remain trustworthy in wind?
 \end{enumerate}
 
 \paragraph{Contributions}
 \begin{enumerate}
-\item A comparison fixed in advance: scenarios and metrics were set before any adaptive method ran on a vehicle, every
-  method was tuned on a separate scenario set with the same rule, and every later rule change was logged with its reason.
-\item The same three methods on two very different vehicles, reported on the scenarios every controller survives, together with
-  the losses and with robustness measures that headline results usually omit: false fault detection under gusts and the margin
-  against an unmodelled actuator delay, which a one-axis linear model explains.
-\item Two failure modes of estimation in over-actuated INDI: an effectiveness estimate that reaches zero removes its actuator from the
-  allocation and locks itself, and with a lower bound the estimate still freezes at a wrong value once the allocation has
-  redistributed the load; a model-based estimator that confuses ground and air velocity drifts in wind.
-\item An identifiability analysis against airspeed: the Fisher information that null-space excitation can provide within a stated
-  actuator budget, compared with the airspeed from which a fault is recoverable, in simulation and in a (model-based) trim
-  analysis. A null-space-excitation RLS, tested against criteria fixed beforehand, does not reach the bound; we report why. It is
-  a test of an existing idea \cite{li2023,park2026}, not a new method.
-\item For faults during the transition: continuing to accelerate outruns faults that cannot be recovered at constant speed.
+\item A comparison fixed in advance on two very different vehicles: scenarios and metrics set before any adaptive method ran, one
+  tuning rule for every method, results on the scenarios every controller survives together with the losses, false fault
+  detection under gusts and the margin against an unmodelled actuator delay, which a one-axis linear model explains.
+\item The failure modes that separate tracking from identification in over-actuated INDI: an estimate that reaches zero locks its
+  actuator out of the allocation; with a lower bound the estimate freezes at a wrong value; with continuous excitation the
+  covariance winds down before the fault. A change-triggered covariance reset recovers the information the bound promises.
+\item An airspeed map of identification: a Cram\'er--Rao bound for null-space excitation against the airspeed from which a fault is
+  recoverable, and closed-loop tests of where the fault transient suffices, where excitation is needed, how slowly developing
+  faults differ, and an excitation switched on by airspeed, tested on held-out conditions. During the transition, the aircraft
+  can outrun a fault and identify it.
+\item A diagnosis of the wind problem: tracking is unaffected while every estimate drifts; giving the estimator the true air
+  velocity removes the drift in all cases, realistic pitot and flow-angle measurements do not.
 \end{enumerate}
-The simulation, tests and every script that produces a number in this paper are open at \url{https://github.com/azervalizada/adaptive-indi-vtol}.
+The building blocks (covariance reset, null-space excitation, scheduling by flight condition) are known; the contribution is the
+analysis, not a new algorithm. Every test after the comparison had its settings and pass criteria written down before it was
+run, and failed verdicts are reported as such. The simulation, tests, protocols and every script that produces a number in this
+paper are open at \url{https://github.com/azervalizada/adaptive-indi-vtol}.
 
 % =====================================================================================================
 \section{Vehicles and fault model}
@@ -161,7 +170,7 @@ aerodynamics & one $C_L$ slope per half wing & full coefficient set \cite{beard2
 \subsection{Fault model}
 Rotor $i$ produces $\eta_i T_i$, where $T_i$ is the thrust a healthy rotor would produce at its current speed; $\eta_i = 1$
 is healthy and $\eta_i = 0$ a lost propeller. The rpm-based thrust measurement cannot see $\eta_i$; the gyro and the
-accelerometer can. Faults are abrupt or 1\,s linear ramps.
+accelerometer can. Faults are abrupt or linear ramps (1\,s in the comparison, 0.5--10\,s in Section~\ref{sec:info}).
 
 % =====================================================================================================
 \section{Control}
@@ -242,6 +251,27 @@ Both estimators start learning 0.5\,s after the filters are initialised. The low
 vehicles and 0 for MRAC on the quadplane. For RLS on the quadplane it was first set to 0, before tuning, because the scenarios include complete
 rotor loss; we changed it to 0.1 after seeing the results (Section~\ref{sec:lockin}), and report 0 as a sensitivity result.
 
+\subsection{Identification add-ons}\label{sec:addons}
+Sections~\ref{sec:ident}--\ref{sec:wind} add three elements to RLS, one at a time.
+
+\paragraph{Null-space excitation} Two sines at 2.0 and 3.3\,Hz are added after the allocation along the two null-space directions of
+the \emph{estimated} $G$, each scaled so that the surfaces stay within $b\cdot2^\circ$ and the rotors within $b\cdot1.5$\,N
+(budget $b$, nominally 1), and clipped to the actuator limits. A rotor whose estimate sits at its bound then still lies in the
+null space and keeps being excited. With excitation on, RLS runs without its dead-zone, because the excitation's one-step
+increments are below it. In hover the null space contains no rotor direction (Section~\ref{sec:ident}); a \emph{heading pattern}
+(the rotor pattern that leaves roll, pitch and thrust unchanged and disturbs only yaw, 1.5\,N at 2.6\,Hz) is the only excitation
+that reaches the rotors there.
+
+\paragraph{Change detector and covariance reset} On every regression row RLS uses, the normalised innovation squared
+$\mathrm{NIS} = \vect e^\top(\Phi P\Phi^\top + I)^{-1}\vect e$, $\vect e = \vect y - \Phi\hat{\vect\eta}$, is averaged with a
+50\,ms time constant. When the average exceeds a threshold, the covariance is reset to its initial value $p_0 I$ and no further
+alarm is accepted for 0.5\,s. The threshold is 1.5 times the largest average seen in fault-free calm flight at 0--12\,m/s (same
+noise seed as the fault runs); false alarms are checked on a second seed.
+
+\paragraph{Airspeed schedule} The excitation budget follows the measured airspeed: none below 8\,m/s, $b = 1$ at 8--10\,m/s and
+$b = 0.5$ above. Without excitation the dead-zone is active again. The schedule was read off the closed-loop map of
+Section~\ref{sec:info} by a rule fixed beforehand and tested on conditions the map did not contain.
+
 % =====================================================================================================
 \section{Evaluation protocol}
 \paragraph{Scenarios} Quadrotor: hover with position steps; a grid of 24 faults (4 rotors $\times$ $\eta\in\{0.8, 0.65, 0.5\}$
@@ -283,6 +313,18 @@ post-stall force, the frozen RLS estimate (Section~\ref{sec:lockin}) and the tun
 transition result was re-tuned and rerun; the reviews, the fixes and their effect on each number are in the repository. These
 reviews are a check of the software, not an independent scientific validation: they found errors in code and model, but share our
 model assumptions; a replication in a different simulator would be the stronger test.
+
+\paragraph{Identification tests} The comparison above was frozen before the identification study. Each later test
+(Sections~\ref{sec:ident}--\ref{sec:wind}) had its own written protocol, with settings and pass criteria fixed before its first
+run; any change made afterwards is logged with its reason, and all protocols are in the repository. Faults are those of the grid
+(abrupt, rotor 1 front or 2 rear unless stated) and linear ramps over 0.5--10\,s. Identification is judged 2\,s after the fault has
+fully developed: \emph{identified} if the faulty rotor's estimate is within 0.1 of the truth, or for a lost rotor of the bound 0.1,
+the closest value the estimate may take; \emph{isolated} if in addition every healthy rotor's estimate is above 0.5. The first
+protocol used the truth also for lost rotors, which a bounded estimate cannot meet; we report its verdict as fixed and the
+consistent counts beside it. Wind (Section~\ref{sec:wind}) is a steady part that builds up between 1 and 3\,s, 1-cos gusts of
+1\,s, or turbulence as a first-order Gauss--Markov process per axis (standard deviation $\sigma$ horizontally and $\sigma/2$
+vertically, correlation time 1\,s), a simple stand-in for Dryden spectra. The plant's aerodynamics use the air-relative velocity;
+the controllers see only their sensors.
 
 \paragraph{Use of AI tools} The simulation code, the analysis scripts and the first drafts of the text were developed with the AI
 assistant Claude (Anthropic; Claude Opus models) under the author's direction; the scenarios, metrics and tuning rules were decided or
@@ -415,7 +457,8 @@ freezes. Where it freezes depends on the transient, not on the fault: rotor 1 at
 $\hat{\vect\eta} = [0.32, 0.93, 1.21, 0.83]$. The mean final estimate error is 0.15 on the grid and 0.12 in the transition, the same as
 MRAC's in the transition. Control is nevertheless as good as FI-INDI's, because INDI needs only an effectiveness that explains what the
 rotors did not deliver in the directions it is excited in, not the true one. RLS should therefore not be read as a fault-identification
-method; a regression test in the repository pins this behaviour.
+method; a regression test in the repository pins this behaviour. Sections~\ref{sec:ident}--\ref{sec:info} ask what would make
+it identify the fault.
 
 \paragraph{MRAC: the aerodynamic model and the air data} Tuned without the nominal aerodynamic model, no MRAC setting satisfies the tuning
 rule: its healthy-rotor estimates drift by at least 0.5 in steady flight. RLS without the model still works (88\,\% on the grid), but tunes
@@ -427,32 +470,49 @@ RLS and MRAC receive the same wrong known part $\vect o$, but RLS regresses on i
 predictor uses $\vect o$ in absolute terms. The drift is not a start-up effect of the wind runs, which begin from a trim without wind: in
 20\,s fault-free flights at 8\,m/s MRAC's estimates are still off by 1.0 in a crosswind and 0.28 in a headwind after 18\,s (RLS about 0).
 
+Sensitivity to the RLS bound, the aerodynamic model, sensor noise, motor speed and model mismatch is summarised in
+Appendix~\ref{app:sens} (Table~\ref{tab:sens}).
+
+% =====================================================================================================
+\section{Delay robustness}\label{sec:delay}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig4_delay_quadplane.pdf}
+\caption{Quadplane with an unmodelled actuator delay: mean peak tilt over (A) three hover and (B) four forward-flight scenarios. Open markers:
+the healthy aircraft oscillates; a line ends at a loss.}
+\label{fig:delay}
+\end{figure}
+An unmodelled transport delay on every actuator command (Fig.~\ref{fig:delay}) leaves baseline, FI-INDI, RLS and MRAC free of oscillation up to
+25\,ms on the quadrotor, 45\,ms in hover on the quadplane and at least 60\,ms at 8\,m/s, where the wing adds damping. The tuned $\mathcal{L}_1$
+oscillates from 20 and 25\,ms on both vehicles. These are oscillation-threshold margins on a 5\,ms grid. To explain this we
+modelled one rotational axis exactly as implemented (motor lag, filters, INDI step, $\mathcal{L}_1$ blocks, 2\,ms sample time) and computed
+the largest delay that keeps all closed-loop eigenvalues inside the unit circle (Table~\ref{tab:lin}). The model reproduces the simulated
+margins: 18\,ms for the tuned $\mathcal{L}_1$ on the quadrotor, and 44\,ms (baseline) and 22\,ms ($\mathcal{L}_1$) for the quadplane in hover. Breaking the loop at the actuator command shows the mechanism: $\mathcal{L}_1$ raises the
+crossover frequency of the inner loop from 3.9 to 8.0\,Hz, which is why it rejects faults and gusts faster, and the delay margin is roughly
+the phase margin divided by the crossover frequency. A larger predictor pole $a$ raises the crossover less and adds phase; a narrower filter
+$\omega_c$ lowers the crossover but costs phase through its own lag, so it does not help; on the quadplane $\omega_c = 320$, 640 and 1280\,rad/s
+all give about 20\,ms. The model has no surfaces or aerodynamic damping and is valid only in hover; at 8\,m/s the simulated baseline does
+not oscillate up to 60\,ms.
+
 \begin{table}[t]
 \centering\small
-\caption{Sensitivity analyses on the quadplane: gap closed (losses beyond the baseline's in brackets). Mismatch: true aerodynamic coefficients
-$\pm30$\,\% and unknown wind up to 3\,m/s (Monte Carlo). Each variant is tuned with the same rule and procedure; gap closed over the scenarios survived by baseline, FI-INDI and the variant. MRAC without the aerodynamic
-model has no admissible setting.}
-\label{tab:sens}
-\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\caption{One-axis linear analysis (quadrotor roll axis). Delay margin from the closed-loop eigenvalues; simulation in brackets.}
+\label{tab:lin}
+\begin{tabular}{lccc}
 \toprule
- & Grid & Speed sweep & Transition & Noise $\times2$ & Motor 50\,\% slower & Mismatch\\
+ & Crossover & Phase margin & Delay margin\\
 \midrule
-RLS ($\eta_{\min} = 0.1$) & 106\,\% & 96\,\% & 86\,\% (1) & 89\,\% & 97\,\% & 106\,\%\\
-RLS, $\eta_{\min} = 0$ & 81\,\% & 79\,\% (6) & 20\,\% (2) & collapses (13) & 86\,\% & $-101$\,\% (5)\\
-RLS, no aerodynamic model & 88\,\% & 82\,\% & 77\,\% (1) & -- & -- & 101\,\%\\
-MRAC ($\eta_{\min} = 0$) & 63\,\% & 48\,\% & 78\,\% ($-3$) & 63\,\% & 61\,\% & 58\,\%\\
-MRAC, $\eta_{\min} = 0.1$ & 61\,\% & 66\,\% & 82\,\% & -- & -- & --\\
-$\mathcal{L}_1$ & 145\,\% (4) & 126\,\% (8) & 134\,\% (1) & 147\,\% (4) & 140\,\% (4) & 171\,\%\\
+Baseline INDI & 3.85\,Hz & 44.2$^\circ$ & 30\,ms (25)\\
+$\mathcal{L}_1$, $a = 0.1$, $\omega_c = 1280$ (tuned) & 7.97\,Hz & 54.2$^\circ$ & 18\,ms (18)\\
+$\mathcal{L}_1$, $a = 100$, $\omega_c = 1280$ & 7.38\,Hz & 60.1$^\circ$ & 22\,ms (22)\\
+$\mathcal{L}_1$, $a = 300$, $\omega_c = 1280$ & 6.07\,Hz & 66.6$^\circ$ & 30\,ms (25)\\
+$\mathcal{L}_1$, $a = 10$, $\omega_c = 320$ (first tuning) & 7.57\,Hz & 50.1$^\circ$ & 18\,ms (18)\\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
-\subsection{Model sensitivity}
-With twice the sensor noise or a true motor 50\,\% slower than the controller assumes, all three methods keep their results
-(Table~\ref{tab:sens}). RLS with $\eta_{\min} = 0$ does not: with twice the noise its dead-zone no longer covers the closed-loop bias, the
-estimates reach the lower bound before any fault occurs, and 15 of 72 runs are lost.
 
-\section{Fault identifiability versus recovery}\label{sec:ident}
+\section{Fault identifiability: the bound, and why online RLS misses it}\label{sec:ident}
 Section~\ref{sec:lockin} showed that RLS stops learning because the allocation, having redistributed the load, no longer moves the
 rotors. On an over-actuated vehicle this need not be so: the allocation could move the actuators along the null space of $G$, which
 changes nothing the model can see, and an error in the estimate would then show up as a measurable mismatch
@@ -494,7 +554,8 @@ $V_a$ [m/s] & Rotor share & Max.\ rotor excitation & Bound, 1\,s & Bound, 2\,s &
 \end{table}
 
 In hover the surfaces produce no moment, the null space consists of surface directions only, and no rotor can be excited without
-disturbing the attitude: a lift-rotor fault cannot be identified this way. This holds for our effector set and allocation (the
+disturbing the attitude: with attitude and heading held, a lift-rotor fault cannot be identified this way
+(Section~\ref{sec:info} relaxes heading). This holds for our effector set and allocation (the
 pusher is allocated separately, and the model has no surfaces in the rotor wake); a vehicle with control surfaces in the propeller
 slipstream or with tilting rotors would differ. With the stated budget the bound falls below 0.1 within 2\,s from 4\,m/s and within
 1\,s from 5\,m/s; half the budget moves this to 5\,m/s, double the budget to 3\,m/s.
@@ -507,92 +568,122 @@ estimate to fly, for example whether to continue the transition (Section~\ref{se
 gives up heading. Both limits come from the same model (Section~\ref{sec:minspeed}); on a real aircraft both would move.
 
 \paragraph{Online RLS against the bound} We tested this with a prototype whose settings and pass criteria were fixed before any
-simulation. NS-RLS is our RLS with the excitation above added after the allocation, along the null space of the \emph{estimated} $G$;
-a rotor whose estimate sits at zero then lies in the null space and keeps being excited. It is a generic implementation of the idea
-of \cite{li2023,park2026}, not a reproduction of either. The protocol allowed one documented change, which the bound analysis made
-necessary: the excitation's one-step rotor increments stay below the RLS dead-zone at every $V_a < 10$\,m/s, so NS-RLS runs without a
-dead-zone. Faults: rotors 1 and 2 at $\eta \in \{0.6, 0.3, 0\}$, abrupt at 5\,s, at 0, 4, 8 and 12\,m/s. Criteria at $V_a \ge 8$\,m/s:
-(a) the faulty rotor's estimate within 0.1 of the truth 2\,s after the fault in at least 80\,\% of the runs; (b) no lock-in with
-$\eta_{\min} = 0$; (c) peak tilt at most 10\,\% above RLS and fault-free RMS tilt at most 0.2$^\circ$ higher; (d) no more actuator
-saturation.
+simulation. NS-RLS is our RLS with the null-space excitation of Section~\ref{sec:addons} (budget 1). It is a generic implementation
+of the idea of \cite{li2023,park2026}, not a reproduction of either. Faults: rotors 1 and 2 at $\eta \in \{0.6, 0.3, 0\}$, abrupt at
+5\,s, at 0, 4, 8 and 12\,m/s. Criteria at $V_a \ge 8$\,m/s: (a) the faulty rotor's estimate within 0.1 of the truth 2\,s after the
+fault in at least 80\,\% of the runs; (b) no lock-in with $\eta_{\min} = 0$; (c) peak tilt at most 10\,\% above RLS and fault-free
+RMS tilt at most 0.2$^\circ$ higher; (d) no more actuator saturation. NS-RLS fails (a), with 2 of 12, and (c), and passes (b) and
+(d) (Table~\ref{tab:nsrls}): the excitation removes the lock-in, but it does not identify the fault better than RLS without
+excitation, and it raises the peak tilt by 24\,\% at 8\,m/s and 75\,\% at 12\,m/s.
+
+The cause, diagnosed after the verdict, is covariance wind-down. With continuous excitation, no dead-zone and no forgetting (the
+tuned RLS has a forgetting factor of 1), the estimator becomes certain before the fault: at 12\,m/s the covariance trace at the
+fault is $3.9\cdot10^{-5}$ against $4.0\cdot10^{-2}$ for RLS, and after a fault to $\eta = 0.3$ the estimate is still at 0.60 four
+seconds later. More excitation means more certainty before the fault and slower learning after it, which is consistent with the
+error growing with airspeed while the bound falls.
+
+\paragraph{Change-triggered reset} The next protocol added the change detector and covariance reset of Section~\ref{sec:addons}
+and nothing else. The detector raised an alarm within 0.2\,s in all 24 fault runs (median 4\,ms) and none in fault-free flight
+with a second noise seed. At 8--12\,m/s NS-RLS with reset identifies all 12 faults, with a mean error of 0.016 and 0.005 at 8 and
+12\,m/s, every partial fault within 0.53\,s (Table~\ref{tab:nsrls}). By the criterion as written beforehand it scored 8 of 12 and
+failed (a): the four misses are the lost rotors, whose estimate sits on the bound 0.1, an error of exactly the threshold. It also
+failed (c) at 12\,m/s (peak tilt 0.53$^\circ$ against 0.45$^\circ$), while the fault-free tilt cost of the excitation stays below
+0.04$^\circ$ RMS. The reset without excitation identifies 6 of 12 at 8--12\,m/s: at these airspeeds the information comes from the
+excitation, but only an estimator that can learn again after the fault uses it. At 4\,m/s the excitation makes identification
+worse (3 of 6 against 5 of 6 without it): the rotors are at a limit much of the time, and the clipped excitation adds noise rather
+than information. The bound, which ignores actuator limits, does not show this.
 
 \begin{table}[t]
 \centering\small
-\caption{Online identification 2\,s after the fault: RLS against RLS with null-space excitation (NS-RLS), $\eta_{\min} = 0.1$, six faults
-per airspeed. Identified: faulty-rotor error $\le 0.1$. Locked: runs with a healthy-rotor estimate $\le 0.5$ when $\eta_{\min} = 0$.}
+\caption{Online identification 2\,s after an abrupt fault, six faults per airspeed (rotors 1, 2; $\eta \in \{0.6, 0.3, 0\}$),
+$\eta_{\min} = 0.1$. Identified: faulty-rotor estimate within 0.1 of the truth or, for a lost rotor, of the bound 0.1. Locked: runs
+with a healthy-rotor estimate $\le 0.5$ when $\eta_{\min} = 0$.}
 \label{tab:nsrls}
-\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccccccc}
 \toprule
- & \multicolumn{3}{c}{RLS} & \multicolumn{3}{c}{NS-RLS}\\
-$V_a$ & identified & mean error & peak tilt & identified & mean error & peak tilt\\
+ & \multicolumn{3}{c}{RLS} & \multicolumn{3}{c}{NS-RLS} & \multicolumn{3}{c}{NS-RLS with reset}\\
+$V_a$ & identified & error & peak tilt & identified & error & peak tilt & identified & error & peak tilt\\
 \midrule
-4\,m/s & 3/6 & 0.08 & 8.62$^\circ$ & 3/6 & 0.09 & 8.86$^\circ$\\
-8\,m/s & 2/6 & 0.14 & 0.74$^\circ$ & 2/6 & 0.09 & 0.92$^\circ$\\
-12\,m/s & 1/6 & 0.25 & 0.45$^\circ$ & 0/6 & 0.28 & 0.79$^\circ$\\
+4\,m/s & 5/6 & 0.05 & 8.62$^\circ$ & 5/6 & 0.05 & 8.86$^\circ$ & 3/6 & 0.16 & 8.89$^\circ$\\
+8\,m/s & 3/6 & 0.11 & 0.74$^\circ$ & 4/6 & 0.06 & 0.92$^\circ$ & 6/6 & 0.02 & 0.68$^\circ$\\
+12\,m/s & 2/6 & 0.22 & 0.45$^\circ$ & 0/6 & 0.24 & 0.79$^\circ$ & 6/6 & 0.01 & 0.53$^\circ$\\
 \midrule
-locked ($\eta_{\min} = 0$), 4/8/12\,m/s & \multicolumn{3}{c}{1 / 1 / 1} & \multicolumn{3}{c}{0 / 0 / 0}\\
-fault-free RMS tilt, 4/8/12\,m/s & \multicolumn{3}{c}{0.002$^\circ$ each} & \multicolumn{3}{c}{0.006 / 0.023 / 0.038$^\circ$}\\
+locked ($\eta_{\min} = 0$), 4/8/12\,m/s & \multicolumn{3}{c}{1 / 1 / 1} & \multicolumn{3}{c}{0 / 0 / 0} & \multicolumn{3}{c}{--}\\
+fault-free RMS tilt, 4/8/12\,m/s & \multicolumn{3}{c}{0.002$^\circ$ each} & \multicolumn{3}{c}{0.006 / 0.023 / 0.038$^\circ$} & \multicolumn{3}{c}{0.007 / 0.024 / 0.039$^\circ$}\\
 \bottomrule
 \end{tabular}}
 \end{table}
-
-NS-RLS fails criteria (a) and (c) and passes (b) and (d) (Table~\ref{tab:nsrls}): the excitation removes the lock-in, but it does not
-identify the fault better than RLS without excitation, and it raises the peak tilt by 24\,\% at 8\,m/s and 75\,\% at 12\,m/s. The
-cause, diagnosed after the verdict, is covariance wind-down. With continuous excitation, no dead-zone and no forgetting (the tuned RLS
-has a forgetting factor of 1), the estimator becomes certain before the fault: at 12\,m/s the covariance trace at the fault is
-$3.9\cdot10^{-5}$ against $4.0\cdot10^{-2}$ for RLS, and after a fault to $\eta = 0.3$ the estimate is still at 0.60 four seconds later.
-More excitation means more certainty before the fault and slower learning after it, which is consistent with the error growing with
-airspeed while the bound falls. Forgetting or covariance resetting are the known remedies; the protocol did not allow a second change,
-and the tilt cost of the excitation would remain. The test covers one implementation, one budget and twelve faults; it shows that the
-information available in principle is not obtained by simply adding null-space excitation to our RLS, not that null-space RLS cannot
-work.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.85\linewidth]{fig7_identifiability.pdf}
 \caption{Best-case identifiability (Cram\'er--Rao bound of the worst rotor after 2\,s of null-space excitation, three budgets) against
-the error of online RLS without and with excitation 2\,s after the fault (mean and range over six faults), and the airspeeds from which
-baseline INDI recovers.}
+the error of online RLS without and with excitation 2\,s after the fault (mean and range over six faults; no covariance reset), and
+the airspeeds from which baseline INDI recovers.}
 \label{fig:ident}
 \end{figure}
 
 % =====================================================================================================
-\section{Delay robustness}\label{sec:delay}
+\section{Where the information comes from}\label{sec:info}
+\paragraph{Hover} Relaxing heading changes the bound of Section~\ref{sec:ident}. With the heading pattern of
+Section~\ref{sec:addons} at 1.5\,N the worst-rotor bound in hover is 0.081 after 2\,s, for an open-loop heading swing of only about
+0.04$^\circ$, because the rotors' yaw authority is small. In closed loop this does not help: with the pattern 3 of 5 hover faults are
+identified (2 isolated), without any excitation 4 of 5 (Table~\ref{tab:info}). The information exists in hover, but the fault
+transient already supplies as much.
+
+\paragraph{Fault transient against excitation} Figure~\ref{fig:afd} and Table~\ref{tab:info} map identification over airspeed for
+five variants of RLS with reset, from no excitation to twice the budget and the heading pattern (rotors 1 and 2, $\eta \in \{0.6,
+0.3, 0\}$, abrupt, 0--12\,m/s). Without excitation 20 of 23 faults at 0--6\,m/s are identified: an abrupt fault drives a large
+transient through the allocation, and the moving rotors carry the information. From 8\,m/s the wing carries much of the load, the
+transient is small, and without excitation only 10 of 18 are identified, against 18 of 18 with it. Half the budget identifies 17 of
+18 at half the fault-free tilt cost (RMS 0.011--0.019$^\circ$ against 0.024--0.039$^\circ$). At 0--4\,m/s excitation is worse
+than none (8 of 17 against 14 of 17), for the reason given in Section~\ref{sec:ident}. Some faults are identified below the
+airspeed from which they are recoverable (shading in Fig.~\ref{fig:afd}): the aircraft is not lost within the 4\,s window, but
+does not recover either.
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.9\linewidth]{fig4_delay_quadplane.pdf}
-\caption{Quadplane with an unmodelled actuator delay: mean peak tilt over (A) three hover and (B) four forward-flight scenarios. Open markers:
-the healthy aircraft oscillates; a line ends at a loss.}
-\label{fig:delay}
+\includegraphics[width=\linewidth]{fig8_afd_envelope.png}
+\caption{Identification 2\,s after an abrupt fault by RLS with covariance reset and five excitation variants (rows), for the front
+and rear rotor and three severities, against airspeed. Shading: statically recoverable (pitch 0, sideslip $\le 5^\circ$,
+Section~\ref{sec:minspeed}); dashed line: airspeed from which the best-case bound after 2\,s is $\le 0.1$ (budget 1, heading held).}
+\label{fig:afd}
 \end{figure}
-An unmodelled transport delay on every actuator command (Fig.~\ref{fig:delay}) leaves baseline, FI-INDI, RLS and MRAC free of oscillation up to
-25\,ms on the quadrotor, 45\,ms in hover on the quadplane and at least 60\,ms at 8\,m/s, where the wing adds damping. The tuned $\mathcal{L}_1$
-oscillates from 20 and 25\,ms on both vehicles. These are oscillation-threshold margins on a 5\,ms grid. To explain this we
-modelled one rotational axis exactly as implemented (motor lag, filters, INDI step, $\mathcal{L}_1$ blocks, 2\,ms sample time) and computed
-the largest delay that keeps all closed-loop eigenvalues inside the unit circle (Table~\ref{tab:lin}). The model reproduces the simulated
-margins: 18\,ms for the tuned $\mathcal{L}_1$ on the quadrotor, and 44\,ms (baseline) and 22\,ms ($\mathcal{L}_1$) for the quadplane in hover. Breaking the loop at the actuator command shows the mechanism: $\mathcal{L}_1$ raises the
-crossover frequency of the inner loop from 3.9 to 8.0\,Hz, which is why it rejects faults and gusts faster, and the delay margin is roughly
-the phase margin divided by the crossover frequency. A larger predictor pole $a$ raises the crossover less and adds phase; a narrower filter
-$\omega_c$ lowers the crossover but costs phase through its own lag, so it does not help; on the quadplane $\omega_c = 320$, 640 and 1280\,rad/s
-all give about 20\,ms. The model has no surfaces or aerodynamic damping and is valid only in hover; at 8\,m/s the simulated baseline does
-not oscillate up to 60\,ms.
 
 \begin{table}[t]
 \centering\small
-\caption{One-axis linear analysis (quadrotor roll axis). Delay margin from the closed-loop eigenvalues; simulation in brackets.}
-\label{tab:lin}
-\begin{tabular}{lccc}
+\caption{Identified faults (rotors 1 and 2, $\eta \in \{0.6, 0.3, 0\}$, abrupt) by RLS with reset and different excitations, and the
+cost of the excitation in fault-free flight. Lost runs excluded (one per variant, hover).}
+\label{tab:info}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccc}
 \toprule
- & Crossover & Phase margin & Delay margin\\
+Excitation & hover & 2--6\,m/s & 8--12\,m/s & fault-free RMS tilt, 8 / 12\,m/s\\
 \midrule
-Baseline INDI & 3.85\,Hz & 44.2$^\circ$ & 30\,ms (25)\\
-$\mathcal{L}_1$, $a = 0.1$, $\omega_c = 1280$ (tuned) & 7.97\,Hz & 54.2$^\circ$ & 18\,ms (18)\\
-$\mathcal{L}_1$, $a = 100$, $\omega_c = 1280$ & 7.38\,Hz & 60.1$^\circ$ & 22\,ms (22)\\
-$\mathcal{L}_1$, $a = 300$, $\omega_c = 1280$ & 6.07\,Hz & 66.6$^\circ$ & 30\,ms (25)\\
-$\mathcal{L}_1$, $a = 10$, $\omega_c = 320$ (first tuning) & 7.57\,Hz & 50.1$^\circ$ & 18\,ms (18)\\
+none & 4/5 & 16/18 & 10/18 & 0.003 / 0.003$^\circ$\\
+null space, budget 0.5 & 1/5 & 12/18 & 17/18 & 0.011 / 0.019$^\circ$\\
+null space, budget 1 & 1/5 & 12/18 & 18/18 & 0.024 / 0.039$^\circ$\\
+null space, budget 2 & 1/5 & 13/18 & 18/18 & 0.049 / 0.077$^\circ$\\
+budget 1 + heading pattern & 3/5 & 11/18 & 18/18 & 0.025 / 0.039$^\circ$\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
+
+\paragraph{Excitation by airspeed} The map suggests switching the excitation on only where it is needed. A rule fixed beforehand
+(at each airspeed of the map the variant with most identified faults, ties to the lower tilt cost) gives the schedule of
+Section~\ref{sec:addons}. On held-out conditions (rotors 3 and 4, 3--11\,m/s in odd steps, another noise seed; 30 faults) it
+identifies as many faults as the fixed excitation (26 of 30; 24 against 26 isolated) at 43\,\% less fault-free tilt (RMS 0.012
+against 0.021$^\circ$) and 5\,\% less peak tilt. A schedule derived from the bound instead (the smallest budget whose bound is
+$\le 0.05$) identifies only 23: it excites where the closed loop gains nothing and too little at 11\,m/s. Rotors 3 and 4 mirror 2
+and 1 on a symmetric aircraft, so the held-out set differs in airspeed and noise, not in physics; and the cost saved is small in
+absolute terms.
+
+\paragraph{Slowly developing faults} A fault that develops over $T = 0.5$--10\,s instead of at once tests both findings. With the
+schedule, the detector catches 16, 15, 12, 11 and 13 of 16 ramps for $T = 0.5$, 1, 2, 4 and 10\,s, which fails the criterion fixed
+beforehand ($\ge 90$\,\% for every $T$). All 13 misses are at 0 and 4\,m/s, where the schedule has no excitation: a slow fault
+drives no transient, the covariance stays small, and the estimate freezes as in the tuned RLS (errors up to 0.97). At 8 and
+12\,m/s every ramp is detected, later the slower it is (median 4.0\,s after $\eta$ passes 0.8 for $T = 10$\,s at 8\,m/s), and 7--8
+of 8 faults are isolated for every $T$. The finding that a fault informs itself at low airspeed therefore holds for abrupt faults
+only.
 
 % =====================================================================================================
 \section{Faults during the transition}\label{sec:transition}
@@ -615,6 +706,83 @@ recovered in a 4\,s window). The ranking of the methods is unchanged: gap closed
 MRAC 78\,\% [64, 91] (83\,\% on the common set). The baseline loses 7 of 84 runs, RLS and $\mathcal{L}_1$ 8 and MRAC 4: in three complete
 losses at $V_f \le 2$\,m/s MRAC survives without completing where the baseline is lost. RLS with $\eta_{\min} = 0$ reaches 20\,\% with 9 losses.
 
+\paragraph{Outrun and identify} The same transition, at 2\,m/s$^2$ with rotor 1 or 2 failing at $V_f \in \{0, 2, \dots, 12\}$\,m/s
+($\eta \in \{0.3, 0\}$, abrupt or over 4\,s; 56 faults), tests the identification add-ons where the airspeed schedule actually
+switches. Criteria fixed beforehand: no alarm and every estimate within 0.2 of one in the fault-free transition; no fewer completed
+transitions than the tuned RLS; more isolated faults. All three hold (Table~\ref{tab:trid}). RLS with excitation by airspeed and
+reset isolates 52 of 56 faults 2\,s after they have fully developed, against 17 for the tuned RLS, and completes the same 51
+transitions. Faults at 0--4\,m/s are identified too, because at 2\,m/s$^2$ the aircraft passes 8\,m/s within 2--4\,s and the
+excitation switches on while the estimator, reset by the fault, is still learning. The aircraft outruns the fault and, in doing
+so, identifies it. Identification does not improve the flight: the same transitions are completed and lost with every estimator.
+
+\begin{table}[t]
+\centering\small
+\caption{Faults during the transition (2\,m/s$^2$; rotors 1, 2; $\eta \in \{0.3, 0\}$; abrupt or 4\,s ramp; $V_f = 0$--12\,m/s):
+56 faults, plus one fault-free transition.}
+\label{tab:trid}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccc}
+\toprule
+ & completed & lost & isolated & fault-free: largest $|\hat\eta_i - 1|$\\
+\midrule
+RLS (tuned) & 51 & 2 & 17 & 0.09\\
+RLS with reset & 51 & 2 & 20 & 0.09\\
+RLS with reset and fixed excitation & 51 & 2 & 52 & 0.43\\
+RLS with reset and excitation by airspeed & 51 & 2 & 52 & 0.12\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =====================================================================================================
+\section{Wind: good tracking, wrong estimates}\label{sec:wind}
+All results so far are in calm air. In wind without any fault (steady crosswind and headwind of 3\,m/s, lateral gusts of 2 and
+4\,m/s, an updraft of 2\,m/s, light and moderate turbulence with $\sigma = 0.5$ and 1.5\,m/s, at 0--12\,m/s), RLS with excitation
+by airspeed and reset failed every criterion fixed beforehand: false alarms in a steady crosswind, estimates off by 0.2 or more in
+17 of 20 gust and light-turbulence cases, often down to the bound 0.1. The detector is not the root cause. The tuned RLS without
+detector or excitation drifts as well (Table~\ref{tab:wind}, first column), by 0.35--0.9 in gusts and turbulence at 8\,m/s, while
+the tilt error is the same as with a correct estimate (1.17 against 1.15$^\circ$ RMS over gusts and turbulence at 8 and 12\,m/s).
+The resets make the drift worse, because the estimator then relearns from disturbed data. A steady wind does not bias the
+increment regression by itself (Section~\ref{sec:lockin}); the ``steady'' cases drift while the wind builds up, and with
+excitation also afterwards, because the surfaces' excitation is then predicted at the wrong dynamic pressure.
+
+Two causes were possible. Either the nominal aerodynamic model, which takes ground velocity for air velocity, is wrong in wind; or
+INDI, by moving the rotors against the disturbance, correlates the regressor with whatever disturbance is left unmodelled, the
+classical bias of closed-loop identification \cite{tischler2012}. We first suspected the second. A test with decision rules fixed
+beforehand separated them by giving the same estimators three versions of the known part (Table~\ref{tab:wind}): ground velocity
+(as before), the axial speed corrected by the pitot tube, and the true air velocity, which is what ideal air-data sensors would
+give. With the true air velocity the tuned RLS stays within 0.2 of one in all 28 steady, gust and light-turbulence cases at
+0--12\,m/s, in the 19 where it failed with ground velocity among them, and within 0.11 in moderate turbulence; with excitation by
+airspeed the same holds. The cause is the model, not the feedback. Correcting the axial speed alone does not help (8 of 28 cases
+within 0.2 against 9): the error is in the flow angles, sideslip from crosswind and lateral gusts, angle of attack from vertical
+gusts. Simulated flow-angle vanes with 0.5, 1 and 2$^\circ$ of white noise give 11, 9 and 7 of 28. A follow-up isolated the
+reason: 0.5$^\circ$ of vane noise, or 20\,ms of vane lag without noise, moves the estimates by up to 0.4--0.5. RLS regresses on 2\,ms
+increments, so any error in the increment of the modelled aerodynamics enters $\vect y$ directly, and a lagged error follows the
+aircraft's motion and correlates with the rotor increments. Air data good enough for this formulation are not available on a small
+aircraft.
+
+\begin{table}[t]
+\centering\small
+\caption{Largest deviation of any rotor estimate from one after 3\,s, fault-free flight at 8\,m/s, for the tuned RLS with four
+versions of the known aerodynamic part and for RLS with excitation by airspeed (no resets). * the estimate reaches the bound 0.1.
+Last row: cases within 0.2 of one out of 28 (seven winds at 0, 4, 8, 12\,m/s).}
+\label{tab:wind}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{4}{c}{RLS (tuned)} & \multicolumn{2}{c}{RLS, excitation by airspeed}\\
+Wind & ground velocity & pitot & vanes, 0.5$^\circ$ & true air velocity & ground velocity & true air velocity\\
+\midrule
+steady crosswind 3\,m/s & 0.39 & 0.40 & 0.11 & 0.02 & 0.28 & 0.03\\
+steady headwind 3\,m/s & 0.00 & 0.00 & 0.00 & 0.00 & 0.39 & 0.02\\
+lateral gust 2\,m/s & 0.35 & 0.35 & 0.24 & 0.15 & 0.12 & 0.05\\
+lateral gust 4\,m/s & 0.55 & 0.58 & 0.21 & 0.11 & 0.36 & 0.05\\
+updraft 2\,m/s & 0.90* & 0.90* & 0.38 & 0.14 & 0.90* & 0.05\\
+light turbulence (two seeds) & 0.60, 0.55 & 0.60, 0.55 & 0.50, 0.50 & 0.02, 0.02 & 0.58, 0.50 & 0.01, 0.02\\
+moderate turbulence (two seeds) & 0.71, 0.82 & 0.70, 0.76 & -- & 0.01, 0.01 & 0.67, 0.90* & 0.01, 0.01\\
+\midrule
+within 0.2, of 28 & 9 & 8 & 11 & 28 & 9 & 28\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 % =====================================================================================================
 \section{Discussion}
 \begin{figure}[t]
@@ -624,54 +792,96 @@ losses at $V_f \le 2$\,m/s MRAC survives without completing where the baseline i
 (quadrotor; quadplane in hover; quadplane at 8\,m/s).}
 \label{fig:summary}
 \end{figure}
-\paragraph{Which method? (Q1)} Figure~\ref{fig:summary} summarises both vehicles. $\mathcal{L}_1$, which compensates rather than
+\paragraph{Tracking (Q1)} Figure~\ref{fig:summary} summarises both vehicles. $\mathcal{L}_1$, which compensates rather than
 estimates, recovers fastest on both vehicles, handles gusts correctly and is insensitive to noise and motor mismatch. It is also the
 method that is lost most often on the quadplane (6 of 72 grid faults against 2; the extra four are complete losses of a front rotor in
-hover and of a rear rotor at 4\,m/s), and its gain in bandwidth costs delay margin; on a real aircraft the predictor pole should be chosen from the expected delay,
-not from a delay-free simulation. RLS reaches FI-INDI on both vehicles when its measurement model is complete and its estimate is bounded
-away from zero, but it does not identify the fault and it reacts to gusts as if they were faults. MRAC is never the fastest but loses the
-fewest runs in the transition; on the quadplane it rests on
-the aerodynamic model and on air data, and an unknown wind is enough to corrupt its estimates.
+hover and of a rear rotor at 4\,m/s), and its gain in bandwidth costs delay margin; on a real aircraft the predictor pole should be
+chosen from the expected delay, not from a delay-free simulation. RLS reaches FI-INDI on both vehicles when its measurement model is
+complete and its estimate is bounded away from zero. MRAC is never the fastest but loses the fewest runs in the transition; on the
+quadplane it rests on the aerodynamic model and on air data.
 
-\paragraph{Estimation and identification (Q2, Q3)} The estimators need the known part of the dynamics and an estimate that
-cannot switch an actuator off; with both, RLS controls as well as FI-INDI without knowing the fault. That good control does not
-require identification is an advantage for control and a limitation for anything that needs to know the fault, such as a decision to
-continue a transition or to land. Section~\ref{sec:ident} shows where identification is possible in principle: not in hover, and
-in the best case from about 4\,m/s, below the 6--8\,m/s from which a complete loss is recoverable. Closing the gap between that bound
-and online estimation is an estimator design problem (forgetting, resetting, excitation scheduled on demand) that we leave open.
+\paragraph{Identification (Q2, Q3)} Good tracking does not need identification: RLS controls as well as FI-INDI with a frozen,
+wrong estimate, because INDI needs only an effectiveness that explains what the rotors did not deliver. Anything that needs the
+fault itself, a decision to continue a transition, to land or to change the control mode, cannot read it from a well-tracking
+estimator. The information exists from low airspeed on: an abrupt fault supplies it through its own transient, and from about
+8\,m/s, where the wing takes the load, null-space excitation supplies it. Two things decide whether an online estimator uses it.
+The first is whether it can learn again after the fault; continuous excitation without forgetting makes this worse, and a
+change-triggered reset repairs it. The second is the fault's speed: a slow fault at low airspeed makes no transient and, with the
+excitation switched off there, is missed. Excitation is therefore not a free addition; at low airspeed it costs identification, at
+high airspeed it is indispensable, and a rule based on airspeed captures this better than one based on the best-case bound.
+Identifiability precedes recoverability: in the best case a lost rotor becomes identifiable at about 4\,m/s, recoverable at
+6--8\,m/s. In the transition the aircraft uses this order, outrunning a fault while it identifies it.
+
+\paragraph{Trust (Q4)} The estimates are trustworthy only as long as the known part of the regression is right. In gusts and
+turbulence it is not, and every estimator here drifts while tracking is unaffected: a well-flying aircraft can report a rotor as
+failed. The cause is the aerodynamic model's use of ground velocity, not the closed-loop correlation we first suspected; with the
+true air velocity the drift disappears, with realistic air data it does not. Three directions follow, none tested here: an
+estimator that learns only at the excitation frequencies, where the error of the aerodynamic model is small (a lock-in principle
+\cite{lovas2026}, which would need excitation and so would not work in hover); a regression whose known part needs no air data;
+and a detector that does not share the estimator's residual. Until one of them works, a rotor-effectiveness estimate from this kind
+of estimator should not be used for decisions in wind.
 
 \paragraph{Fair comparison} Several of our own first readings did not survive checking: that RLS is weak on the quadplane because of
 its inertia (it was an incomplete measurement model and the lock-in), that RLS identifies the fault (it controls well with a wrong
-estimate), that $\mathcal{L}_1$ gains most at low airspeed (an artefact of the first wing model), and that the minimum airspeed is physical
-without qualification (it is, under pitch and heading hold). Some were caught by questions the benchmark could not answer itself, a trace of
-the worst case and a controller-independent trim analysis; the others by the two code reviews. The same applies to an idea we expected
-to work: null-space excitation did not make our RLS identify the fault, and we report it with the criteria it failed. The outcome of a complete
-rotor loss in hover changed twice with corrections of the aerodynamic model at large angles; we therefore report only that no controller
-recovers it. The reviews also showed that the RLS bound is a design decision with a large effect, and we report both values.
+estimate), that $\mathcal{L}_1$ gains most at low airspeed (an artefact of the first wing model), that the minimum airspeed is physical
+without qualification (it is, under pitch and heading hold), and that the wind drift is a feedback bias (it is the model). Some were
+caught by questions the benchmark could not answer itself, a trace of the worst case, a controller-independent trim analysis and an
+oracle test; the others by the two code reviews. Ideas we expected to work, null-space excitation alone and an airspeed schedule
+derived from the bound, did not, and are reported with the criteria they failed. The outcome of a complete rotor loss in hover
+changed twice with corrections of the aerodynamic model at large angles; we report only that no controller recovers it.
 
 \paragraph{Limitations} Simulation only; parameters from a public model and a textbook aircraft, not an identified vehicle. No rotor--wing
 interaction and no rotor drag (hence no yaw damping in hover); rotor thrust independent of airspeed; no rudder; the post-stall moments are a
 simple flat-plate model, and the surface and damping derivatives are not reduced beyond stall. Position, velocity and attitude are measured
-without noise; only the gyroscope, accelerometer and pitot are noisy. The RLS bound on the quadplane was changed after seeing results. MRAC
-and RLS use the nominal aerodynamics and treat ground velocity as air velocity. The tuning gives every method the same procedure and
-budget, but not the same resolution per parameter. The identifiability bound assumes white increment noise and the nominal model, and is therefore optimistic; the null-space test
-covers one implementation and one excitation budget. For the null-space-excitation studies \cite{li2023,park2026} only the
-abstracts were available to us.
+without noise; only the gyroscope, accelerometer and pitot are noisy. The RLS bound on the quadplane was changed after seeing results.
+The tuning gives every method the same procedure and budget, but not the same resolution per parameter. The identifiability bound
+assumes white increment noise and the nominal model and is therefore optimistic. The identification tests use rotors 1 and 2 and
+few faults per condition; the held-out test of the schedule differs in airspeed and noise but mirrors the same rotors; the detector
+threshold comes from calm air; the wind model is a simple Gauss--Markov stand-in, and the fault and wind tests were not combined,
+because fault-free wind already fails. For \cite{li2023,park2026,lovas2026,strack2023,zyadat2023} only the abstracts were available to us.
 
 % =====================================================================================================
 \section{Conclusion}
 Under one protocol on two vehicles, compensation and estimation behave differently (Q1). $\mathcal{L}_1$ augmentation of INDI
-recovers fastest from rotor faults and gusts and keeps doing so with doubled noise and a slower motor, but on the quadplane it is
-lost more often than the others and it has the smallest delay margin, which a one-axis linear model explains through the raised
-inner-loop crossover. RLS reaches FI-INDI when its measurement model includes the wing and its estimate cannot reach zero, where it
-would lock itself out of an over-actuated allocation; even then the estimate freezes at a wrong value once the allocation has
-redistributed the load, and MRAC needs the aerodynamic model and correct air data (Q2). On the quadplane, a lift-rotor fault cannot
-be identified by null-space excitation in hover; in the best case it becomes identifiable from about 4\,m/s, below the 6--8\,m/s from
-which a complete loss is recoverable at constant speed, a limit set by the vehicle under pitch and heading hold. Our online RLS with
-null-space excitation does not reach the bound, because of covariance wind-down, and it costs tracking (Q3). Continuing the
-transition lets the aircraft outrun a loss at 4\,m/s (rear rotor at 1\,m/s$^2$: 2\,m/s). Next steps are an estimator that reaches the
-identification bound without the tracking cost, a recovery mode that uses sideslip and pitch, delay-aware tuning of
-$\mathcal{L}_1$, and validation in PX4 software-in-the-loop simulation and in a second simulator.
+recovers fastest from rotor faults and gusts, but on the quadplane it is lost more often than the others and has the smallest delay
+margin, which a one-axis linear model explains. RLS reaches the fault-informed INDI without identifying the fault: its estimate
+freezes once the allocation has redistributed the load, and with continuous excitation the covariance winds down before the fault
+(Q2). A change-triggered covariance reset lets it use the information that is there: all faults tested at 8--12\,m/s
+are identified, every partial fault within 0.53\,s. That information comes from the fault's own transient at low airspeed, for abrupt faults only, and from null-space
+excitation from 8\,m/s; switching the excitation on by airspeed keeps identification at 43\,\% less tracking cost, and in the
+transition 52 of 56 faults are identified while the aircraft outruns them. In the best case a fault becomes identifiable at about
+4\,m/s, below the 6--8\,m/s from which a lost rotor is recoverable (Q3). In wind the estimates are not trustworthy: tracking stays
+intact while the estimates drift, because the aerodynamic model uses ground velocity, and realistic air data do not repair it (Q4).
+Next steps are an estimator that does not depend on the modelled aerodynamics, a detector for slowly developing faults at low
+airspeed, a recovery mode that uses sideslip and pitch, delay-aware tuning of $\mathcal{L}_1$, and validation in PX4
+software-in-the-loop simulation, in a second simulator and in flight.
+
+
+\appendix
+\section{Sensitivity analyses}\label{app:sens}
+With twice the sensor noise or a true motor 50\,\% slower than the controller assumes, all three methods keep their results
+(Table~\ref{tab:sens}). RLS with $\eta_{\min} = 0$ does not: with twice the noise its dead-zone no longer covers the closed-loop bias, the
+estimates reach the lower bound before any fault occurs, and 15 of 72 runs are lost.
+
+\begin{table}[t]
+\centering\small
+\caption{Sensitivity analyses on the quadplane: gap closed (losses beyond the baseline's in brackets). Mismatch: true aerodynamic coefficients
+$\pm30$\,\% and unknown wind up to 3\,m/s (Monte Carlo). Each variant is tuned with the same rule and procedure; gap closed over the scenarios survived by baseline, FI-INDI and the variant. MRAC without the aerodynamic
+model has no admissible setting.}
+\label{tab:sens}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+ & Grid & Speed sweep & Transition & Noise $\times2$ & Motor 50\,\% slower & Mismatch\\
+\midrule
+RLS ($\eta_{\min} = 0.1$) & 106\,\% & 96\,\% & 86\,\% (1) & 89\,\% & 97\,\% & 106\,\%\\
+RLS, $\eta_{\min} = 0$ & 81\,\% & 79\,\% (6) & 20\,\% (2) & collapses (13) & 86\,\% & $-101$\,\% (5)\\
+RLS, no aerodynamic model & 88\,\% & 82\,\% & 77\,\% (1) & -- & -- & 101\,\%\\
+MRAC ($\eta_{\min} = 0$) & 63\,\% & 48\,\% & 78\,\% ($-3$) & 63\,\% & 61\,\% & 58\,\%\\
+MRAC, $\eta_{\min} = 0.1$ & 61\,\% & 66\,\% & 82\,\% & -- & -- & --\\
+$\mathcal{L}_1$ & 145\,\% (4) & 126\,\% (8) & 134\,\% (1) & 147\,\% (4) & 140\,\% (4) & 171\,\%\\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 % =====================================================================================================
 \section*{CRediT authorship contribution statement}
@@ -720,10 +930,14 @@ full responsibility for the content of the published article.
 \bibitem{wangban2023} B.~Wang, D.~Zhu, L.~Han, H.~Gao, Z.~Gao, Y.~Zhang, ``Adaptive fault-tolerant control of a hybrid canard rotor/wing UAV under transition flight subject to actuator faults and model uncertainties,'' \emph{IEEE Transactions on Aerospace and Electronic Systems}, vol.~59, no.~4, pp.~4559--4574, 2023.
 \bibitem{li2023} H.~Li, S.~Myschik, F.~Holzapfel, ``Null-space-excitation-based adaptive control for an overactuated hexacopter model,'' \emph{Journal of Guidance, Control, and Dynamics}, vol.~46, no.~3, pp.~483--498, 2023.
 \bibitem{park2026} H.~Park, J.~Lim, S.~Kim, J.~Suk, ``Control effectiveness estimation via null-space excitation in tiltrotor transition maneuvers,'' \emph{Aerospace Science and Technology}, vol.~168, 111151, 2026.
+\bibitem{lovas2026} I.~Lovas, ``In-hover quadrotor rotor degradation monitoring using null-space excitation and lock-in detection,'' \emph{Drones}, vol.~10, no.~5, 395, 2026, doi:10.3390/drones10050395.
+\bibitem{strack2023} B.~A.~Strack van Schijndel, S.~Sun, C.~C.~de Visser, ``Fast loss of effectiveness detection on a quadrotor using onboard sensors and a Kalman estimation approach,'' in \emph{International Conference on Unmanned Aircraft Systems (ICUAS)}, 2023, doi:10.1109/ICUAS57906.2023.10156464.
 \bibitem{lian2024} J.~Lian, N.~Gandhi, Y.~Wang, L.~T.~X.~Phan, ``Online rotor fault detection and isolation for vertical takeoff and landing vehicles,'' in \emph{IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, 2024.
+\bibitem{zyadat2023} Z.~Zyadat, N.~Horri, M.~Innocente, T.~Statheros, ``Observer-based optimal control of a quadplane with active wind disturbance and actuator fault rejection,'' \emph{Sensors}, vol.~23, no.~4, 1954, 2023, doi:10.3390/s23041954.
 \bibitem{px4models} PX4 Gazebo models, \texttt{standard\_vtol}, \texttt{github.com/PX4/PX4-gazebo-models}, accessed 27 Oct 2026.
 \bibitem{beard2012} R.~W.~Beard, T.~W.~McLain, \emph{Small Unmanned Aircraft: Theory and Practice}, Princeton University Press, 2012; coefficients from \texttt{github.com/byu-magicc/mavsim\_public}.
 \bibitem{harkegard2002} O.~H\"{a}rkeg\aa{}rd, ``Efficient active set algorithms for solving constrained least squares problems in aircraft control allocation,'' in \emph{41st IEEE Conference on Decision and Control}, vol.~2, pp.~1295ff., 2002, doi:10.1109/CDC.2002.1184694.
 \bibitem{johansen2013} T.~A.~Johansen, T.~I.~Fossen, ``Control allocation---A survey,'' \emph{Automatica}, vol.~49, no.~5, pp.~1087--1103, 2013, doi:10.1016/j.automatica.2013.01.035.
+\bibitem{tischler2012} M.~B.~Tischler, R.~K.~Remple, \emph{Aircraft and Rotorcraft System Identification: Engineering Methods with Flight-Test Examples}, 2nd ed., AIAA, Reston, VA, 2012.
 \end{thebibliography}
 \end{document}

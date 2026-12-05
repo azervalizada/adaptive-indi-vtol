@@ -37,6 +37,6 @@ should freeze as in the paper. That would be reported, not fixed in this step.
 (R3) lost: 1 each for rls_cd, afd_b1, sched_empirical -> pass.
 What it means: Step 2's "below 8 m/s the fault identifies itself" holds for abrupt faults only. A
 fault that develops over 2-10 s at low speed makes no transient; nothing is detected, the covariance
-stays wound down and the estimate freezes (errors up to 0.87 at 4 m/s), as in the paper's RLS. At low
+stays wound down and the estimate freezes (errors up to 0.97 at 4 m/s; corrected 5 Dec, first written as 0.87), as in the paper's RLS. At low
 speed a slow fault would need either excitation or a detector for slow drift (e.g. CUSUM); neither was
 tried here (one change at a time).
