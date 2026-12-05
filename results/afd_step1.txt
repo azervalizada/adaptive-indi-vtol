@@ -1,5 +1,5 @@
 AFD Step 1 (criteria: docs/afd_step1_estimator.md)
-thresholds: {'rls_cd': 3.0138022728738036, 'nsrls_cd': 8.454515421369901}
+thresholds: {'rls_cd': 3.0138022728738036, 'nsrls_cd': 8.463205039194516}
 
 rls
   V    0: lost 1/6, identified 0/5, mean err 0.129, peak tilt 4.80 deg, ff RMS tilt 0.003 deg, sat 0.984
@@ -8,10 +8,10 @@ rls
   V   12: lost 0/6, identified 1/6, mean err 0.252, peak tilt 0.45 deg, ff RMS tilt 0.002 deg, sat 0.015
 
 nsrls
-  V    0: lost 0/6, identified 0/6, mean err 0.128, peak tilt 13.42 deg, ff RMS tilt 0.003 deg, sat 0.990
-  V    4: lost 0/6, identified 3/6, mean err 0.086, peak tilt 8.86 deg, ff RMS tilt 0.006 deg, sat 0.851
-  V    8: lost 0/6, identified 2/6, mean err 0.090, peak tilt 0.92 deg, ff RMS tilt 0.023 deg, sat 0.215
-  V   12: lost 0/6, identified 0/6, mean err 0.275, peak tilt 0.79 deg, ff RMS tilt 0.038 deg, sat 0.024
+  V    0: lost 0/6, identified 0/6, mean err 0.128, peak tilt 13.39 deg, ff RMS tilt 0.003 deg, sat 1.025
+  V    4: lost 0/6, identified 3/6, mean err 0.086, peak tilt 8.80 deg, ff RMS tilt 0.006 deg, sat 0.909
+  V    8: lost 0/6, identified 2/6, mean err 0.090, peak tilt 0.92 deg, ff RMS tilt 0.023 deg, sat 0.217
+  V   12: lost 0/6, identified 0/6, mean err 0.272, peak tilt 0.80 deg, ff RMS tilt 0.041 deg, sat 0.025
 
 rls_cd
   V    0: lost 1/6, identified 3/5, mean err 0.085, peak tilt 5.23 deg, ff RMS tilt 0.003 deg, sat 0.988, detected<=0.2s 6/6, false alarms (seed 1) 1, median t_ident 1.46 s (4 reach)
@@ -20,8 +20,8 @@ rls_cd
   V   12: lost 0/6, identified 1/6, mean err 0.195, peak tilt 0.45 deg, ff RMS tilt 0.003 deg, sat 0.014, detected<=0.2s 6/6, false alarms (seed 1) 0, median t_ident 0.08 s (1 reach)
 
 nsrls_cd
-  V    0: lost 1/6, identified 0/5, mean err 0.140, peak tilt 4.53 deg, ff RMS tilt 0.003 deg, sat 0.899, detected<=0.2s 6/6, false alarms (seed 1) 0, median t_ident 3.23 s (2 reach)
-  V    4: lost 0/6, identified 2/6, mean err 0.194, peak tilt 8.89 deg, ff RMS tilt 0.007 deg, sat 0.842, detected<=0.2s 6/6, false alarms (seed 1) 0, median t_ident 0.08 s (1 reach)
-  V    8: lost 0/6, identified 4/6, mean err 0.049, peak tilt 0.68 deg, ff RMS tilt 0.024 deg, sat 0.212, detected<=0.2s 6/6, false alarms (seed 1) 0, median t_ident 0.09 s (5 reach)
-  V   12: lost 0/6, identified 4/6, mean err 0.039, peak tilt 0.53 deg, ff RMS tilt 0.039 deg, sat 0.020, detected<=0.2s 6/6, false alarms (seed 1) 0, median t_ident 0.18 s (6 reach)
+  V    0: lost 1/6, identified 0/5, mean err 0.140, peak tilt 4.53 deg, ff RMS tilt 0.003 deg, sat 0.924, detected<=0.2s 6/6, false alarms (seed 1) 0, median t_ident 3.23 s (2 reach)
+  V    4: lost 0/6, identified 1/6, mean err 0.200, peak tilt 8.91 deg, ff RMS tilt 0.007 deg, sat 0.862, detected<=0.2s 6/6, false alarms (seed 1) 0, median t_ident 0.08 s (1 reach)
+  V    8: lost 0/6, identified 4/6, mean err 0.049, peak tilt 0.69 deg, ff RMS tilt 0.024 deg, sat 0.217, detected<=0.2s 6/6, false alarms (seed 1) 0, median t_ident 0.09 s (5 reach)
+  V   12: lost 0/6, identified 4/6, mean err 0.040, peak tilt 0.44 deg, ff RMS tilt 0.041 deg, sat 0.016, detected<=0.2s 6/6, false alarms (seed 1) 0, median t_ident 0.19 s (6 reach)
 

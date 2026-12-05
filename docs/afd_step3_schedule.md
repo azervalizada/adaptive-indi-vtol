@@ -1,5 +1,10 @@
 # AFD Step 3: airspeed-scheduled excitation (written 3 Dec 2026, 23:55, before Step 2b results)
 
+> Note added 5 Dec 2026 after review 3 (C2): clock times written in this file were estimates made while working and some
+> contradict the git commit times; the commit history is the record. For Steps 1-4 the protocol and its results were
+> committed together, so the order of writing and running is not verifiable from git.
+
+
 Question: does choosing the excitation by airspeed beat one fixed excitation, i.e. same or better
 identification at a lower cost in fault-free flight?
 
@@ -35,3 +40,7 @@ from the best-case bound alone does not: it puts excitation where the closed loo
 and too little at 11 m/s (4/6). Limits: rotors 3 and 4 are the mirror images of 2 and 1 on a symmetric
 aircraft, so the held-out set differs in speed and noise, not in physics; the cost saved is small in
 absolute terms (0.02 -> 0.01 deg RMS tilt); one aircraft model, no wind, no sensor faults.
+
+## Re-run 5 Dec 2026 with the basis-invariant excitation
+afd_b1 24/30 (24 isolated), afd_yaw 27/30 (26) -> (i) pass (ii) FAIL
+(iii) pass, sched_theory 22/30 (21) -> (i) FAIL, sched_empirical 26/30 (24) -> all pass; schedules unchanged.

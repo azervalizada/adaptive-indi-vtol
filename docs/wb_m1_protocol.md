@@ -1,5 +1,10 @@
 # Wind-bias diagnosis M1: model mismatch or feedback bias? (written 5 Dec 2026, 11:40, before any run)
 
+> Note added 5 Dec 2026 after review 3 (C2): clock times written in this file were estimates made while working and some
+> contradict the git commit times; the commit history is the record. For Steps 1-4 the protocol and its results were
+> committed together, so the order of writing and running is not verifiable from git.
+
+
 Branch wind-bias-diagnosis (from afd-envelope). Background: AFD Step 5 (docs/afd_step5_wind.md): in
 gusts and turbulence the rotor-effectiveness estimates drift even without a fault, also for the
 paper's RLS. Two candidate causes, not yet separated:

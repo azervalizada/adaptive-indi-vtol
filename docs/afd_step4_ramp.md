@@ -1,5 +1,10 @@
 # AFD Step 4: gradually developing rotor faults, no wind (written 4 Dec 2026, 00:05, before any run)
 
+> Note added 5 Dec 2026 after review 3 (C2): clock times written in this file were estimates made while working and some
+> contradict the git commit times; the commit history is the record. For Steps 1-4 the protocol and its results were
+> committed together, so the order of writing and running is not verifiable from git.
+
+
 Question: do the change detector (Steps 1-3: NIS mean over 50 ms, threshold from calm fault-free
 flight) and the airspeed-scheduled excitation still work when the rotor loses effectiveness linearly
 over a time T instead of at once?
@@ -40,3 +45,6 @@ fault that develops over 2-10 s at low speed makes no transient; nothing is dete
 stays wound down and the estimate freezes (errors up to 0.97 at 4 m/s; corrected 5 Dec, first written as 0.87), as in the paper's RLS. At low
 speed a slow fault would need either excitation or a detector for slow drift (e.g. CUSUM); neither was
 tried here (one change at a time).
+
+## Re-run 5 Dec 2026 with the basis-invariant excitation
+identical counts and verdicts (the schedule has no excitation below 8 m/s).

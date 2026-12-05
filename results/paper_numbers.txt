@@ -1,0 +1,60 @@
+== Section 8 / Table 6 (identified floor-aware | strict | err floor-aware | err raw | err partial-only | peak tilt)
+rls       V   4: 5/6 | 3 | 0.048 | 0.082 | 0.071 | 8.62
+rls       V   8: 3/6 | 2 | 0.110 | 0.143 | 0.158 | 0.74
+rls       V  12: 2/6 | 1 | 0.219 | 0.252 | 0.324 | 0.45
+nsrls     V   4: 5/6 | 3 | 0.053 | 0.086 | 0.079 | 8.80
+nsrls     V   8: 4/6 | 2 | 0.057 | 0.090 | 0.079 | 0.92
+nsrls     V  12: 0/6 | 0 | 0.239 | 0.272 | 0.234 | 0.80
+rls_cd    V   4: 5/6 | 4 | 0.036 | 0.069 | 0.050 | 8.59
+rls_cd    V   8: 4/6 | 3 | 0.081 | 0.114 | 0.115 | 0.74
+rls_cd    V  12: 2/6 | 1 | 0.162 | 0.195 | 0.231 | 0.45
+nsrls_cd  V   4: 2/6 | 1 | 0.167 | 0.200 | 0.128 | 8.91
+nsrls_cd  V   8: 6/6 | 4 | 0.015 | 0.049 | 0.022 | 0.69
+nsrls_cd  V  12: 6/6 | 4 | 0.007 | 0.040 | 0.011 | 0.44
+locked rls_eta0 4/8/12: [1, 1, 1]
+locked nsrls_eta0 4/8/12: [0, 0, 0]
+nsrls_cd detection: 24/24 within 0.2 s, median 4.0 ms
+nsrls_cd partial faults >= 8 m/s: max time to stay within 0.1 = 0.430 s, n = 8
+rls_cd: false alarms on seed-1 fault-free runs: 1 over 4 runs
+nsrls_cd: false alarms on seed-1 fault-free runs: 0 over 4 runs
+thresholds: {'rls_cd': 3.0138022728738036, 'nsrls_cd': 8.463205039194516}
+(fault-free RMS tilt and criteria: see results/ns_feasibility.txt and results/afd_step1.txt)
+
+== Section 9 / Table 7 (identified, isolated) and costs
+rls_cd    hover 4/5 (iso 4/5), 2-6 16/18, 0-6 20/23, 0-4 14/17, 8-12 10/18; ff RMS 8/12 0.003/0.003; lost 1
+afd_b0.5  hover 1/5 (iso 1/5), 2-6 13/18, 0-6 14/23, 0-4 9/17, 8-12 17/18; ff RMS 8/12 0.011/0.020; lost 1
+afd_b1    hover 1/5 (iso 1/5), 2-6 11/18, 0-6 12/23, 0-4 7/17, 8-12 18/18; ff RMS 8/12 0.024/0.041; lost 1
+afd_b2    hover 1/5 (iso 1/5), 2-6 13/18, 0-6 14/23, 0-4 9/17, 8-12 18/18; ff RMS 8/12 0.048/0.083; lost 1
+afd_yaw   hover 3/6 (iso 2/6), 2-6 10/18, 0-6 13/24, 0-4 8/18, 8-12 18/18; ff RMS 8/12 0.028/0.045; lost 0
+schedule theory {0: (1.0, 1.5), 1: (1.0, 1.5), 2: (1.0, 1.5), 3: (1.0, 1.5), 4: (2.0, 0.0), 5: (1.0, 0.0), 6: (1.0, 0.0), 7: (0.5, 0.0), 8: (0.5, 0.0), 9: (0.5, 0.0), 10: (0.25, 0.0), 11: (0.25, 0.0), 12: (0.25, 0.0)}
+schedule empirical {0: (0.0, 0.0), 2: (0.0, 0.0), 4: (0.0, 0.0), 6: (0.0, 0.0), 8: (1.0, 0.0), 10: (0.5, 0.0), 12: (0.5, 0.0)}
+  afd_b1           identified 24/30 (isolated 24, lost 0), fault-free RMS tilt 0.0203 deg, peak tilt 3.008 deg
+  afd_yaw          identified 27/30 (isolated 26, lost 0), fault-free RMS tilt 0.0224 deg, peak tilt 3.108 deg  -> (i) pass, (ii) FAIL, (iii) pass
+  sched_theory     identified 22/30 (isolated 21, lost 0), fault-free RMS tilt 0.0113 deg, peak tilt 3.046 deg  -> (i) FAIL, (ii) pass, (iii) pass
+  sched_empirical  identified 26/30 (isolated 24, lost 0), fault-free RMS tilt 0.0116 deg, peak tilt 2.893 deg  -> (i) pass, (ii) pass, (iii) pass
+
+== Section 9 ramps (sched_empirical)
+T  0.0: detected 15/15; <=4 m/s detected 7/7 isolated 6/7; >=8 isolated 8/8; median latency from eta 0.8 at 8 m/s 0.00 s
+T  0.5: detected 16/16; <=4 m/s detected 8/8 isolated 0/8; >=8 isolated 8/8; median latency from eta 0.8 at 8 m/s -0.05 s
+T  1.0: detected 15/16; <=4 m/s detected 7/8 isolated 1/8; >=8 isolated 8/8; median latency from eta 0.8 at 8 m/s -0.13 s
+T  2.0: detected 12/16; <=4 m/s detected 4/8 isolated 3/8; >=8 isolated 7/8; median latency from eta 0.8 at 8 m/s -0.07 s
+T  4.0: detected 11/16; <=4 m/s detected 3/8 isolated 0/8; >=8 isolated 8/8; median latency from eta 0.8 at 8 m/s 1.11 s
+T 10.0: detected 13/16; <=4 m/s detected 5/8 isolated 5/8; >=8 isolated 7/8; median latency from eta 0.8 at 8 m/s 3.99 s
+misses: 13 at speeds ['0.0', '4.0']; max raw err 0.97
+  (R1) detected per T: T 0.5: 16/16, T 1: 15/16, T 2: 12/16, T 4: 11/16, T 10: 13/16  -> FAIL
+  (R2) isolated at V >= 8 per T: T 0: 8, T 0.5: 8, T 1: 8, T 2: 7, T 4: 8, T 10: 7  -> pass
+  (R3) lost: {'rls_cd': 1, 'afd_b1': 1, 'sched_empirical': 1}  -> pass
+
+== Section 10 transition
+nominal transition (no fault): alarms after 3 s | max |eta_hat - 1|
+  rls_paper        0 | 0.088
+  rls_cd           0 | 0.088
+  afd_b1           0 | 0.432
+  sched_empirical  0 | 0.117
+  rls_paper        (51, 2, 17, 56)
+  rls_cd           (51, 2, 20, 56)
+  afd_b1           (51, 2, 52, 56)
+  sched_empirical  (51, 2, 51, 56)
+  (T1) nominal transition without alarm, estimates within 0.2: pass
+  (T2) completed >= rls_paper (51 vs 51): pass
+  (T3) isolated > rls_paper (51 vs 17): pass

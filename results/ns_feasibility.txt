@@ -13,14 +13,14 @@ rls_eta0
   V   12: lost 0/6, identified(<=0.1 at 2 s) 2/6, mean err 0.312, healthy<=0.5 1, peak tilt 0.48 deg, fault-free RMS tilt 0.002 deg, sat 0.016
 
 nsrls
-  V    0: lost 0/6, identified(<=0.1 at 2 s) 0/6, mean err 0.128, healthy<=0.5 0, peak tilt 13.42 deg, fault-free RMS tilt 0.003 deg, sat 0.990
-  V    4: lost 0/6, identified(<=0.1 at 2 s) 3/6, mean err 0.086, healthy<=0.5 0, peak tilt 8.86 deg, fault-free RMS tilt 0.006 deg, sat 0.851
-  V    8: lost 0/6, identified(<=0.1 at 2 s) 2/6, mean err 0.090, healthy<=0.5 0, peak tilt 0.92 deg, fault-free RMS tilt 0.023 deg, sat 0.215
-  V   12: lost 0/6, identified(<=0.1 at 2 s) 0/6, mean err 0.275, healthy<=0.5 0, peak tilt 0.79 deg, fault-free RMS tilt 0.038 deg, sat 0.024
+  V    0: lost 0/6, identified(<=0.1 at 2 s) 0/6, mean err 0.128, healthy<=0.5 0, peak tilt 13.39 deg, fault-free RMS tilt 0.003 deg, sat 1.025
+  V    4: lost 0/6, identified(<=0.1 at 2 s) 3/6, mean err 0.086, healthy<=0.5 0, peak tilt 8.80 deg, fault-free RMS tilt 0.006 deg, sat 0.909
+  V    8: lost 0/6, identified(<=0.1 at 2 s) 2/6, mean err 0.090, healthy<=0.5 0, peak tilt 0.92 deg, fault-free RMS tilt 0.023 deg, sat 0.217
+  V   12: lost 0/6, identified(<=0.1 at 2 s) 0/6, mean err 0.272, healthy<=0.5 0, peak tilt 0.80 deg, fault-free RMS tilt 0.041 deg, sat 0.025
 
 nsrls_eta0
-  V    0: lost 1/6, identified(<=0.1 at 2 s) 2/5, mean err 0.133, healthy<=0.5 0, peak tilt 9.15 deg, fault-free RMS tilt 0.003 deg, sat 0.941
-  V    4: lost 0/6, identified(<=0.1 at 2 s) 2/6, mean err 0.171, healthy<=0.5 0, peak tilt 9.15 deg, fault-free RMS tilt 0.006 deg, sat 0.855
-  V    8: lost 0/6, identified(<=0.1 at 2 s) 2/6, mean err 0.089, healthy<=0.5 0, peak tilt 0.91 deg, fault-free RMS tilt 0.023 deg, sat 0.216
-  V   12: lost 0/6, identified(<=0.1 at 2 s) 0/6, mean err 0.275, healthy<=0.5 0, peak tilt 0.79 deg, fault-free RMS tilt 0.038 deg, sat 0.024
+  V    0: lost 1/6, identified(<=0.1 at 2 s) 2/5, mean err 0.138, healthy<=0.5 0, peak tilt 9.07 deg, fault-free RMS tilt 0.003 deg, sat 0.951
+  V    4: lost 0/6, identified(<=0.1 at 2 s) 2/6, mean err 0.154, healthy<=0.5 0, peak tilt 9.06 deg, fault-free RMS tilt 0.006 deg, sat 0.898
+  V    8: lost 0/6, identified(<=0.1 at 2 s) 2/6, mean err 0.088, healthy<=0.5 0, peak tilt 0.91 deg, fault-free RMS tilt 0.023 deg, sat 0.218
+  V   12: lost 0/6, identified(<=0.1 at 2 s) 0/6, mean err 0.272, healthy<=0.5 0, peak tilt 0.80 deg, fault-free RMS tilt 0.041 deg, sat 0.025
 

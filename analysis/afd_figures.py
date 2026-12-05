@@ -50,7 +50,7 @@ def main(out="results/fig8_afd_envelope.png"):
     # 3. Identified: faulty-rotor estimate within 0.1 of the truth (or of the 0.1 lower bound for a lost rotor) 2 s after the fault;
     #    shown apart when a healthy rotor's estimate is also <= 0.5 at that time (not isolated).
     # 4. Shading: static minimum airspeed for level flight after the fault (results/qp_feasibility.csv, pitch 0, sideslip <= 5 deg).
-    # 5. Dashed line: lowest airspeed where the best-case Cramer-Rao bound after 2 s is <= 0.1 (results/afd_envelope_crlb.csv).
+    # 5. Dashed line: lowest airspeed where the white-noise Cramer-Rao bound after 2 s is <= 0.1 (results/afd_envelope_crlb.csv).
     apply_figure_style(sizes=(8, 7, 7))
     rows = [r for r in csv.DictReader(open("results/afd_step2.csv")) if r["rotor"]]
     vmin = vmin_static()
@@ -91,10 +91,8 @@ def main(out="results/fig8_afd_envelope.png"):
                Line2D([], [], marker="o", ls="", mfc="white", mec=NO, ms=5, label="not identified"),
                Line2D([], [], marker="x", ls="", color=LOST, ms=5, mew=1.2, label="lost"),
                Patch(color="#e6eef7", label="statically recoverable"),
-               Line2D([], [], color="0.35", ls="--", lw=0.8, label=f"best case: bound ≤ 0.1 from {v_ns:g} m/s")]
+               Line2D([], [], color="0.35", ls="--", lw=0.8, label=f"white-noise bound ≤ 0.1 from {v_ns:g} m/s")]
     fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.55, -0.12), frameon=False)
-    fig.suptitle("Below 8 m/s most faults are identified without excitation (20 of 23); "
-                 "from 8 m/s only with it (18 of 18 against 10 of 18)", x=0.02, ha="left", fontsize=8)
     fig.subplots_adjust(wspace=0.08, hspace=0.25)
     fig.savefig(out)
     found = render_check(fig, final_width_in=7.2, min_pt=7)

@@ -1,5 +1,10 @@
 # AFD Step 2: diagnostic-recovery envelope (mapping, written 3 Dec 2026 23:45 before the sweep)
 
+> Note added 5 Dec 2026 after review 3 (C2): clock times written in this file were estimates made while working and some
+> contradict the git commit times; the commit history is the record. For Steps 1-4 the protocol and its results were
+> committed together, so the order of writing and running is not verifiable from git.
+
+
 Step 1 was a NO-GO by its criteria, but showed the mechanism (reset + excitation identifies all eta > 0
 faults at V >= 8 m/s within 0.53 s). Azer asked to continue with Steps 2 and 3 regardless. Step 2 is a
 map, not a go/no-go test.
@@ -42,3 +47,7 @@ not bind, the rotor amplitude does.
   than no excitation (4 of 5); fault-free peak heading error 0.05-0.06 deg.
 - identification at 2-4 m/s happens below the static recovery speed for eta 0.3 and 0 (the aircraft is
   not lost in 4 s but not recovered either).
+
+## Re-run 5 Dec 2026 with the basis-invariant excitation
+counts within 1 of the first run (budget 1 at 0-4 m/s 7/17 instead of 8/17;
+heading pattern in hover 3/6 with no run lost); conclusions unchanged.

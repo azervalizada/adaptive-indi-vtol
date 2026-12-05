@@ -1,5 +1,10 @@
 # AFD Step 7: faults during the forward transition (written 4 Dec 2026, 00:35, before any run)
 
+> Note added 5 Dec 2026 after review 3 (C2): clock times written in this file were estimates made while working and some
+> contradict the git commit times; the commit history is the record. For Steps 1-4 the protocol and its results were
+> committed together, so the order of writing and running is not verifiable from git.
+
+
 Question: in the manoeuvre the paper's Section 9 studies (hover -> 16 m/s at 2 m/s^2), does the
 airspeed schedule with change detection identify a fault that happens during the acceleration, and
 does it cost the aircraft anything? This is where the schedule actually switches (off below 8 m/s,
@@ -29,3 +34,6 @@ so the schedule switches the excitation on while the fault is still being learne
 reset this turns the paper's "outrun the fault" into "outrun it and identify it". Limits: calm air only
 (Step 5 shows that gusts and turbulence bias the estimate), one acceleration, rotors 1 and 2.
 Step 6 (ramp + wind) was not run, see Step 5.
+
+## Re-run 5 Dec 2026 with the basis-invariant excitation
+sched_empirical isolates 51 of 56 (first run 52); all criteria pass.

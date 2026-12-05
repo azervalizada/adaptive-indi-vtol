@@ -1,0 +1,6 @@
+hover thrust per rotor 12.26 N, T_max 24.5 N, dT 12.24 N
+rotor roll authority 17.1 Nm
+aileron roll authority equals the rotors' at 13.5 m/s
+level trim at 8 m/s: rotor thrust 40.0 N of weight 49.1 N, wing share 19%
+level trim at 12 m/s: rotor thrust 28.6 N of weight 49.1 N, wing share 42%
+level trim at 15 m/s: rotor thrust 17.1 N of weight 49.1 N, wing share 65%

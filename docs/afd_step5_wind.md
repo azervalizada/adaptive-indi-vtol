@@ -1,5 +1,10 @@
 # AFD Step 5: wind without faults (written 4 Dec 2026, 00:20, before any run)
 
+> Note added 5 Dec 2026 after review 3 (C2): clock times written in this file were estimates made while working and some
+> contradict the git commit times; the commit history is the record. For Steps 1-4 the protocol and its results were
+> committed together, so the order of writing and running is not verifiable from git.
+
+
 Question: does the change detector, calibrated in calm air, raise alarms in wind, and do those resets
 harm the estimates or the flight? Does the excitation cost more in wind?
 
@@ -63,3 +68,7 @@ Consequence for the plan: Step 6 (ramp + wind) would only repeat this failure; i
 address it is an estimator that learns only from the part of the data correlated with the excitation
 (instrumental variables / lock-in, as Lovas 2026 does for hover). That is a new estimator, not a test, and
 is left for Azer to decide.
+
+## Re-run 5 Dec 2026 with the basis-invariant excitation
+(W1), (W2) identical; (W3) one more case. Superseded for the paper by
+docs/wb_m2_protocol.md (wind after convergence).

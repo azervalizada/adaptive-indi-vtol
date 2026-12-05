@@ -405,14 +405,12 @@ def fig7(qrows):
     cap = list(csv.DictReader(open(f"{OUT}/ns_capacity.csv")))
     feas = [r for r in csv.DictReader(open(f"{OUT}/ns_feasibility.csv")) if r.get("rotor")]
     fig, ax = plt.subplots(figsize=(7.6, 4.6))
-    fig.suptitle("Best-case fault identifiability is reached below the recovery speed; online RLS does not reach it",
-                 x=0.01, ha="left", fontsize=11, fontweight="bold", color=INK)
     for b, col, lab in (("0.5", "#a9cdf3", "half budget"), ("1.0", "#2a78d6", "budget ±2°, ±1.5 N"),
                         ("2.0", "#1a4f93", "double budget")):
         rr = [r for r in cap if r["budget"] == b and float(r["V"]) > 0]
         V = [float(r["V"]) for r in rr]
         y = [max(float(r[f"crlb2s_r{i}"]) for i in range(1, 5)) for r in rr]
-        ax.plot(V, y, color=col, label=f"best case (Cramér–Rao), {lab}")
+        ax.plot(V, y, color=col, label=f"Cramér–Rao bound (white noise), {lab}")
     for name, col, mk, lab in (("rls", C["baseline"], "o", "simulated: RLS (no excitation)"),
                                ("nsrls", C["rls"], "s", "simulated: RLS + null-space excitation")):
         for V in sorted({float(r["V"]) for r in feas}):
@@ -429,7 +427,7 @@ def fig7(qrows):
         v = [x for x in v if x is not None and not np.isnan(x)]
         if v:
             ax.plot([min(v), 12.6], [yv, yv], color=C["oracle"], lw=5, solid_capstyle="butt", alpha=0.85)
-            ax.text(min(v) - 0.15, yv, f"recovery, {lab}: from {min(v):g}–{max(v):g} m/s", ha="right",
+            ax.text(min(v) - 0.15, yv, f"baseline INDI recovers, {lab}: from {min(v):g}–{max(v):g} m/s", ha="right",
                     va="center", fontsize=8, color=INK2)
     ax.set_yscale("log")
     ax.set_xlim(-0.3, 12.8)
@@ -437,8 +435,8 @@ def fig7(qrows):
     ax.set_xlabel("airspeed [m/s]   (hover: no rotor excitation possible, bound infinite)")
     ax.set_ylabel("error / std of rotor effectiveness η")
     ax.legend(fontsize=7.5, loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.2))
-    fig.text(0.01, -0.02, "Simulated: mean over 6 faults (rotors 1, 2; η 0.6, 0.3, 0), bars: range; error of the faulty rotor 2 s after the fault.", fontsize=7.5, color=INK2)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.text(0.01, -0.02, "Simulated: mean over 6 faults (rotors 1, 2; η 0.6, 0.3, 0), bars: range; raw error |η̂ − η| of the faulty rotor 2 s after the fault.", fontsize=7.5, color=INK2)
+    fig.tight_layout()
     save(fig, "fig7_identifiability")
 
 

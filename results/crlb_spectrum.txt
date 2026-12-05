@@ -1,0 +1,12 @@
+CRLB with the measured residual spectrum (analysis/crlb_spectrum.py); worst rotor after 2 s, budget 1
+PSD / white level at 2.0 Hz and 3.3 Hz per row (roll, pitch, yaw, thrust); bound white vs measured
+
+V    0: PSD/white 2.0 Hz [0.003, 0.004, 0.003, 1.366], 3.3 Hz [0.036, 0.037, 0.025, 3.803]; bound white inf, measured spectrum inf, ratio nan
+V    2: PSD/white 2.0 Hz [0.003, 0.009, 0.003, 1.367], 3.3 Hz [0.036, 0.05, 0.025, 3.79]; bound white 0.291, measured spectrum 0.0697, ratio 4.17
+V    3: PSD/white 2.0 Hz [0.004, 0.016, 0.003, 1.367], 3.3 Hz [0.037, 0.068, 0.025, 3.784]; bound white 0.129, measured spectrum 0.0336, ratio 3.84
+V    4: PSD/white 2.0 Hz [0.004, 0.025, 0.003, 1.367], 3.3 Hz [0.038, 0.094, 0.025, 3.777]; bound white 0.0727, measured spectrum 0.0208, ratio 3.50
+V    5: PSD/white 2.0 Hz [0.004, 0.036, 0.003, 1.367], 3.3 Hz [0.039, 0.125, 0.025, 3.771]; bound white 0.0465, measured spectrum 0.0146, ratio 3.19
+V    6: PSD/white 2.0 Hz [0.005, 0.05, 0.003, 1.368], 3.3 Hz [0.041, 0.163, 0.025, 3.765]; bound white 0.0323, measured spectrum 0.011, ratio 2.93
+V    8: PSD/white 2.0 Hz [0.007, 0.082, 0.003, 1.368], 3.3 Hz [0.046, 0.253, 0.025, 3.752]; bound white 0.0182, measured spectrum 0.00723, ratio 2.51
+V   10: PSD/white 2.0 Hz [0.009, 0.119, 0.003, 1.369], 3.3 Hz [0.052, 0.359, 0.025, 3.741]; bound white 0.0116, measured spectrum 0.00523, ratio 2.22
+V   12: PSD/white 2.0 Hz [0.011, 0.161, 0.003, 1.37], 3.3 Hz [0.06, 0.477, 0.025, 3.729]; bound white 0.0081, measured spectrum 0.00402, ratio 2.01

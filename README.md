@@ -29,8 +29,8 @@ src/                  models and controllers
   qp_variants.py      sensitivity variants (not the main results)
   qp_sim.py, qp_scenarios.py, qp_controllers.py   quadplane simulation, scenarios, registry
   tr_scenarios.py     faults during the forward transition
-  qp_nsrls.py, qp_cdrls.py, qp_afd.py   follow-up (not in the paper): null-space excitation, change
-                      detection with covariance reset, airspeed-scheduled excitation
+  qp_nsrls.py, qp_cdrls.py, qp_afd.py   null-space excitation (basis-invariant), change detection with
+                      covariance reset, airspeed-scheduled excitation; qp_wind.py: time-varying wind
 tests/                automatic checks (pytest)
 analysis/             delay-margin model, model sensitivity, aerodynamic mismatch, noise seeds,
                       rotor-fault identifiability (ns_capacity.py) and the null-space RLS test (ns_feasibility.py)
@@ -71,6 +71,12 @@ python analysis/afd_envelope_crlb.py  # best-case map incl. heading pattern (sec
 python analysis/afd_step2.py       # diagnostic-recovery map, 280 runs, ~11 min
 python analysis/afd_step3.py       # scheduled excitation, held-out test, 168 runs, ~7 min
 python analysis/afd_figures.py     # fig8_afd_envelope.png
+python analysis/wb_m1.py           # wind-bias diagnosis M1 (ground / pitot / oracle), ~11 min
+python analysis/wb_m1b.py          # simulated flow-angle vanes, ~5 min
+python analysis/wb_m2.py           # wind after convergence, coefficient errors, resets (paper Table 8), ~26 min
+python analysis/crlb_spectrum.py   # Cramer-Rao bound with the measured noise spectrum, ~3 min
+python analysis/model_facts.py     # model facts quoted in Section 2
+python analysis/paper_numbers.py   # every number of Sections 8-10 recomputed from results/
 python run_figures.py              # paper figures from the result files
 ```
 

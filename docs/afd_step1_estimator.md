@@ -1,5 +1,10 @@
 # AFD Step 1: does a change detector with covariance reset let RLS use the information?
 
+> Note added 5 Dec 2026 after review 3 (C2): clock times written in this file were estimates made while working and some
+> contradict the git commit times; the commit history is the record. For Steps 1-4 the protocol and its results were
+> committed together, so the order of writing and running is not verifiable from git.
+
+
 Written 3 Dec 2026, 23:20, BEFORE any simulation of the new variants. Follows docs/feasibility_A_plus.md
 (NO-GO, cause: covariance wind-down).
 
@@ -55,3 +60,7 @@ Without excitation (rls_cd) the reset alone identifies 3/6 and 1/6 at 8 / 12 m/s
 the excitation is what supplies the information once the covariance is reopened.
 At 4 m/s nsrls_cd is worse (2/6, mean error 0.19): the rotors are at a limit much of the time
 (saturation fraction 0.84), so the excitation is clipped. The best-case bound ignores this.
+
+## Re-run 5 Dec 2026 with the basis-invariant excitation (review 3, C3b)
+(a) 8/12 as written (floor-aware 12/12), (b) passes,
+(c) now passes (peak tilt 0.69 vs 0.74 deg at 8 m/s, 0.44 vs 0.45 deg at 12 m/s), (d) passes; at 4 m/s NS-RLS with reset 2/6 (floor-aware).
