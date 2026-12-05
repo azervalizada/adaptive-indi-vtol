@@ -1,0 +1,4 @@
+Wind-bias M2 cell E (rls/airdata0.5_coef30, docs/afd_step9_robustness.md)
+(R1) healthy of 28: 10
+(R4) healthy of 8 moderate-turbulence cases: 0
+alarms over the 28 cases: 136

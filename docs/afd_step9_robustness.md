@@ -78,3 +78,30 @@ nominal/wrong). Prediction: no better than the sensors alone (10 of 28 healthy, 
 
 B (about 30 min on 2 cores), C1+C2 (about 22 min), C3 (about 3 min). Outcomes are appended below without editing the
 text above.
+
+## Outcome (5 Dec 2026, 17:23-17:46): results/afd_step9_transition.txt, afd_step9_params.txt, wb_m2e.txt
+No code was changed between the protocol commit and the runs; every script ran once.
+
+**B: all criteria pass in all five sets.** Isolated (excitation by airspeed vs tuned RLS): seed 1 52 vs 18, seed 2 52 vs
+18, rotors 3-4 54 vs 22, 1 m/s^2 45 vs 16, 3 m/s^2 52 vs 18 (Step 7: 51 vs 17). Completed: identical for the two
+controllers in every set (51, 51, 51, 50, 49). Fault-free transitions: no alarm, largest |eta_hat - 1| 0.072-0.117.
+Faults not isolated: in hover or at 2 m/s with eta = 0.3, errors 0.10-0.14 (just above the threshold), and at
+1 m/s^2 the 4 s ramps starting at 0-2 m/s (errors 0.17-0.41), which end before the aircraft reaches 8 m/s, where the
+excitation switches on: the low-speed ramp mechanism of Step 4. Step 7's own three non-isolated faults: hover eta 0.3
+abrupt (errors 0.107, 0.115) and a 4 s ramp at 4 m/s not detected (0.15).
+
+**C1: all criteria pass for every error.** At 8-12 m/s afd_b1 localises 12/12 for every error and identifies 12/12
+(11/12 with surface errors); sched_empirical isolates 11-12/12; rls_paper isolates 4-7/12 (nominal 5); the schedule's
+fault-free RMS tilt at 12 m/s is about half the fixed excitation's in every case (0.019-0.021 vs 0.038-0.042 deg). No
+run lost, no false alarm in fault-free flight. Predictions: the calibration errors shift the estimates as expected
+(mean lowest healthy estimate 2 s after the fault, afd_b1, 8-12 m/s: nominal 0.97, rotor x0.9 0.88, rotor x1.1 1.06),
+but the faulty-rotor error stays below 0.1 (largest 0.09). The surface error, the case expected to possibly fail,
+did not fail any criterion; it gives the largest shift of the healthy estimates (0.83 for x1.2, 1.11 for x0.8) and
+the largest faulty-rotor errors (up to 0.11, one fault just over the threshold for each sign).
+
+**C2: (S) passes for every controller** (identified counts within one per speed). Mirror pairs, afd_b1: faulty-rotor
+error differs by 0.015 / 0.007 on average at 8 / 12 m/s (max 0.046); at 4 m/s, where a lost rotor is not recovered
+and the aircraft tilts to about 50 deg, by up to 0.49.
+
+**C3: as predicted.** Vanes 0.5 deg with the coefficient errors: 10 of 28 healthy, 0 of 8 in moderate turbulence,
+the same as the vanes alone.

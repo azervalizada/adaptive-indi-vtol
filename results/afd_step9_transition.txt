@@ -1,0 +1,25 @@
+AFD Step 9 B: transition robustness (docs/afd_step9_robustness.md)
+
+set        controller        nominal(alarms|maxdev)  completed  lost  detected  isolated  of
+seed1      rls_paper                        0|0.072         51     2         0        18  56
+seed1      sched_empirical                  0|0.072         51     2        50        52  56
+seed2      rls_paper                        0|0.092         51     2         0        18  56
+seed2      sched_empirical                  0|0.102         51     2        52        52  56
+rotors34   rls_paper                        0|0.088         51     1         0        22  56
+rotors34   sched_empirical                  0|0.117         51     1        53        54  56
+accel1     rls_paper                        0|0.084         50     5         0        16  56
+accel1     sched_empirical                  0|0.090         50     5        45        45  56
+accel3     rls_paper                        0|0.077         49     1         0        18  56
+accel3     sched_empirical                  0|0.102         49     1        54        52  56
+
+Criteria (sched_empirical vs rls_paper):
+  seed1      (B1) iso >= 0.8 of survived 52/54: pass; (B2) margin >= 14: 34: pass; (B3) completed sets differ by 0: pass; (B4) nominal clean: pass
+      not isolated (V_f, rotor, eta, ramp, err_floor, min_healthy): (0,1,0.3,0,0.14,0.96); (10,2,0.3,4,0.11,1.02)
+  seed2      (B1) iso >= 0.8 of survived 52/54: pass; (B2) margin >= 14: 34: pass; (B3) completed sets differ by 0: pass; (B4) nominal clean: pass
+      not isolated (V_f, rotor, eta, ramp, err_floor, min_healthy): (0,2,0.3,0,0.12,0.96); (2,1,0.3,0,0.11,0.72)
+  rotors34   (B1) iso >= 0.8 of survived 54/55: pass; (B2) margin >= 14: 32: pass; (B3) completed sets differ by 0: pass; (B4) nominal clean: pass
+      not isolated (V_f, rotor, eta, ramp, err_floor, min_healthy): (0,4,0.3,0,0.12,0.97)
+  accel1     (B1) iso >= 0.8 of survived 45/51: pass; (B2) margin >= 14: 29: pass; (B3) completed sets differ by 0: pass; (B4) nominal clean: pass
+      not isolated (V_f, rotor, eta, ramp, err_floor, min_healthy): (0,2,0.3,4,0.23,1.06); (2,1,0.3,4,0.17,0.80); (2,2,0.3,4,0.25,0.86); (12,2,0.3,4,0.12,1.00); (0,1,0,4,0.41,0.98); (0,2,0,4,0.36,1.11)
+  accel3     (B1) iso >= 0.8 of survived 52/55: pass; (B2) margin >= 14: 34: pass; (B3) completed sets differ by 0: pass; (B4) nominal clean: pass
+      not isolated (V_f, rotor, eta, ramp, err_floor, min_healthy): (0,1,0.3,0,0.10,0.90); (0,2,0.3,0,0.11,0.96); (0,1,0.3,4,0.11,0.99)

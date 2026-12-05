@@ -1,0 +1,57 @@
+AFD Step 9 C1: model and calibration errors of the true aircraft (docs/afd_step9_robustness.md)
+rotors 1, 2; eta 0.6/0.3/0; abrupt at 5 s; judged 2 s later. Cells: identified / isolated / localised (lost)
+
+pert       ctrl                            4                 8                12   ff RMS tilt 8 / 12 m/s, alarms 8 / 12
+nominal    rls_paper               5/5/6 (0)         3/3/5 (0)         2/2/3 (0)   0.0029 / 0.0031, 0 / 0
+nominal    afd_b1                  2/2/5 (0)         6/6/6 (0)         6/6/6 (0)   0.0238 / 0.0412, 0 / 0
+nominal    sched_empirical         5/5/6 (0)         6/6/6 (0)         6/6/6 (0)   0.0163 / 0.0204, 0 / 0
+
+J-15%      rls_paper               6/6/6 (0)         3/3/5 (0)         2/2/3 (0)   0.0029 / 0.0030, 0 / 0
+J-15%      afd_b1                  3/3/5 (0)         6/6/6 (0)         6/6/6 (0)   0.0239 / 0.0420, 0 / 0
+J-15%      sched_empirical         6/6/6 (0)         5/5/6 (0)         6/6/6 (0)   0.0162 / 0.0208, 0 / 0
+
+J+15%      rls_paper               4/4/4 (0)         1/1/4 (0)         3/3/4 (0)   0.0029 / 0.0031, 0 / 0
+J+15%      afd_b1                  2/2/4 (0)         6/6/6 (0)         6/6/6 (0)   0.0236 / 0.0404, 0 / 0
+J+15%      sched_empirical         6/6/6 (0)         6/6/6 (0)         6/6/6 (0)   0.0164 / 0.0200, 0 / 0
+
+aero-20%   rls_paper               5/5/6 (0)         2/2/5 (0)         2/2/3 (0)   0.0029 / 0.0030, 0 / 0
+aero-20%   afd_b1                  4/4/5 (0)         6/6/6 (0)         6/6/6 (0)   0.0231 / 0.0419, 0 / 0
+aero-20%   sched_empirical         5/5/6 (0)         6/6/6 (0)         6/6/6 (0)   0.0155 / 0.0209, 0 / 0
+
+aero+20%   rls_paper               5/5/6 (0)         3/3/5 (0)         2/2/4 (0)   0.0030 / 0.0032, 0 / 0
+aero+20%   afd_b1                  3/3/5 (0)         6/6/6 (0)         6/6/6 (0)   0.0245 / 0.0410, 0 / 0
+aero+20%   sched_empirical         6/6/6 (0)         5/5/6 (0)         6/6/6 (0)   0.0171 / 0.0202, 0 / 0
+
+surf-20%   rls_paper               5/5/6 (0)         4/4/4 (0)         3/3/4 (0)   0.0031 / 0.0034, 0 / 0
+surf-20%   afd_b1                  2/2/5 (0)         6/6/6 (0)         5/5/6 (0)   0.0225 / 0.0383, 0 / 0
+surf-20%   sched_empirical         5/5/6 (0)         6/6/6 (0)         6/6/6 (0)   0.0172 / 0.0190, 0 / 0
+
+surf+20%   rls_paper               5/5/6 (0)         5/5/6 (0)         2/2/3 (0)   0.0029 / 0.0031, 0 / 0
+surf+20%   afd_b1                  3/3/4 (0)         5/5/6 (0)         6/6/6 (0)   0.0251 / 0.0391, 0 / 0
+surf+20%   sched_empirical         5/5/6 (0)         5/5/6 (0)         6/6/6 (0)   0.0162 / 0.0194, 0 / 0
+
+rotor-10%  rls_paper               4/4/4 (0)         3/3/5 (0)         2/2/3 (0)   0.0030 / 0.0031, 0 / 0
+rotor-10%  afd_b1                  4/4/4 (0)         6/6/6 (0)         6/6/6 (0)   0.0239 / 0.0380, 0 / 0
+rotor-10%  sched_empirical         4/4/4 (0)         5/5/6 (0)         6/6/6 (0)   0.0164 / 0.0188, 0 / 0
+
+rotor+10%  rls_paper               6/6/6 (0)         4/4/6 (0)         2/2/3 (0)   0.0030 / 0.0031, 0 / 0
+rotor+10%  afd_b1                  4/4/6 (0)         6/6/6 (0)         6/6/6 (0)   0.0236 / 0.0421, 0 / 0
+rotor+10%  sched_empirical         6/6/6 (0)         6/6/6 (0)         6/6/6 (0)   0.0163 / 0.0209, 0 / 0
+
+Criteria (8-12 m/s, 12 faults):
+  nominal    (a) lock-in: rls_paper isolated 5 <= 5+2 and < afd_b1 12: pass; (b) afd_b1 localised 12/12 >= 10: pass; (c) afd_b1 identified 12/12 (reported); (d) sched cost at 12 m/s 0.0204 < b1 0.0412: pass; (e) sched isolated 12/12 >= 10: pass
+  J-15%      (a) lock-in: rls_paper isolated 5 <= 5+2 and < afd_b1 12: pass; (b) afd_b1 localised 12/12 >= 10: pass; (c) afd_b1 identified 12/12 (reported); (d) sched cost at 12 m/s 0.0208 < b1 0.0420: pass; (e) sched isolated 11/12 >= 10: pass
+  J+15%      (a) lock-in: rls_paper isolated 4 <= 5+2 and < afd_b1 12: pass; (b) afd_b1 localised 12/12 >= 10: pass; (c) afd_b1 identified 12/12 (reported); (d) sched cost at 12 m/s 0.0200 < b1 0.0404: pass; (e) sched isolated 12/12 >= 10: pass
+  aero-20%   (a) lock-in: rls_paper isolated 4 <= 5+2 and < afd_b1 12: pass; (b) afd_b1 localised 12/12 >= 10: pass; (c) afd_b1 identified 12/12 (reported); (d) sched cost at 12 m/s 0.0209 < b1 0.0419: pass; (e) sched isolated 12/12 >= 10: pass
+  aero+20%   (a) lock-in: rls_paper isolated 5 <= 5+2 and < afd_b1 12: pass; (b) afd_b1 localised 12/12 >= 10: pass; (c) afd_b1 identified 12/12 (reported); (d) sched cost at 12 m/s 0.0202 < b1 0.0410: pass; (e) sched isolated 11/12 >= 10: pass
+  surf-20%   (a) lock-in: rls_paper isolated 7 <= 5+2 and < afd_b1 11: pass; (b) afd_b1 localised 12/12 >= 10: pass; (c) afd_b1 identified 11/12 (reported); (d) sched cost at 12 m/s 0.0190 < b1 0.0383: pass; (e) sched isolated 12/12 >= 10: pass
+  surf+20%   (a) lock-in: rls_paper isolated 7 <= 5+2 and < afd_b1 11: pass; (b) afd_b1 localised 12/12 >= 10: pass; (c) afd_b1 identified 11/12 (reported); (d) sched cost at 12 m/s 0.0194 < b1 0.0391: pass; (e) sched isolated 11/12 >= 10: pass
+  rotor-10%  (a) lock-in: rls_paper isolated 5 <= 5+2 and < afd_b1 12: pass; (b) afd_b1 localised 12/12 >= 10: pass; (c) afd_b1 identified 12/12 (reported); (d) sched cost at 12 m/s 0.0188 < b1 0.0380: pass; (e) sched isolated 11/12 >= 10: pass
+  rotor+10%  (a) lock-in: rls_paper isolated 6 <= 5+2 and < afd_b1 12: pass; (b) afd_b1 localised 12/12 >= 10: pass; (c) afd_b1 identified 12/12 (reported); (d) sched cost at 12 m/s 0.0209 < b1 0.0421: pass; (e) sched isolated 12/12 >= 10: pass
+
+C2 symmetry at nominal (identified/isolated per speed): rotors 1,2 vs rotors 3,4
+  rls_paper        rotors 1,2 [5, 3, 2]  rotors 3,4 [4, 3, 2]  (S) within 1 per speed: pass
+  afd_b1           rotors 1,2 [2, 6, 6]  rotors 3,4 [3, 6, 6]  (S) within 1 per speed: pass
+  sched_empirical  rotors 1,2 [5, 6, 6]  rotors 3,4 [6, 6, 6]  (S) within 1 per speed: pass
+  faulty-rotor estimate 2 s after the fault, mirror pairs (afd_b1): |diff| mean / max
+    |err(r) - err(mirror)| mean 0.042, max 0.487 over 18 pairs
